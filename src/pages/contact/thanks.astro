@@ -1,0 +1,49 @@
+---
+// After a successful enquiry (not in Figma; built in the inner-page style).
+// Kept out of search results. The visitor's email comes from sessionStorage
+// (set by the form script); without JavaScript a generic line shows instead.
+import Arrow from "../../components/Arrow.astro";
+import Placeholder from "../../components/Placeholder.astro";
+import { CONTACT_EMAIL, ENQUIRY_REPLY_TIME } from "../../config/site";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const replyNeeded = ENQUIRY_REPLY_TIME.startsWith("[");
+const links = [
+  { label: "Home", href: "/" },
+  { label: "Services", href: "/services" },
+  { label: "Packages", href: "/packages" },
+];
+---
+
+<BaseLayout page="/contact/thanks" noindex>
+  <div class="container-site flex flex-col pt-5 pb-12 max-md:!px-4 lg:pt-[38px] lg:pb-[100px]">
+    <section aria-labelledby="page-title" class="on-dark rounded-[18px] bg-navy px-[22px] py-9 text-white lg:rounded-[22px] lg:px-[52px] lg:py-16">
+      <p class="text-[9px] leading-[11px] font-bold tracking-[0.02em] text-on-dark-accent uppercase lg:text-[10px] lg:leading-3">Enquiry sent</p>
+      <h1 id="page-title" class="mt-3 text-[28px] leading-[34px] font-bold tracking-[-0.01em] lg:mt-[18px] lg:text-[42px] lg:leading-[51px]">Thanks for getting in touch.</h1>
+      <p class="mt-3 max-w-[760px] text-[15px] leading-[1.5] text-on-dark lg:mt-[18px] lg:text-[17px]">
+        Thanks — the BiTechTeam team will reply within
+        {replyNeeded ? <Placeholder variant="inline" dark label={`Reply time ${ENQUIRY_REPLY_TIME.slice(1, -1)}`} /> : ENQUIRY_REPLY_TIME}
+        <span data-thanks-email>at the email address you gave us</span>. We have also sent you a copy of your enquiry.
+      </p>
+      <p class="mt-3 max-w-[760px] text-[14px] leading-[1.45] text-on-dark lg:text-[15px]">
+        Need to add something? Email <a href={`mailto:${CONTACT_EMAIL}`} class="inline-flex min-h-11 items-center font-semibold break-all text-white underline">{CONTACT_EMAIL}</a>
+      </p>
+      <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap lg:mt-8">
+        {
+          links.map((l) => (
+            <a href={l.href} class="flex h-11 items-center gap-2 rounded-lg border border-[#D6E1F5] bg-white px-4 text-[13px] leading-4 font-semibold text-ink hover:bg-primary-soft sm:w-[200px]">
+              {l.label} <Arrow />
+            </a>
+          ))
+        }
+      </div>
+    </section>
+  </div>
+  <script>
+    try {
+      const email = sessionStorage.getItem("bt-enquiry-email");
+      const el = document.querySelector("[data-thanks-email]");
+      if (email && el) el.textContent = `at ${email}`;
+    } catch {}
+  </script>
+</BaseLayout>

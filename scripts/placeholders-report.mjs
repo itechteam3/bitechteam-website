@@ -55,6 +55,8 @@ const rows = [...found.entries()]
 
 // Content still to come that has no on-page slot (nothing is shown until it exists).
 const NOTES = [
+  "Enquiry budget ranges (naira): Under ₦300k, ₦300k – ₦1m, ₦1m – ₦3m, ₦3m+, Not sure yet are a draft for the team to confirm (`BUDGETS` in `src/lib/enquiry/schema.ts`).",
+  "Enquiry project durations: Under 1 month, 1 – 3 months, 3 – 6 months, 6 months or more, Not sure yet are a draft for the team to confirm (`DURATIONS` in `src/lib/enquiry/schema.ts`).",
   "Other social accounts: add when created (only Instagram exists today; `SOCIAL_LINKS` in `src/config/site.ts`).",
 ];
 
