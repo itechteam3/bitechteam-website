@@ -10,6 +10,7 @@ import PageSection from "../../components/PageSection.astro";
 import Placeholder from "../../components/Placeholder.astro";
 import { ENQUIRY_SERVICE, SERVICE_LINES, type ServiceLine } from "../../content/services";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import { breadcrumbs } from "../../lib/seo/jsonld";
 
 export function getStaticPaths() {
   return SERVICE_LINES.map((s) => ({ params: { slug: s.slug }, props: { s } }));
@@ -20,18 +21,19 @@ interface Props {
 }
 const { s } = Astro.props as Props;
 const path = `/services/${s.slug}`;
+const crumbs = [
+  { label: "Home", href: "/" },
+  { label: "Services", href: "/services" },
+  { label: s.name, href: path },
+];
 const cols = (n: number) => (n >= 4 ? 4 : n === 2 ? 2 : 3) as 2 | 3 | 4;
 ---
 
-<BaseLayout page={path}>
+<BaseLayout page={path} jsonLd={[breadcrumbs(crumbs)]}>
   <div class="container-site flex flex-col pt-[6px] pb-6 max-md:!px-4 lg:pt-3 lg:pb-[26px]">
     <Breadcrumbs
       class="mb-[2px] lg:mb-[10px]"
-      items={[
-        { label: "Home", href: "/" },
-        { label: "Services", href: "/services" },
-        { label: s.name, href: path },
-      ]}
+      items={crumbs}
     />
     <PageHero {...s.hero} />
 

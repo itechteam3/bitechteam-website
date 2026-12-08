@@ -15,6 +15,7 @@
     "layout": "node scripts/check-layout.mjs"
   },
   "dependencies": {
+    "@astrojs/sitemap": "^3.7.7",
     "@fontsource/inter": "^5.3.1",
     "@fontsource/poppins": "^5.3.1",
     "@tailwindcss/vite": "^4.3.5",
