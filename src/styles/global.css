@@ -1,11 +1,15 @@
 @import "tailwindcss";
 
-/* Self-hosted fonts (latin subset). Inter for everything; Poppins 600 only for
-   the BiTechTeam wordmark (logo and the large hero lettering). */
+/* Self-hosted fonts (latin subset, font-display: swap). Inter for everything
+   except where the Figma file sets Poppins: the BiTechTeam wordmark and logo
+   tagline, the whole homepage hero (eyebrow, headline, body, buttons, notes)
+   and the desktop footer headings. Poppins 400/500/600 are the weights used. */
 @import "@fontsource/inter/latin-400.css";
 @import "@fontsource/inter/latin-500.css";
 @import "@fontsource/inter/latin-600.css";
 @import "@fontsource/inter/latin-700.css";
+@import "@fontsource/poppins/latin-400.css";
+@import "@fontsource/poppins/latin-500.css";
 @import "@fontsource/poppins/latin-600.css";
 
 /* Design tokens from the Figma file "BiTechTeam Website Redesign" (Dec 2026).

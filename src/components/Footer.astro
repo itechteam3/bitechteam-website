@@ -20,25 +20,25 @@ const legal = FOOTER.resources;
         <Placeholder label={SOCIAL} dark class="mt-6 !p-3 !text-[12px]" />
       </div>
       <nav aria-labelledby="f-explore">
-        <h2 id="f-explore" class="text-[13px] leading-5 font-semibold">EXPLORE</h2>
+        <h2 id="f-explore" class="font-display text-[13px] leading-5 font-semibold">EXPLORE</h2>
         <ul class="mt-[10px]">
           {company.map((l) => <li><a class="text-[13px] leading-[21px] hover:underline" href={l.href}>{l.label}</a></li>)}
         </ul>
       </nav>
       <nav aria-labelledby="f-services">
-        <h2 id="f-services" class="text-[13px] leading-5 font-semibold">WHAT WE DO</h2>
+        <h2 id="f-services" class="font-display text-[13px] leading-5 font-semibold">WHAT WE DO</h2>
         <ul class="mt-[10px]">
           {FOOTER.services.map((l) => <li><a class="text-[13px] leading-[21px] hover:underline" href={l.href}>{l.label}</a></li>)}
         </ul>
       </nav>
       <nav aria-labelledby="f-resources">
-        <h2 id="f-resources" class="text-[13px] leading-5 font-semibold">RESOURCES</h2>
+        <h2 id="f-resources" class="font-display text-[13px] leading-5 font-semibold">RESOURCES</h2>
         <ul class="mt-[10px]">
           {legal.map((l) => <li><a class="text-[13px] leading-[21px] hover:underline" href={l.href}>{l.label}</a></li>)}
         </ul>
       </nav>
       <div class="flex flex-col">
-        <h2 class="text-[13px] leading-5 font-semibold">{FOOTER.contactHeading}</h2>
+        <h2 class="font-display text-[13px] leading-5 font-semibold">{FOOTER.contactHeading}</h2>
         <p class="mt-[10px] max-w-[290px] text-[13px] leading-[21px]">{FOOTER.contactCopy}</p>
         <a href={ENQUIRY_HREF} class="mt-1 text-[13px] leading-[21px] font-semibold underline underline-offset-4">{ENQUIRY_LABEL} →</a>
         <p class="mt-auto pt-10 text-[11px] leading-[19px]">{copyright}</p>
