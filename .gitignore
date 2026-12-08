@@ -1,0 +1,27 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+.astro/
+.vercel/
+
+# local tooling output
+layout-check/
+coverage/
+*.log
+
+# environment files: never commit secrets
+.env
+.env.*
+!.env.example
+
+# design source files stay out of this public repo
+figma-cache/
+*.fig
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
