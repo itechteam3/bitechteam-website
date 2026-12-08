@@ -1,12 +1,10 @@
 ---
-import { ENQUIRY_HREF, ENQUIRY_LABEL, FOOTER, SITE_NAME } from "../config/site";
+import { CONTACT_EMAIL, ENQUIRY_HREF, ENQUIRY_LABEL, FOOTER, SITE_NAME, SOCIAL_LINKS } from "../config/site";
 import Logo from "./Logo.astro";
-import Placeholder from "./Placeholder.astro";
 import Tagline from "./Tagline.astro";
 
 const year = new Date().getFullYear();
 const copyright = `© ${year} ${SITE_NAME}. All rights reserved.`;
-const SOCIAL = "Social media links: the BiTechTeam accounts to show (e.g. Facebook, Instagram, X, LinkedIn) and their URLs";
 const company = FOOTER.explore;
 const legal = FOOTER.resources;
 ---
@@ -17,7 +15,17 @@ const legal = FOOTER.resources;
     <div class="grid grid-cols-[190px_150px_235px_150px_1fr] xl:grid-cols-[256px_220px_295px_245px_1fr]">
       <div class="pr-6">
         <a href="/" class="inline-block rounded-md" aria-label="BiTechTeam home"><Logo variant="footer" /></a>
-        <Placeholder label={SOCIAL} dark class="mt-6 !p-3 !text-[12px]" />
+<ul class="mt-6 flex gap-2" aria-label="BiTechTeam on social media">
+          {
+            SOCIAL_LINKS.map((l) => (
+              <li>
+                <a href={l.href} rel="me noopener" target="_blank" aria-label={`${SITE_NAME} on ${l.label} (${l.handle}, opens in a new tab)`} class="flex size-11 items-center justify-center rounded-full bg-white/15 hover:bg-white/25">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4.2"></circle><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"></circle></svg>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
       </div>
       <nav aria-labelledby="f-explore">
         <h2 id="f-explore" class="font-display text-[13px] leading-5 font-semibold">EXPLORE</h2>
@@ -41,6 +49,7 @@ const legal = FOOTER.resources;
         <h2 class="font-display text-[13px] leading-5 font-semibold">{FOOTER.contactHeading}</h2>
         <p class="mt-[10px] max-w-[290px] text-[13px] leading-[21px]">{FOOTER.contactCopy}</p>
         <a href={ENQUIRY_HREF} class="mt-1 text-[13px] leading-[21px] font-semibold underline underline-offset-4">{ENQUIRY_LABEL} →</a>
+        <a href={`mailto:${CONTACT_EMAIL}`} class="mt-1 text-[13px] leading-[21px] hover:underline">{CONTACT_EMAIL}</a>
         <p class="mt-auto pt-10 text-[11px] leading-[19px]">{copyright}</p>
       </div>
     </div>
@@ -74,7 +83,18 @@ const legal = FOOTER.resources;
     <a href={ENQUIRY_HREF} class="mt-4 flex h-12 items-center justify-center rounded-lg bg-sky text-[13px] leading-4 font-semibold text-sky-ink">
       {ENQUIRY_LABEL} →
     </a>
-    <Placeholder label={SOCIAL} dark class="mt-6 !p-3 !text-[13px]" />
+    <a href={`mailto:${CONTACT_EMAIL}`} class="mt-2 flex min-h-11 items-center justify-center text-[14px] leading-[18px] underline underline-offset-4">{CONTACT_EMAIL}</a>
+<ul class="mt-6 flex gap-2" aria-label="BiTechTeam on social media">
+      {
+        SOCIAL_LINKS.map((l) => (
+          <li>
+            <a href={l.href} rel="me noopener" target="_blank" aria-label={`${SITE_NAME} on ${l.label} (${l.handle}, opens in a new tab)`} class="flex size-11 items-center justify-center rounded-full bg-white/15 hover:bg-white/25">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4.2"></circle><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"></circle></svg>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
     <hr class="mt-6 border-white" />
     <p class="mt-[18px] text-[12px] leading-4">{copyright}</p>
   </div>

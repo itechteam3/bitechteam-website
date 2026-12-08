@@ -4,12 +4,14 @@ import * as site from "../config/site";
 import * as bimanage from "./bimanage";
 import * as home from "./home";
 import * as products from "./products";
+import * as blog from "./blog";
+import * as company from "./company";
 import * as services from "./services";
 
 const strings = (v: unknown): string[] =>
   typeof v === "string" ? [v] : Array.isArray(v) ? v.flatMap(strings) : v && typeof v === "object" ? Object.values(v).flatMap(strings) : [];
 
-const all = strings([home, products, bimanage, services, site.FOOTER, site.MAIN_NAV, site.SEO]);
+const all = strings([home, products, bimanage, services, company, blog.BLOG_TOPICS, blog.blogPage, site.FOOTER, site.MAIN_NAV, site.SEO]);
 
 describe("site copy", () => {
   it("has no double spaces or space before punctuation", () => {
@@ -70,5 +72,68 @@ describe("services and packages", () => {
 
   it("routes the start-a-business enquiry to the central contact page", () => {
     expect(services.START_ENQUIRY).toBe("/contact?type=start-a-business");
+  });
+});
+
+describe("blog visibility", () => {
+  const post = (n: number, published = true): blog.Post => ({ slug: `p${n}`, title: `P${n}`, summary: "", topic: "business-set-up", date: `2027-01-0${n}`, published, body: [] });
+
+  it("stays hidden with fewer than 3 published posts", () => {
+    expect(blog.blogVisible([])).toBe(false);
+    expect(blog.blogVisible([post(1), post(2)])).toBe(false);
+    expect(blog.blogVisible([post(1), post(2), post(3, false)])).toBe(false);
+    expect(blog.blogPostPaths([post(1), post(2)])).toEqual([]);
+  });
+
+  it("shows with 3 published posts, but only when switched on", () => {
+    const three = [post(1), post(2), post(3)];
+    expect(blog.blogVisible(three)).toBe(true);
+    expect(blog.blogPostPaths(three).map((p) => p.params.slug)).toEqual(["p1", "p2", "p3"]);
+    expect(blog.blogVisible(three, { enabled: false, minPosts: 3 })).toBe(false);
+  });
+
+  it("is hidden on the live site today and the footer has no Blog link", () => {
+    expect(blog.POSTS.filter((p) => p.published).length).toBeLessThan(3);
+    expect(site.BLOG_ENABLED).toBe(false);
+    expect([...site.FOOTER.explore, ...site.FOOTER.resources].map((l) => l.href)).not.toContain("/blog");
+  });
+});
+
+describe("company pages", () => {
+  it("names the legal pages exactly and links them from the footer", () => {
+    expect(company.LEGAL["/privacy"].name).toBe("Privacy Policy");
+    expect(company.LEGAL["/terms"].name).toBe("Terms of Use");
+    const legal = site.FOOTER.resources.map((l) => [l.label, l.href]);
+    expect(legal).toContainEqual(["Privacy Policy", "/privacy"]);
+    expect(legal).toContainEqual(["Terms of Use", "/terms"]);
+  });
+
+  it("lists the 14 named website templates", () => {
+    expect(company.TEMPLATES).toHaveLength(14);
+  });
+
+  it("shows the six team members from the current site, each with both photo sizes and nothing else", () => {
+    expect(company.TEAM.map((m) => m.name)).toEqual([
+      "Samuel Inyima",
+      "Elijah Ayanlere",
+      "Victor Chisom",
+      "Glory Alozie",
+      "Faith Elijah",
+      "Temilade Adeniran Oluwatoyin",
+    ]);
+    expect(company.TEAM.map((m) => m.role).slice(0, 2)).toEqual(["Founder / CEO", "Technical Co-founder / CTO"]);
+    const expected = company.TEAM.flatMap((m) => [`${m.photo}.webp`, `${m.photo}@2x.webp`]).sort();
+    const files = Object.keys(import.meta.glob("/public/images/team/*")).map((f) => f.split("/").pop());
+    expect(files.sort()).toEqual(expected);
+  });
+
+  it("shows one contact email and only real social accounts", () => {
+    expect(site.CONTACT_EMAIL).toBe("bitechteamlimited@gmail.com");
+    expect(site.SOCIAL_LINKS.map((l) => l.href)).toEqual(["https://www.instagram.com/itechte4m/"]);
+    for (const s of all) for (const m of s.match(/[\w.+-]+@[\w-]+\.[\w.]+/g) ?? []) expect(m).toBe(site.CONTACT_EMAIL);
+  });
+
+  it("shows the no-open-roles state by default", () => {
+    expect(company.JOBS).toEqual([]);
   });
 });

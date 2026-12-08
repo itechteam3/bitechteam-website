@@ -1,0 +1,84 @@
+---
+// Work (Figma "Sitemap / Work"). Case studies and template demos are
+// placeholders until client permission and company-domain demo links exist.
+import InfoCard from "../components/InfoCard.astro";
+import MediaCard from "../components/MediaCard.astro";
+import PageHero from "../components/PageHero.astro";
+import PageSection from "../components/PageSection.astro";
+import Placeholder from "../components/Placeholder.astro";
+import ReadyCta from "../components/ReadyCta.astro";
+import { TEMPLATES, workPage as p } from "../content/company";
+import { isNeeded } from "../content/types";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const tc = p.cases.templatesCard;
+---
+
+<BaseLayout page="/work">
+  <div class="container-site flex flex-col pt-5 pb-8 max-md:!px-4 lg:pt-[38px] lg:pb-[70px]">
+    <PageHero {...p.hero} />
+
+    <div class="mt-8 flex flex-col gap-8 lg:mt-[34px] lg:gap-[34px]">
+      <PageSection id="case-studies" size="plain" heading={p.cases.heading} lead={p.cases.lead}>
+        <ul class="grid gap-[10px] md:grid-cols-2 lg:grid-cols-3 lg:gap-[14px]">
+          {
+            p.cases.items.map((c) => (
+              <li class="flex">
+                <MediaCard media="Approved project image" tag={c.status} mediaHeight="lg" class="w-full">
+                  <Placeholder label={c.placeholder} class="!p-3 !text-[13px]" />
+                </MediaCard>
+              </li>
+            ))
+          }
+          <li class="flex">
+            <MediaCard media="Template previews" tag={tc.tag} href={tc.href} mediaHeight="lg" class="w-full">
+              <h3 class="text-[16px] leading-[19px] font-semibold text-ink lg:text-[17px] lg:leading-[21px]">{tc.title}</h3>
+              <p class="text-[14px] leading-[1.45] text-muted lg:text-[13px]">{tc.body}</p>
+            </MediaCard>
+          </li>
+        </ul>
+      </PageSection>
+
+      <PageSection id="by-service" size="plain" heading={p.byService.heading} lead={p.byService.lead}>
+        <ul class="grid gap-[10px] md:grid-cols-3 lg:gap-[14px]">
+          {
+            p.byService.items.map((s) => (
+              <li class="flex">
+                <InfoCard size="pkg" class="w-full" card={{ title: s.title }}>
+                  <Placeholder label={`${s.title}: approved project examples`} variant="inline" class="self-start" />
+                  <a href={s.href} class="inline-flex h-11 items-center self-start text-[13px] leading-4 font-semibold text-primary hover:underline lg:h-8 lg:text-[12px]">
+                    See the service<span class="sr-only">: {s.title}</span>&nbsp;→
+                  </a>
+                </InfoCard>
+              </li>
+            ))
+          }
+        </ul>
+      </PageSection>
+
+      <PageSection id="templates" size="plain" heading={p.templates.heading} lead={p.templates.lead}>
+        <ul class="mt-1 grid gap-[10px] md:grid-cols-2 lg:mt-[14px] lg:grid-cols-3 lg:gap-[14px]">
+          {
+            TEMPLATES.map((t) => (
+              <li class="flex">
+                <MediaCard media="Template preview" class="w-full !gap-2 lg:!p-[14px]">
+                  <h3 class="text-[15px] leading-[18px] font-semibold text-ink lg:text-[13px] lg:leading-4">{t.name}</h3>
+                  {t.note && <p class="text-[13px] leading-[1.45] text-muted lg:text-[11px]">{t.note}</p>}
+                  {isNeeded(t.demo) ? (
+                    <Placeholder label={t.demo.placeholder} class="!p-2 !text-[12px] lg:!text-[11px]" />
+                  ) : (
+                    <a href={t.demo} class="inline-flex h-11 items-center self-start text-[13px] font-semibold text-primary hover:underline lg:h-8 lg:text-[11px]">
+                      View demo<span class="sr-only">: {t.name}</span>&nbsp;→
+                    </a>
+                  )}
+                </MediaCard>
+              </li>
+            ))
+          }
+        </ul>
+      </PageSection>
+
+      <ReadyCta />
+    </div>
+  </div>
+</BaseLayout>

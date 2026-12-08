@@ -15,21 +15,14 @@ export const featured = {
   } as Text,
   readMore: { label: "Read more", href: "/products/bimanage" },
   visitLabel: "Visit BiManage",
-  illustration: {
-    src: "/images/bimanage-dashboard-products.png",
-    width: 360,
-    height: 402,
-    alt: "Illustration of the BiManage business dashboard with sample data.",
-    caption: "Illustration · sample data",
-  },
   side: {
     tag: "Featured product",
     heading: "BiManage is the featured product",
     body: "Explore the platform's confirmed workflows or talk to BiTechTeam about product information.",
   },
   preview: {
-    tag: "Illustration",
-    body: "The product preview uses sample workspace data, not a live account.",
+    tag: "Product preview",
+    body: "Screens from the BiManage demo workspace, not a live customer account.",
   },
 };
 

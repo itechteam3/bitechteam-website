@@ -1,0 +1,17 @@
+---
+// A number that counts up from 0 when it first scrolls into view
+// (src/scripts/motion.ts). The HTML always holds the final value, so without
+// JavaScript or with reduced motion the real number is shown.
+import { formatCount } from "../lib/motion";
+
+interface Props {
+  value: number;
+  decimals?: number;
+  prefix?: string;
+  suffix?: string;
+  class?: string;
+}
+const { value, decimals = 0, prefix = "", suffix = "", class: className } = Astro.props;
+---
+
+<span class:list={["tabular-nums", className]} data-count={value} data-decimals={decimals} data-prefix={prefix} data-suffix={suffix}>{formatCount(value, { decimals, prefix, suffix })}</span>

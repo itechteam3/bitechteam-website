@@ -1,0 +1,76 @@
+// Tiny motion runtime (no library). Loaded once per page from BaseLayout.
+// - Scroll reveals: main sections fade/rise in once (IntersectionObserver).
+// - Count-ups: [data-count] elements count from 0 to their value when first
+//   visible. The HTML always holds the final value, so without JS or with
+//   reduced motion the real number is shown.
+// - Ambient loops ([data-loop]) pause when off-screen; html.tab-hidden pauses
+//   everything while the tab is hidden.
+// With prefers-reduced-motion: reduce none of this runs (CSS keeps all
+// animation behind prefers-reduced-motion: no-preference as well).
+import { MOTION, easeOutCubic, formatCount } from "../lib/motion";
+
+const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+
+function countUp(el: HTMLElement) {
+  const value = Number(el.dataset.count);
+  if (!Number.isFinite(value)) return;
+  const opts = { decimals: Number(el.dataset.decimals ?? 0), prefix: el.dataset.prefix ?? "", suffix: el.dataset.suffix ?? "" };
+  const final = formatCount(value, opts);
+  if (reduce.matches) {
+    el.textContent = final;
+    return;
+  }
+  const start = performance.now();
+  const step = (now: number) => {
+    const t = Math.min(1, (now - start) / MOTION.count);
+    el.textContent = t < 1 ? formatCount(value * easeOutCubic(t), opts) : final;
+    if (t < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+function init() {
+  const root = document.documentElement;
+  document.addEventListener("visibilitychange", () => root.classList.toggle("tab-hidden", document.hidden));
+  if (reduce.matches || !("IntersectionObserver" in window)) return;
+
+  // Reveal every "leaf" section in main (sections that hold no other section),
+  // except ones that animate themselves (data-no-reveal, e.g. the home hero).
+  const sections = [...document.querySelectorAll<HTMLElement>("main section")].filter(
+    (s) => !s.querySelector("section") && !s.closest("[data-no-reveal]"),
+  );
+  for (const s of sections) {
+    // Already on screen when the script runs: leave it as it is (no flicker).
+    if (s.getBoundingClientRect().top < innerHeight * 0.92) s.classList.add("is-visible");
+    s.setAttribute("data-reveal", "");
+    s.querySelectorAll<HTMLElement>(":is(ul, ol).grid").forEach((list) =>
+      [...list.children].forEach((li, i) => (li as HTMLElement).style.setProperty("--i", String(Math.min(i, MOTION.maxStagger)))),
+    );
+  }
+  const counters = [...document.querySelectorAll<HTMLElement>("[data-count]")];
+  // Start counters at 0 straight away so the final number does not flash first.
+  for (const c of counters) c.textContent = formatCount(0, { decimals: Number(c.dataset.decimals ?? 0), prefix: c.dataset.prefix ?? "", suffix: c.dataset.suffix ?? "" });
+  root.classList.add("motion-js");
+
+  const once = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        const el = e.target as HTMLElement;
+        if (el.hasAttribute("data-count")) countUp(el);
+        else el.classList.add("is-visible");
+        once.unobserve(el);
+      }
+    },
+    { rootMargin: "0px 0px -8% 0px", threshold: 0.05 },
+  );
+  sections.forEach((s) => once.observe(s));
+  counters.forEach((c) => once.observe(c));
+
+  const loops = new IntersectionObserver((entries) => {
+    for (const e of entries) e.target.classList.toggle("is-paused", !e.isIntersecting);
+  });
+  document.querySelectorAll("[data-loop]").forEach((l) => loops.observe(l));
+}
+
+init();

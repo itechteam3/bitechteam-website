@@ -1,0 +1,88 @@
+---
+// A phone drawn in CSS (rounded body, notch, status bar) showing real BiManage
+// screenshots. With two screens the screen slowly scrolls the first and slides
+// to the second (motion.css .device-scroll); reduced motion shows the first.
+import { PHONE_SCREENS, type Screen } from "./screens";
+
+interface Props {
+  screens?: Screen[];
+  /** sizes attribute for the screenshots. */
+  sizes?: string;
+  eager?: boolean;
+  class?: string;
+}
+const { screens = PHONE_SCREENS, sizes = "260px", eager = false, class: className } = Astro.props;
+const animate = screens.length > 1;
+---
+
+<div class:list={["phone", className]} data-loop>
+  <div class="phone-body">
+  <div class="phone-screen">
+    <div class="phone-status" aria-hidden="true"></div>
+    <div class="phone-notch" aria-hidden="true"></div>
+    <div class="phone-viewport">
+      <div class:list={["phone-track", animate && "device-scroll"]}>
+        {
+          screens.map((s, i) => (
+            <img src={s.src} srcset={s.srcset} sizes={sizes} width={s.width} height={s.height} alt={s.alt} loading={eager && i === 0 ? "eager" : "lazy"} decoding="async" />
+          ))
+        }
+      </div>
+    </div>
+  </div>
+  </div>
+</div>
+
+<style>
+  /* Sizes in cqw of the phone's own width, so it scales with its box. */
+  .phone {
+    container-type: inline-size;
+    aspect-ratio: 9 / 17.6;
+  }
+  .phone-body {
+    height: 100%;
+    padding: 3.2cqw;
+    border-radius: 14cqw;
+    background: linear-gradient(160deg, #1f2a3d, #070d18 60%);
+    box-shadow:
+      0 0 0 0.6cqw #3a475c inset,
+      0 24px 48px -18px rgba(3, 18, 52, 0.55);
+  }
+  .phone-screen {
+    position: relative;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 11cqw;
+    background: #00456c;
+  }
+  .phone-status {
+    height: 9cqw;
+    background: #00456c;
+  }
+  .phone-notch {
+    position: absolute;
+    top: 2.2cqw;
+    left: 50%;
+    width: 30cqw;
+    height: 6cqw;
+    margin-left: -15cqw;
+    border-radius: 999px;
+    background: #070d18;
+  }
+  .phone-viewport {
+    position: absolute;
+    inset: 9cqw 0 0;
+    overflow: hidden;
+    background: #fff;
+  }
+  .phone-track {
+    /* Stacked screenshots: 190.2cqw tall each in a 180.2cqw viewport. */
+    --scroll-1: -2.6%;
+    --scroll-2: -52.6%;
+  }
+  .phone-track img {
+    display: block;
+    width: 100%;
+    max-width: none;
+  }
+</style>

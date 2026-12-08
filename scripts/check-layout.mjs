@@ -11,6 +11,8 @@
 //   - an image has no alt text (or fails to load)
 // Below 1024px it also opens the phone menu, checks keyboard handling
 // (focus moves in, Escape closes and returns focus) and audits the open menu.
+// Pages are measured with prefers-reduced-motion: reduce emulated, so every
+// animation is in its final state (--motion measures with motion on).
 //
 //   npm run layout
 //   node scripts/check-layout.mjs --only=/products --widths=360,1440   # pages are found in dist/
@@ -83,6 +85,9 @@ async function browser(width, port) {
   const metrics = (h) => send("Emulation.setDeviceMetricsOverride", { width, height: h, deviceScaleFactor: 1, mobile: width <= PHONE });
   await send("Page.enable");
   await metrics(height);
+  // Measure the final, still layout: emulate reduced motion so scroll reveals,
+  // entrances and loops are off (pass --motion to check with motion on).
+  if (!args.motion) await send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: "reduce" }] });
   if (width <= PHONE) await send("Emulation.setTouchEmulationEnabled", { enabled: true, maxTouchPoints: 5 });
   const shot = async (file, full = false) => {
     let h = height;

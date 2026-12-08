@@ -11,6 +11,7 @@
 @import "@fontsource/poppins/latin-400.css";
 @import "@fontsource/poppins/latin-500.css";
 @import "@fontsource/poppins/latin-600.css";
+@import "./motion.css";
 
 /* Design tokens from the Figma file "BiTechTeam Website Redesign" (Dec 2026).
    Near-duplicate greys, inks, tints and borders are merged into one each. */

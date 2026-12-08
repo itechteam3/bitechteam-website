@@ -1,5 +1,7 @@
 ---
 import Arrow from "../components/Arrow.astro";
+import HeroDevices from "../components/devices/HeroDevices.astro";
+import LaptopFrame from "../components/devices/LaptopFrame.astro";
 import InfoCard from "../components/InfoCard.astro";
 import Placeholder from "../components/Placeholder.astro";
 import SectionIntro from "../components/SectionIntro.astro";
@@ -14,7 +16,7 @@ const heroGradient = "bg-[linear-gradient(80.8deg,#348DFF_20.5%,#0757DA_53.8%,#0
 
 <BaseLayout page="/">
   <!-- Hero -->
-  <section aria-labelledby="hero-title" class="bg-tint px-2 pt-[9px] pb-2 lg:p-4">
+  <section aria-labelledby="hero-title" data-no-reveal class="bg-tint px-2 pt-[9px] pb-2 lg:p-4">
     <div class:list={["on-dark relative overflow-hidden rounded-hero text-white", heroGradient]}>
       <!-- Large faint wordmark -->
       <!-- Drawn as SVG cut at the baseline, so it never adds scrollable overflow. -->
@@ -27,12 +29,11 @@ const heroGradient = "bg-[linear-gradient(80.8deg,#348DFF_20.5%,#0757DA_53.8%,#0
       </svg>
 
       <!-- Desktop art (behind the text column on narrower desktops) -->
-      <figure class="absolute top-5 right-0 hidden w-[min(804px,58%)] lg:block">
-        <img src={hero.art.desktop.src} width={hero.art.desktop.width} height={hero.art.desktop.height} alt={hero.art.alt} fetchpriority="high" class="w-full" />
-        <figcaption class="absolute right-6 bottom-[54px] text-[10px] leading-3 text-white/75">{hero.art.caption}</figcaption>
-      </figure>
+      <div class="absolute top-5 right-0 hidden w-[min(804px,58%)] lg:block">
+        <HeroDevices variant="desktop" />
+      </div>
 
-      <div class="relative flex flex-col font-display px-6 pt-10 md:px-12 lg:min-h-[740px] lg:px-10 lg:pt-[81px] lg:pb-9 xl:min-h-[800px] xl:px-16">
+      <div data-stagger class="relative flex flex-col font-display px-6 pt-10 md:px-12 lg:min-h-[740px] lg:px-10 lg:pt-[81px] lg:pb-9 xl:min-h-[800px] xl:px-16">
         <p class="text-[10px] leading-4 font-medium tracking-[0.08em] uppercase lg:text-[11px] lg:leading-[18px] lg:tracking-[1.8px]">{hero.eyebrow}</p>
         <h1 id="hero-title" class="mt-7 max-w-[620px] text-[28px] leading-[34px] font-semibold tracking-[-0.03em] md:text-[36px] md:leading-[44px] lg:mt-[34px] lg:max-w-[500px] lg:text-[36px] lg:leading-[48px] lg:tracking-[-0.02em] xl:max-w-[620px] xl:text-[40px] xl:leading-[52px]">
           <T v={hero.headline} breaks />
@@ -54,10 +55,9 @@ const heroGradient = "bg-[linear-gradient(80.8deg,#348DFF_20.5%,#0757DA_53.8%,#0
         <p class="mt-[15px] hidden text-[10px] leading-4 uppercase lg:block">{hero.scrollCue}&nbsp;&nbsp;↓</p>
 
         <!-- Phone and tablet art -->
-        <figure class="relative -mx-6 mt-1 w-[calc(100%+48px)] max-w-none md:mx-auto md:w-full md:max-w-[480px] lg:hidden">
-          <img src={hero.art.phone.src} width={hero.art.phone.width} height={hero.art.phone.height} alt={hero.art.alt} class="w-full" />
-          <figcaption class="absolute right-2 bottom-[46px] text-[10px] leading-3 text-white/80">{hero.art.caption}</figcaption>
-        </figure>
+        <div class="relative -mx-6 mt-1 w-[calc(100%+48px)] max-w-none md:mx-auto md:w-full md:max-w-[480px] lg:hidden">
+          <HeroDevices variant="phone" />
+        </div>
         <div class="h-[29px] lg:hidden" aria-hidden="true"></div>
       </div>
     </div>
@@ -90,13 +90,9 @@ const heroGradient = "bg-[linear-gradient(80.8deg,#348DFF_20.5%,#0757DA_53.8%,#0
             </a>
           </div>
         </div>
-        <figure class="w-full max-w-[390px] shrink-0 lg:w-[390px]">
-          <picture>
-            <source media="(min-width: 1024px)" srcset={spotlight.illustration.desktop.src} width={spotlight.illustration.desktop.width} height={spotlight.illustration.desktop.height} />
-            <img src={spotlight.illustration.phone.src} width={spotlight.illustration.phone.width} height={spotlight.illustration.phone.height} alt={spotlight.illustration.alt} loading="lazy" class="w-full rounded-card" />
-          </picture>
-          <figcaption class="mt-[6px] text-[12px] leading-4 text-[#B8CCEB] lg:text-[10px] lg:leading-3">{spotlight.illustration.caption}</figcaption>
-        </figure>
+        <div class="w-full max-w-[460px] shrink-0 pt-2 lg:w-[460px] lg:pt-4">
+          <LaptopFrame sizes="(min-width: 1024px) 410px, 88vw" />
+        </div>
       </div>
     </section>
 

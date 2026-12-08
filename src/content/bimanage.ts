@@ -16,11 +16,7 @@ export const intro = {
 export const showcase = {
   eyebrow: "Business overview",
   heading: "A connected business workspace.",
-  body: "Illustrative interface preview only. Sample content is not live account data.",
-  desktopImage: { src: "/images/bimanage-dashboard-sidebar.png", width: 110, height: 258 },
-  phoneImage: { src: "/images/bimanage-dashboard-strip-phone.png", width: 342, height: 104 },
-  alt: "Illustration of the BiManage dashboard navigation. Sample data only.",
-  caption: "Illustration · interface preview with sample data",
+  body: "Dashboard, inventory and reports in one place. Screens use the BiManage demo workspace.",
 };
 
 export const proof: Section & Needed = {
@@ -56,20 +52,10 @@ export const features: Section & { cards: Card[] } = {
 export const faq = {
   eyebrow: "Before you get started",
   heading: "A few things to know",
-  items: [
-    {
-      q: "Are all features available to every account?",
-      a: { phone: "Feature access can depend on the current account. Confirm availability on the live platform.", desktop: "Feature access can depend on the current platform setup and account. Confirm availability in the live BiManage experience." } as Text,
-    },
-    {
-      q: "Where can I see plans and pricing?",
-      a: { phone: "Plans and pricing: check the live BiManage platform or talk to the team for current details.", desktop: "Check the live BiManage platform or talk to the team for current details." } as Text,
-    },
-    {
-      q: "How do I get help?",
-      a: { phone: "For product help, visit BiManage or talk to us.", desktop: "Visit BiManage for the product experience, or talk to us about product questions and related service enquiries." } as Text,
-    },
-  ],
+  lead: "Answers from the BiManage help centre.",
+  faqLabel: "BiManage FAQ",
+  helpLabel: "Help centre",
+  fallback: "Visit the BiManage help centre",
 };
 
 export const decision = {

@@ -1,0 +1,231 @@
+---
+// Homepage hero art: the BiManage phone (real screenshots) floating with a
+// slight tilt, slowly rotating orbit lines, and HTML cards over it. Replaces
+// the drawn illustration from the Figma file; same box sizes (804×720 desktop,
+// 374×520 phone) so nothing shifts while it loads.
+import CountUp from "../CountUp.astro";
+import PhoneFrame from "./PhoneFrame.astro";
+
+interface Props {
+  variant: "desktop" | "phone";
+  class?: string;
+}
+const { variant, class: className } = Astro.props;
+const bars = [34, 46, 38, 58, 50, 66, 60, 78, 72, 92];
+---
+
+<div class:list={["hero-art", `hero-art--${variant}`, className]} data-loop>
+  <svg class="hero-orbits" viewBox="0 0 804 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none">
+    <g class="device-orbit" style="transform-origin: 430px 370px; transform-box: view-box;">
+      <circle cx="430" cy="370" r="300" stroke="rgba(255,255,255,0.55)" stroke-width="1.2"></circle>
+      <circle cx="218" cy="158" r="6" fill="#7DD3FC"></circle>
+    </g>
+    <g class="device-orbit device-orbit--reverse" style="transform-origin: 400px 420px; transform-box: view-box;">
+      <ellipse cx="400" cy="420" rx="340" ry="120" transform="rotate(-18 400 420)" stroke="rgba(255,255,255,0.5)" stroke-width="1.2"></ellipse>
+    </g>
+    <circle cx="430" cy="370" r="245" stroke="rgba(255,255,255,0.22)" stroke-width="1"></circle>
+  </svg>
+
+  <div class="hero-phone device-float">
+    <PhoneFrame eager sizes={variant === "desktop" ? "(min-width: 1280px) 250px, 190px" : "200px"} />
+  </div>
+
+  <div class="hero-card hero-card--glass device-card" aria-hidden="true">
+    <div class="tilt">
+      <svg class="hero-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><path d="M14 17.5h7M17.5 14v7"></path></svg>
+      <p class="hero-card-title">Everything connected.</p>
+      <p class="hero-card-sub">One business. One dashboard.</p>
+    </div>
+  </div>
+
+  <div class="hero-card hero-card--white device-card device-card--2">
+    <p class="hero-card-label">Total sales</p>
+    <p class="hero-card-value"><CountUp value={1.28} decimals={2} prefix="₦" suffix="m" /></p>
+    <p class="hero-card-up"><span aria-hidden="true">↑</span> <CountUp value={28} suffix="%" /> on the last period</p>
+    <div class="device-bars hero-bars" aria-hidden="true">
+      {bars.map((h, i) => <span style={`height:${h}%;--i:${i}`} class:list={[i >= bars.length - 3 && "is-strong"]}></span>)}
+    </div>
+    <p class="hero-card-foot">BiManage · demo workspace</p>
+  </div>
+
+  {
+    variant === "desktop" && (
+      <div class="hero-card hero-card--white hero-card--activity device-card device-card--3" aria-hidden="true">
+        <p class="hero-card-label">Recent activity</p>
+        <ul class="device-activity hero-activity">
+          <li style="--i:0"><span class="dot dot--blue"></span>Order received</li>
+          <li style="--i:1"><span class="dot dot--green"></span>Invoice paid</li>
+          <li style="--i:2"><span class="dot dot--amber"></span>Stock updated</li>
+        </ul>
+      </div>
+    )
+  }
+</div>
+
+<style>
+  .hero-art {
+    position: relative;
+    container-type: inline-size;
+    width: 100%;
+  }
+  /* cqw on the container itself would refer to an outer container, so the
+     card font size is set on the cards (children of this container). */
+  .hero-art--desktop {
+    aspect-ratio: 804 / 720;
+  }
+  .hero-art--phone {
+    aspect-ratio: 374 / 520;
+  }
+  .hero-art--desktop .hero-card {
+    font-size: 1.62cqw;
+  }
+  .hero-art--phone .hero-card {
+    font-size: 3.1cqw;
+  }
+  .hero-orbits {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .hero-phone {
+    position: absolute;
+    --tilt: 8deg;
+    transform: rotate(var(--tilt));
+  }
+  .hero-art--desktop .hero-phone {
+    left: 36%;
+    top: 11%;
+    width: 31%;
+  }
+  .hero-art--phone .hero-phone {
+    left: 26%;
+    top: 12%;
+    width: 50%;
+  }
+
+  .hero-card {
+    position: absolute;
+    border-radius: 1em;
+    padding: 1em 1.15em;
+    line-height: 1.3;
+  }
+  .hero-card p {
+    margin: 0;
+  }
+  .hero-card--glass {
+    color: #fff;
+    background: rgba(120, 170, 255, 0.32);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+  }
+  .hero-card--white {
+    color: #10243d;
+    background: #fff;
+    box-shadow: 0 18px 40px -18px rgba(3, 18, 52, 0.45);
+  }
+  .hero-art--desktop .hero-card--glass {
+    left: 17%;
+    top: 34%;
+    width: 27%;
+  }
+  .hero-art--desktop .hero-card--white:not(.hero-card--activity) {
+    left: 66%;
+    top: 52%;
+    width: 28%;
+  }
+  .hero-art--desktop .hero-card--activity {
+    left: 12%;
+    top: 64%;
+    width: 22%;
+  }
+  .hero-art--phone .hero-card--glass {
+    left: 4%;
+    top: 22%;
+    width: 46%;
+  }
+  .hero-art--phone .hero-card--white {
+    left: 49%;
+    top: 49%;
+    width: 47%;
+  }
+  .tilt {
+    transform: rotate(-6deg);
+  }
+  .hero-card-icon {
+    width: 1.6em;
+    height: 1.6em;
+  }
+  .hero-card-title {
+    margin-top: 0.6em !important;
+    font-weight: 600;
+    font-size: 1.05em;
+  }
+  .hero-card-sub {
+    margin-top: 0.3em !important;
+    font-size: 0.82em;
+    opacity: 0.9;
+  }
+  .hero-card-label {
+    font-size: 0.72em;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #5c6b80;
+  }
+  .hero-card-value {
+    margin-top: 0.35em !important;
+    font-size: 1.9em;
+    font-weight: 700;
+    line-height: 1.15;
+    color: #0c3a66;
+  }
+  .hero-card-up {
+    margin-top: 0.3em !important;
+    font-size: 0.8em;
+    font-weight: 600;
+    color: #15803d;
+  }
+  .hero-bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 0.28em;
+    height: 2.6em;
+    margin-top: 0.7em;
+  }
+  .hero-bars span {
+    flex: 1;
+    border-radius: 0.2em 0.2em 0 0;
+    background: #93c5fd;
+  }
+  .hero-bars span.is-strong {
+    background: #1d4ed8;
+  }
+  .hero-card-foot {
+    margin-top: 0.6em !important;
+    font-size: 0.7em;
+    color: #5c6b80;
+  }
+  .hero-activity {
+    margin-top: 0.6em;
+    display: grid;
+    gap: 0.55em;
+    font-size: 0.85em;
+    font-weight: 500;
+  }
+  .hero-activity li {
+    display: flex;
+    align-items: center;
+    gap: 0.55em;
+  }
+  .dot {
+    width: 0.6em;
+    height: 0.6em;
+    border-radius: 50%;
+    flex: none;
+  }
+  .dot--blue { background: #246bfd; }
+  .dot--green { background: #16a34a; }
+  .dot--amber { background: #d97706; }
+</style>
