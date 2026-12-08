@@ -1,0 +1,31 @@
+---
+// A clearly marked slot for content that has not been supplied yet.
+// Every instance is collected at build time into src/content/PLACEHOLDERS.md
+// (scripts/placeholders-report.mjs reads the data-placeholder attribute).
+// Never replace a placeholder with invented clients, quotes, numbers, names or facts.
+interface Props {
+  label: string;
+  /** block: a box; inline: sits inside a line of text. */
+  variant?: "block" | "inline";
+  /** Light text for use on dark or blue backgrounds. */
+  dark?: boolean;
+  class?: string;
+}
+const { label, variant = "block", dark = false, class: className } = Astro.props;
+const Tag = variant === "inline" ? "span" : "div";
+---
+
+<Tag
+  data-placeholder={label}
+  class:list={[
+    "border-2 border-dashed border-amber-line font-sans",
+    dark ? "bg-amber-line/10 text-amber-100" : "bg-amber-soft text-amber",
+    variant === "inline"
+      ? "inline-block rounded-md px-2 py-0.5 align-middle text-[0.75em] leading-snug font-semibold"
+      : "block rounded-card p-4 text-[14px] leading-normal",
+    className,
+  ]}
+>
+  <strong class="font-bold">Content needed:</strong>
+  {label}
+</Tag>

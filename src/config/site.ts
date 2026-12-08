@@ -1,0 +1,97 @@
+// Site-wide settings. Content for each page lives in src/content/*.ts.
+
+export const SITE_URL = "https://www.bitechteam.org";
+export const SITE_NAME = "BiTechTeam";
+export const SITE_LANG = "en-NG";
+
+/**
+ * The ONE company one-liner. The design used several different lines in
+ * different places; they all read from here. Samuel chooses the final wording
+ * (three options are being proposed). While it starts with "[" it renders as a
+ * visible "Content needed" placeholder.
+ */
+export const SITE_TAGLINE = "[Company one-liner: Samuel to choose]";
+
+/** The tagline inside the logo lockup (part of the existing logo artwork). */
+export const LOGO_TAGLINE = "Driven by Innovation. Built for Growth.";
+
+/** Live BiManage product. "Visit BiManage" goes here. */
+export const BIMANAGE_URL = "https://bimanage-frontend.vercel.app";
+
+/** Every enquiry button uses this label and goes to the contact page. */
+export const ENQUIRY_LABEL = "Talk to us";
+export const ENQUIRY_HREF = "/contact";
+
+/** The blog is built later but stays hidden until it has at least 3 posts. */
+export const BLOG_ENABLED = false;
+
+export type NavLink = { label: string; href: string };
+
+export const MAIN_NAV: NavLink[] = [
+  { label: "Products", href: "/products" },
+  { label: "Services", href: "/services" },
+  { label: "Work", href: "/work" },
+  { label: "About", href: "/about" },
+  { label: "Contact", href: "/contact" },
+];
+
+const blog = (links: (NavLink & { blog?: boolean })[]): NavLink[] =>
+  links.filter((l) => !l.blog || BLOG_ENABLED).map(({ label, href }) => ({ label, href }));
+
+export const FOOTER = {
+  explore: blog([
+    { label: "Products", href: "/products" },
+    { label: "Services", href: "/services" },
+    { label: "Packages", href: "/packages" },
+    { label: "Work", href: "/work" },
+    { label: "About", href: "/about" },
+    { label: "Blog", href: "/blog", blog: true },
+    { label: "Careers", href: "/careers" },
+    { label: "Contact", href: "/contact" },
+  ]),
+  services: [
+    { label: "Software & Web", href: "/services/software-and-web" },
+    { label: "Digital Marketing & Content", href: "/services/digital-marketing-and-content" },
+    { label: "Business Setup & Development", href: "/services/business-setup-and-development" },
+    { label: "Data & AI Automation", href: "/services/data-and-ai-automation" },
+    { label: "Training & Consultancy", href: "/services/training-and-consultancy" },
+  ] as NavLink[],
+  resources: blog([
+    { label: "FAQ", href: "/faq" },
+    { label: "Blog", href: "/blog", blog: true },
+    { label: "Careers", href: "/careers" },
+    { label: "Privacy Policy", href: "/privacy-policy" },
+    { label: "Terms of Use", href: "/terms-of-use" },
+  ]),
+  contactHeading: "Have a question or a project in mind?",
+  contactCopy: "Tell us what you are building and we will help you take the next step.",
+};
+
+/**
+ * Per-page SEO. Titles and descriptions are drafts taken from the page copy;
+ * `draft: true` keeps them on the placeholder list until they are approved.
+ */
+export type PageSeo = { title: string; description: string; draft?: boolean };
+
+export const SEO: Record<string, PageSeo> = {
+  "/": {
+    title: "BiTechTeam | Technology and business support",
+    description:
+      "BiTechTeam helps businesses start, operate and grow through technology solutions, digital services and practical business support.",
+    draft: true,
+  },
+  "/products": {
+    title: "Products | BiTechTeam",
+    description:
+      "Software we build and run for businesses. Explore BiManage, a BiTechTeam product for connected business operations.",
+    draft: true,
+  },
+  "/products/bimanage": {
+    title: "BiManage | A BiTechTeam product",
+    description:
+      "BiManage, a BiTechTeam product: a connected workspace for inventory, sales, orders, invoices, online store, wallets, projects and support.",
+    draft: true,
+  },
+};
+
+export const canonical = (path: string) => SITE_URL + (path === "/" ? "/" : path.replace(/\/$/, ""));

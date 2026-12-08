@@ -1,0 +1,81 @@
+---
+import { ENQUIRY_HREF, ENQUIRY_LABEL, FOOTER, SITE_NAME } from "../config/site";
+import Logo from "./Logo.astro";
+import Placeholder from "./Placeholder.astro";
+import Tagline from "./Tagline.astro";
+
+const year = new Date().getFullYear();
+const copyright = `© ${year} ${SITE_NAME}. All rights reserved.`;
+const SOCIAL = "Social media links: the BiTechTeam accounts to show (e.g. Facebook, Instagram, X, LinkedIn) and their URLs";
+const company = FOOTER.explore;
+const legal = FOOTER.resources;
+---
+
+<footer class="on-dark bg-[linear-gradient(180deg,#9EC7FF_0%,#337AFA_22%,#054DEB_100%)] text-white">
+  <!-- Desktop (1024px and up) -->
+  <div class="container-site hidden pt-[78px] pb-[29px] lg:block">
+    <div class="grid grid-cols-[190px_150px_235px_150px_1fr] xl:grid-cols-[256px_220px_295px_245px_1fr]">
+      <div class="pr-6">
+        <a href="/" class="inline-block rounded-md" aria-label="BiTechTeam home"><Logo variant="footer" /></a>
+        <Placeholder label={SOCIAL} dark class="mt-6 !p-3 !text-[12px]" />
+      </div>
+      <nav aria-labelledby="f-explore">
+        <h2 id="f-explore" class="font-display text-[13px] leading-5 font-semibold">EXPLORE</h2>
+        <ul class="mt-[10px]">
+          {company.map((l) => <li><a class="text-[13px] leading-[21px] hover:underline" href={l.href}>{l.label}</a></li>)}
+        </ul>
+      </nav>
+      <nav aria-labelledby="f-services">
+        <h2 id="f-services" class="font-display text-[13px] leading-5 font-semibold">WHAT WE DO</h2>
+        <ul class="mt-[10px]">
+          {FOOTER.services.map((l) => <li><a class="text-[13px] leading-[21px] hover:underline" href={l.href}>{l.label}</a></li>)}
+        </ul>
+      </nav>
+      <nav aria-labelledby="f-resources">
+        <h2 id="f-resources" class="font-display text-[13px] leading-5 font-semibold">RESOURCES</h2>
+        <ul class="mt-[10px]">
+          {legal.map((l) => <li><a class="text-[13px] leading-[21px] hover:underline" href={l.href}>{l.label}</a></li>)}
+        </ul>
+      </nav>
+      <div class="flex flex-col">
+        <h2 class="font-display text-[13px] leading-5 font-semibold">{FOOTER.contactHeading}</h2>
+        <p class="mt-[10px] max-w-[290px] text-[13px] leading-[21px]">{FOOTER.contactCopy}</p>
+        <a href={ENQUIRY_HREF} class="mt-1 text-[13px] leading-[21px] font-semibold underline underline-offset-4">{ENQUIRY_LABEL} →</a>
+        <p class="mt-auto pt-10 text-[11px] leading-[19px]">{copyright}</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Phone and tablet (below 1024px) -->
+  <div class="container-site pt-[35px] pb-[30px] lg:hidden">
+    <a href="/" class="inline-flex min-h-11 items-center rounded-md" aria-label="BiTechTeam home"><Logo variant="footer-phone" /></a>
+    <Tagline dark class="mt-4 !p-3 !text-[13px]" />
+    <div class="mt-8 grid grid-cols-2 gap-x-4 gap-y-6 md:grid-cols-3">
+      <nav aria-labelledby="fp-services">
+        <h2 id="fp-services" class="text-[13px] leading-4 font-semibold">Services</h2>
+        <ul class="mt-1">
+          {FOOTER.services.map((l) => <li><a class="flex min-h-11 items-center text-[14px] leading-[18px]" href={l.href}>{l.label}</a></li>)}
+        </ul>
+      </nav>
+      <nav aria-labelledby="fp-company">
+        <h2 id="fp-company" class="text-[13px] leading-4 font-semibold">Company</h2>
+        <ul class="mt-1">
+          {company.map((l) => <li><a class="flex min-h-11 items-center text-[14px] leading-[18px]" href={l.href}>{l.label}</a></li>)}
+        </ul>
+      </nav>
+      <nav aria-labelledby="fp-legal">
+        <h2 id="fp-legal" class="text-[13px] leading-4 font-semibold">Legal</h2>
+        <ul class="mt-1">
+          {legal.filter((l) => l.label !== "Careers").map((l) => <li><a class="flex min-h-11 items-center text-[14px] leading-[18px]" href={l.href}>{l.label}</a></li>)}
+        </ul>
+      </nav>
+    </div>
+    <p class="mt-8 text-[14px] leading-5 font-medium">{FOOTER.contactHeading}</p>
+    <a href={ENQUIRY_HREF} class="mt-4 flex h-12 items-center justify-center rounded-lg bg-sky text-[13px] leading-4 font-semibold text-sky-ink">
+      {ENQUIRY_LABEL} →
+    </a>
+    <Placeholder label={SOCIAL} dark class="mt-6 !p-3 !text-[13px]" />
+    <hr class="mt-6 border-white" />
+    <p class="mt-[18px] text-[12px] leading-4">{copyright}</p>
+  </div>
+</footer>

@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+/* Self-hosted fonts (latin subset, font-display: swap). Inter for everything
+   except where the Figma file sets Poppins: the BiTechTeam wordmark and logo
+   tagline, the whole homepage hero (eyebrow, headline, body, buttons, notes)
+   and the desktop footer headings. Poppins 400/500/600 are the weights used. */
+@import "@fontsource/inter/latin-400.css";
+@import "@fontsource/inter/latin-500.css";
+@import "@fontsource/inter/latin-600.css";
+@import "@fontsource/inter/latin-700.css";
+@import "@fontsource/poppins/latin-400.css";
+@import "@fontsource/poppins/latin-500.css";
+@import "@fontsource/poppins/latin-600.css";
+
+/* Design tokens from the Figma file "BiTechTeam Website Redesign" (Dec 2026).
+   Near-duplicate greys, inks, tints and borders are merged into one each. */
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Poppins", "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  /* Brand blues */
+  --color-primary: #246bfd;
+  --color-primary-dark: #145ce8;
+  --color-primary-soft: #eaf1ff;
+  --color-primary-deep: #0444c2; /* text on white buttons over blue */
+
+  /* Dark surfaces */
+  --color-navy: #10203f; /* phone header, mobile menu */
+  --color-night: #101b2b; /* desktop header */
+  --color-panel: #10243d; /* dark cards and sections */
+  --color-divider-dark: #1d2c3f;
+
+  /* Text */
+  --color-ink: #0f1f38;
+  --color-muted: #5c6b80;
+  --color-subtle: #8593a3;
+  --color-on-dark: #d6e2f8;
+  --color-on-dark-accent: #9fc0ff;
+
+  /* Light surfaces and lines */
+  --color-tint: #f2f6fc;
+  --color-tint-strong: #eaf1fb;
+  --color-line: #e0e8f2;
+
+  /* Footer */
+  --color-sky: #38bdf8;
+  --color-sky-ink: #062b70;
+
+  /* Placeholder marker */
+  --color-amber: #b45309;
+  --color-amber-soft: #fffbeb;
+  --color-amber-line: #f59e0b;
+
+  --radius-card: 12px;
+  --radius-panel: 14px;
+  --radius-hero: 28px;
+
+  --shadow-card: 0 1px 4px rgba(0, 51, 89, 0.05);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+    font-size: 15px;
+    line-height: 1.5;
+    overflow-x: clip;
+  }
+  /* Keyboard focus: always visible, never removed. */
+  :focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  .on-dark :focus-visible,
+  .on-dark:focus-visible {
+    outline-color: #ffffff;
+  }
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+@layer components {
+  .container-site {
+    @apply mx-auto w-full max-w-[1440px] px-6 md:px-10 xl:px-16;
+  }
+  .eyebrow {
+    @apply text-[10px] leading-3 font-bold tracking-[0.02em] text-primary-dark uppercase;
+  }
+}

@@ -1,0 +1,25 @@
+---
+// Renders copy that may differ between the phone and desktop designs.
+// The phone wording shows below 1024px, the desktop wording from 1024px.
+import type { Text } from "../content/types";
+
+interface Props {
+  v: Text;
+  /** Keep line breaks written into the desktop copy ("\n"). */
+  breaks?: boolean;
+}
+const { v, breaks = false } = Astro.props;
+---
+
+{
+  typeof v === "string" ? (
+    <Fragment>{v}</Fragment>
+  ) : v.phone === v.desktop ? (
+    <Fragment>{v.phone}</Fragment>
+  ) : (
+    <Fragment>
+      <span class="lg:hidden">{v.phone}</span>
+      <span class:list={["hidden lg:inline", breaks && "whitespace-pre-line"]}>{v.desktop}</span>
+    </Fragment>
+  )
+}

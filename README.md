@@ -1,9 +1,88 @@
 # BiTechTeam website
 
-The company website for BiTechTeam (www.bitechteam.org).
+The company website for BiTechTeam (www.bitechteam.org), rebuilt from the Figma
+file "BiTechTeam Website Redesign" (Dec 2026).
 
-Work in progress: the site is being rebuilt in a series of pull requests.
+Static site: [Astro 5](https://astro.build) + Tailwind CSS 4, TypeScript. No
+client JavaScript except a small inline script for the phone menu.
 
 ## Security
 
 No secrets in this repo; configure via Vercel environment variables.
+
+This repository is public. Never commit API keys, tokens, `.env` files, enquiry
+data, personal data or design source files (the Figma cache). `.env*` is
+gitignored; if a setting is ever needed, add a `.env.example` with empty values.
+The admin service will live in a separate private repository.
+
+## Run it
+
+Node 20 or newer.
+
+```sh
+npm install
+npm run dev       # http://localhost:4321
+npm run build     # static output in dist/, then refreshes src/content/PLACEHOLDERS.md
+npm run preview   # serves dist/ on http://localhost:4679
+npm run check     # astro check (types + templates)
+npm test          # vitest content rules (max 2 workers)
+npm run layout    # responsive layout check (needs a build first; see below)
+```
+
+## Structure
+
+```
+src/
+  config/site.ts        site URL, nav, footer links, SEO per page, SITE_TAGLINE, BiManage URL
+  content/              page copy as typed data (home.ts, products.ts, bimanage.ts)
+    types.ts            shared shapes; Text = one string or { phone, desktop }
+    PLACEHOLDERS.md     generated list of every "Content needed" slot
+  components/           Header (with phone menu), Footer, Logo, Placeholder, Tagline, ...
+  layouts/BaseLayout    <head> (title, description, canonical, favicon), skip link, landmarks
+  pages/                index, products/index, products/bimanage
+  styles/global.css     Tailwind import, fonts, design tokens (@theme)
+public/                 favicon (from the current site), logo marks, illustrations
+scripts/
+  check-layout.mjs      headless Chrome/Edge layout check
+  placeholders-report.mjs
+```
+
+Content lives in `src/content/*.ts` so the admin (a later PR) can supply the same
+shapes. Copy that differs between the phone and desktop designs is stored as
+`{ phone, desktop }`; phone wording shows below 1024px.
+
+## Placeholders
+
+Anything not yet supplied (team, story, contact details, case studies, BiManage
+audience groups and product proof, social links, the company one-liner) renders
+as a dashed amber box starting "Content needed:" via
+`<Placeholder label="…" />`. Never replace one with invented clients, quotes,
+numbers, names or facts.
+
+Every build scans `dist/` and rewrites `src/content/PLACEHOLDERS.md` with each
+placeholder, its page, and the draft SEO entries still to approve.
+`node scripts/placeholders-report.mjs --check` fails if the committed list is out
+of date.
+
+The company one-liner is one constant, `SITE_TAGLINE` in `src/config/site.ts`.
+While it starts with `[` it shows as a placeholder.
+
+## Layout check
+
+```sh
+npm run build && npm run layout
+```
+
+Starts `astro preview` on port 4679 and headless Chrome/Edge (DevTools ports
+9900+, at most 2 at once). Each page is checked at 360, 390, 768, 1024, 1280 and
+1440px for sideways scroll, elements wider than the screen or their card, cut-off
+or squeezed text, overlapping controls, tap targets under 44px on phones, and
+images without alt text. Below 1024px it also opens the phone menu and checks
+keyboard handling. Failures are saved to `layout-check/` (gitignored). Set
+`CHROME_PATH` if Chrome/Edge is not found.
+
+## Deploy
+
+Vercel, static. Framework preset: Astro. Build command `npm run build`, output
+directory `dist`. No adapter or server functions yet. Canonical URLs point to
+`https://www.bitechteam.org`.

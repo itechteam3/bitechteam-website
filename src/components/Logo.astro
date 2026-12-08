@@ -1,0 +1,38 @@
+---
+// BiTechTeam logo lockup: monogram + wordmark (Poppins 600) + logo tagline.
+import { LOGO_TAGLINE, SITE_NAME } from "../config/site";
+
+interface Props {
+  /** header: blue mark, desktop sizes. footer: white mark. tile: mark only (phone header). */
+  variant?: "header" | "footer" | "footer-phone" | "tile";
+  class?: string;
+}
+const { variant = "header", class: className } = Astro.props;
+const white = variant === "footer" || variant === "footer-phone";
+const mark = white ? "/images/monogram-white.png" : "/images/monogram-blue.png";
+---
+
+{
+  variant === "tile" ? (
+    <span class:list={["flex size-[50px] items-center justify-center", className]}>
+      <img src={mark} alt="" width="34" height="36" class="h-[36px] w-auto" />
+      <span class="sr-only">{SITE_NAME}</span>
+    </span>
+  ) : variant === "footer-phone" ? (
+    <span class:list={["flex items-center gap-2", className]}>
+      <img src={mark} alt="" width="28" height="30" class="h-[30px] w-auto" />
+      <span class="flex flex-col">
+        <span class="font-display text-[13px] leading-5 font-semibold text-white">{SITE_NAME}</span>
+        <span class="font-display text-[10px] leading-3 text-white/90">{LOGO_TAGLINE}</span>
+      </span>
+    </span>
+  ) : (
+    <span class:list={["flex items-center gap-[5px]", className]}>
+      <img src={mark} alt="" width="47" height="50" class="h-[47px] w-auto" />
+      <span class="flex flex-col">
+        <span class="font-display text-[19.2px] leading-[29px] font-semibold text-white">{SITE_NAME}</span>
+        <span class="-mt-[3px] font-display text-[7px] leading-[9px] text-white/90">{LOGO_TAGLINE}</span>
+      </span>
+    </span>
+  )
+}
