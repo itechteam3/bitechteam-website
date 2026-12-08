@@ -1,0 +1,11 @@
+---
+// "Ready to move forward?" with a full-width "Talk to us" link card
+// (Packages, Work, About, Blog, Careers, FAQ).
+import { readyCta } from "../content/company";
+import InfoCard from "./InfoCard.astro";
+import PageSection from "./PageSection.astro";
+---
+
+<PageSection id="talk" size="plain" heading={readyCta.heading} lead={readyCta.lead}>
+  <InfoCard size="pkg" card={readyCta.card} />
+</PageSection>

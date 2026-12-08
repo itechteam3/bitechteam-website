@@ -1,0 +1,45 @@
+---
+// FAQ (Figma "Sitemap / FAQ"). Bracketed answers in Figma are placeholders;
+// BiManage answers stay placeholders until the product owner verifies them.
+import PageHero from "../components/PageHero.astro";
+import PageSection from "../components/PageSection.astro";
+import Placeholder from "../components/Placeholder.astro";
+import ReadyCta from "../components/ReadyCta.astro";
+import { faqPage as p } from "../content/company";
+import { isNeeded } from "../content/types";
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout page="/faq">
+  <div class="container-site flex flex-col pt-5 pb-8 max-md:!px-4 lg:pt-[38px] lg:pb-[70px]">
+    <PageHero {...p.hero} />
+
+    <div class="mt-8 flex flex-col gap-8 lg:mt-[34px] lg:gap-[34px]">
+      {
+        p.groups.map((g) => (
+          <PageSection id={g.id} size="plain" heading={g.heading} lead={g.lead}>
+            <ul class="grid gap-[10px] md:grid-cols-2 lg:gap-[14px]">
+              {g.items.map((f) => (
+                <li class="flex">
+                  {f.q ? (
+                    <div class="flex w-full flex-col gap-2 rounded-card border border-[#E3E8F1] bg-white p-4 lg:p-[18px]">
+                      <h3 class="text-[16px] leading-[19px] font-semibold text-ink lg:text-[17px] lg:leading-[21px]">{f.q}</h3>
+                      {isNeeded(f.a) ? (
+                        <Placeholder label={f.a.placeholder} class="!p-3 !text-[13px]" />
+                      ) : (
+                        <p class="text-[14px] leading-[1.45] text-muted lg:text-[13px]">{f.a}</p>
+                      )}
+                    </div>
+                  ) : (
+                    isNeeded(f.a) && <Placeholder label={f.a.placeholder} class="w-full" />
+                  )}
+                </li>
+              ))}
+            </ul>
+          </PageSection>
+        ))
+      }
+      <ReadyCta />
+    </div>
+  </div>
+</BaseLayout>

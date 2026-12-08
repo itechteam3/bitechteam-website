@@ -41,7 +41,8 @@ src/
                         PageHero, PageSection, CardGrid, Breadcrumbs, EndCta, Icon, ...
   layouts/BaseLayout    <head> (title, description, canonical, favicon), skip link, landmarks
   pages/                index, products/, services/ (index + [slug] for the 5 service
-                        lines), start-a-business, packages
+                        lines), start-a-business, packages, work, about, careers/
+                        (index + [slug] per open role), faq, privacy, terms, blog/, 404
   styles/global.css     Tailwind import, fonts, design tokens (@theme)
 public/                 favicon (from the current site), logo marks, illustrations
 scripts/
@@ -68,6 +69,20 @@ of date.
 
 The company one-liner is one constant, `SITE_TAGLINE` in `src/config/site.ts`.
 While it starts with `[` it shows as a placeholder.
+
+## Blog and careers
+
+The blog is built but hidden: `/blog` and `/blog/[slug]` are only generated, and
+the footer only links to them, when `BLOG.enabled` is true **and** at least 3
+posts in `src/content/blog.ts` are published (`blogVisible()`, covered by
+tests). While hidden, `/blog` returns the 404 page.
+
+Job listings come from `JOBS` in `src/content/company.ts`. Empty (the default)
+shows the "no open roles" state; each role gets its own `/careers/[slug]` page.
+
+To check the blog and job templates, build with sample content:
+`CONTENT_PREVIEW=1 npx astro build && npm run layout`. Never set
+`CONTENT_PREVIEW` in production.
 
 ## Layout check
 

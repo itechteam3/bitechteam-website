@@ -7,9 +7,13 @@ import { SEO, SITE_LANG, SITE_NAME, canonical } from "../config/site";
 interface Props {
   /** Key into SEO in src/config/site.ts, e.g. "/products". */
   page: string;
+  /** Keep the page out of search results (the 404 page). */
+  noindex?: boolean;
+  /** Override SEO[page] (pages built from data, e.g. blog posts, job listings). */
+  seo?: { title: string; description: string };
 }
-const { page } = Astro.props;
-const seo = SEO[page] ?? { title: SITE_NAME, description: "" };
+const { page, noindex = false, seo: override } = Astro.props;
+const seo = override ?? SEO[page] ?? { title: SITE_NAME, description: "" };
 const url = canonical(page);
 ---
 
@@ -20,7 +24,7 @@ const url = canonical(page);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{seo.title}</title>
     <meta name="description" content={seo.description} />
-    <link rel="canonical" href={url} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={url} />}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={SITE_NAME} />
     <meta property="og:title" content={seo.title} />

@@ -1,4 +1,5 @@
 // Site-wide settings. Content for each page lives in src/content/*.ts.
+import { blogVisible } from "../content/blog";
 
 export const SITE_URL = "https://www.bitechteam.org";
 export const SITE_NAME = "BiTechTeam";
@@ -22,8 +23,12 @@ export const BIMANAGE_URL = "https://bimanage-frontend.vercel.app";
 export const ENQUIRY_LABEL = "Talk to us";
 export const ENQUIRY_HREF = "/contact";
 
-/** The blog is built later but stays hidden until it has at least 3 posts. */
-export const BLOG_ENABLED = false;
+/**
+ * The blog is built but hidden until it is switched on and has at least 3
+ * published posts (src/content/blog.ts). While hidden, /blog is not built
+ * (it returns the 404 page) and no link points to it.
+ */
+export const BLOG_ENABLED = blogVisible();
 
 export type NavLink = { label: string; href: string };
 
@@ -60,8 +65,8 @@ export const FOOTER = {
     { label: "FAQ", href: "/faq" },
     { label: "Blog", href: "/blog", blog: true },
     { label: "Careers", href: "/careers" },
-    { label: "Privacy Policy", href: "/privacy-policy" },
-    { label: "Terms of Use", href: "/terms-of-use" },
+    { label: "Privacy Policy", href: "/privacy" },
+    { label: "Terms of Use", href: "/terms" },
   ]),
   contactHeading: "Have a question or a project in mind?",
   contactCopy: "Tell us what you are building and we will help you take the next step.",
@@ -133,6 +138,45 @@ export const SEO: Record<string, PageSeo> = {
     title: "Packages | BiTechTeam",
     description: "Explore BiTechTeam service packages, filter by duration, category or service line, and request the package that fits your needs.",
     draft: true,
+  },
+  "/work": {
+    title: "Work | BiTechTeam",
+    description: "Approved BiTechTeam case studies and website templates. Only approved client work and verified outcomes are published.",
+    draft: true,
+  },
+  "/about": {
+    title: "About | BiTechTeam",
+    description: "BiTechTeam brings strategy, design and technology together to help businesses start, run and grow. Meet the team.",
+    draft: true,
+  },
+  "/blog": {
+    title: "Blog | BiTechTeam",
+    description: "Practical guides, startup roadmaps and news for business owners and growing teams from BiTechTeam.",
+    draft: true,
+  },
+  "/careers": {
+    title: "Careers | BiTechTeam",
+    description: "Work with BiTechTeam across strategy, design, technology and business development. See open roles and how to apply.",
+    draft: true,
+  },
+  "/faq": {
+    title: "FAQ | BiTechTeam",
+    description: "Answers about BiTechTeam services, business set up, quotes and BiManage.",
+    draft: true,
+  },
+  "/privacy": {
+    title: "Privacy Policy | BiTechTeam",
+    description: "How BiTechTeam handles personal information submitted through this website.",
+    draft: true,
+  },
+  "/terms": {
+    title: "Terms of Use | BiTechTeam",
+    description: "The terms for using the BiTechTeam website and the services described on it.",
+    draft: true,
+  },
+  "/404": {
+    title: "Page not found | BiTechTeam",
+    description: "The page you were looking for could not be found.",
   },
 };
 

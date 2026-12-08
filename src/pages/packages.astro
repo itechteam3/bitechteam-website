@@ -7,6 +7,7 @@ import InfoCard from "../components/InfoCard.astro";
 import PageHero from "../components/PageHero.astro";
 import PageSection from "../components/PageSection.astro";
 import Placeholder from "../components/Placeholder.astro";
+import ReadyCta from "../components/ReadyCta.astro";
 import { PACKAGE_FILTERS, PACKAGE_REQUEST, PACKAGES, packagesPage as p } from "../content/services";
 import BaseLayout from "../layouts/BaseLayout.astro";
 
@@ -80,9 +81,7 @@ const filters = [
         </ol>
       </PageSection>
 
-      <PageSection id="talk" size="plain" heading={p.cta.heading} lead={p.cta.lead}>
-        <InfoCard size="pkg" card={p.cta.card} />
-      </PageSection>
+      <ReadyCta />
     </div>
   </div>
 </BaseLayout>
