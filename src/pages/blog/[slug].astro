@@ -1,0 +1,43 @@
+---
+// Blog article template (not in Figma; built in the inner-page style).
+// No pages are generated while the blog is hidden (see blogPostPaths()).
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import PageHero from "../../components/PageHero.astro";
+import ReadyCta from "../../components/ReadyCta.astro";
+import { BLOG_TOPICS, type Post, blogPostPaths } from "../../content/blog";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+export function getStaticPaths() {
+  return blogPostPaths();
+}
+
+interface Props {
+  post: Post;
+}
+const { post } = Astro.props as Props;
+const path = `/blog/${post.slug}`;
+const topic = BLOG_TOPICS.find((t) => t.id === post.topic)?.title ?? "Blog";
+const date = new Date(post.date + "T00:00:00Z").toLocaleDateString("en-NG", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+---
+
+<BaseLayout page={path} seo={{ title: `${post.title} | BiTechTeam blog`, description: post.summary }}>
+  <div class="container-site flex flex-col pt-[6px] pb-8 max-md:!px-4 lg:pt-3 lg:pb-[70px]">
+    <Breadcrumbs
+      class="mb-[2px] lg:mb-[10px]"
+      items={[
+        { label: "Home", href: "/" },
+        { label: "Blog", href: "/blog" },
+        { label: post.title, href: path },
+      ]}
+    />
+    <PageHero eyebrow={topic} title={post.title} lead={post.summary}>
+      <p class="mt-3 text-[13px] leading-4 text-on-dark-accent lg:mt-[18px]"><time datetime={post.date}>{date}</time></p>
+    </PageHero>
+
+    <article aria-labelledby="page-title" class="mt-8 max-w-[720px] space-y-5 text-[16px] leading-[1.65] text-ink lg:mt-[34px] lg:text-[17px]">
+      {post.body.map((para) => <p>{para}</p>)}
+    </article>
+
+    <div class="mt-10 lg:mt-[60px]"><ReadyCta /></div>
+  </div>
+</BaseLayout>

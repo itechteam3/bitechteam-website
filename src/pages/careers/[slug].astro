@@ -1,0 +1,51 @@
+---
+// Job listing template. One page per open role in openJobs(); none are built
+// while there are no open roles.
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import PageHero from "../../components/PageHero.astro";
+import PageSection from "../../components/PageSection.astro";
+import { type Job, openJobs } from "../../content/company";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+export function getStaticPaths() {
+  return openJobs().map((job) => ({ params: { slug: job.slug }, props: { job } }));
+}
+
+interface Props {
+  job: Job;
+}
+const { job } = Astro.props as Props;
+const path = `/careers/${job.slug}`;
+---
+
+<BaseLayout page={path} seo={{ title: `${job.title} | Careers | BiTechTeam`, description: job.summary }}>
+  <div class="container-site flex flex-col pt-[6px] pb-8 max-md:!px-4 lg:pt-3 lg:pb-[70px]">
+    <Breadcrumbs
+      class="mb-[2px] lg:mb-[10px]"
+      items={[
+        { label: "Home", href: "/" },
+        { label: "Careers", href: "/careers" },
+        { label: job.title, href: path },
+      ]}
+    />
+    <PageHero eyebrow={`${job.type} · ${job.location}`} title={job.title} lead={job.summary} />
+
+    <div class="mt-8 flex flex-col gap-8 lg:mt-[34px] lg:gap-[34px]">
+      <PageSection id="responsibilities" size="plain" heading="Responsibilities">
+        <ul class="list-disc space-y-1 pl-5 text-[15px] leading-[1.5] text-muted lg:text-[14px]">
+          {job.responsibilities.map((r) => <li>{r}</li>)}
+        </ul>
+      </PageSection>
+      <PageSection id="requirements" size="plain" heading="Requirements">
+        <ul class="list-disc space-y-1 pl-5 text-[15px] leading-[1.5] text-muted lg:text-[14px]">
+          {job.requirements.map((r) => <li>{r}</li>)}
+        </ul>
+      </PageSection>
+      <PageSection id="how-to-apply" size="plain" heading="How to apply">
+        <a href={job.apply.href} class="inline-flex h-11 items-center self-start rounded-lg bg-primary px-4 text-[13px] font-semibold text-white hover:bg-primary-dark">
+          {job.apply.label}
+        </a>
+      </PageSection>
+    </div>
+  </div>
+</BaseLayout>

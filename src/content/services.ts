@@ -437,9 +437,4 @@ export const packagesPage = {
       { title: "Confirm", body: "BiTechTeam confirms scope, availability and pricing.", icon: "shield" },
     ],
   },
-  cta: {
-    heading: "Ready to move forward?",
-    lead: "Tell us what you are building and the right next step can be discussed.",
-    card: { title: "Talk to us", body: "Share your goals and receive a relevant response from the team.", href: "/contact" } satisfies Card,
-  },
 };

@@ -1,0 +1,54 @@
+---
+// Blog list (Figma "Sitemap / Blog and insights"), served at /blog.
+// Built only while blogVisible() is true (switched on and at least 3
+// published posts); otherwise no page is generated and /blog is the 404 page.
+import Arrow from "../../components/Arrow.astro";
+import CardGrid from "../../components/CardGrid.astro";
+import MediaCard from "../../components/MediaCard.astro";
+import PageHero from "../../components/PageHero.astro";
+import PageSection from "../../components/PageSection.astro";
+import ReadyCta from "../../components/ReadyCta.astro";
+import { BLOG_TOPICS, blogPage as p, blogVisible, publishedPosts } from "../../content/blog";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+export function getStaticPaths() {
+  return blogVisible() ? [{ params: { page: undefined } }] : [];
+}
+
+const posts = publishedPosts();
+const topicName = (id: string) => BLOG_TOPICS.find((t) => t.id === id)?.title ?? "";
+const fmt = (d: string) => new Date(d + "T00:00:00Z").toLocaleDateString("en-NG", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+---
+
+<BaseLayout page="/blog">
+  <div class="container-site flex flex-col pt-5 pb-8 max-md:!px-4 lg:pt-[38px] lg:pb-[70px]">
+    <PageHero {...p.hero} actions={[{ label: "Talk to us", href: "/contact" }]} />
+
+    <div class="mt-8 flex flex-col gap-8 lg:mt-[34px] lg:gap-[34px]">
+      <PageSection id="articles" size="plain" {...p.featured}>
+        <ul class="grid gap-[10px] md:grid-cols-2 lg:grid-cols-3 lg:gap-[14px]">
+          {
+            posts.map((post, i) => (
+              <li class="flex">
+                <MediaCard media="Cover image" tag={i === 0 ? "Featured" : topicName(post.topic)} class="w-full">
+                  <h3 class="text-[16px] leading-[19px] font-semibold text-ink lg:text-[17px] lg:leading-[21px]">{post.title}</h3>
+                  <p class="text-[12px] leading-4 text-subtle"><time datetime={post.date}>{fmt(post.date)}</time></p>
+                  <p class="text-[14px] leading-[1.45] text-muted lg:text-[13px]">{post.summary}</p>
+                  <a href={`/blog/${post.slug}`} class="mt-auto inline-flex h-11 items-center gap-2 self-start rounded-lg bg-primary-soft px-4 text-[12px] leading-[15px] font-semibold text-primary hover:bg-primary hover:text-white">
+                    Read article<span class="sr-only">: {post.title}</span> <Arrow />
+                  </a>
+                </MediaCard>
+              </li>
+            ))
+          }
+        </ul>
+      </PageSection>
+
+      <PageSection id="topics" size="plain" {...p.topics}>
+        <CardGrid cards={BLOG_TOPICS.map((t) => ({ title: t.title, body: t.body }))} />
+      </PageSection>
+
+      <ReadyCta />
+    </div>
+  </div>
+</BaseLayout>
