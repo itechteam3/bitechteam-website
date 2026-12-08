@@ -29,7 +29,7 @@ const jobs = openJobs();
             <ul class="grid gap-[10px] md:grid-cols-2 lg:gap-[14px]">
               {jobs.map((j) => (
                 <li class="flex">
-                  <a href={`/careers/${j.slug}`} class="flex w-full flex-col gap-2 rounded-card border border-[#E3E8F1] bg-white p-4 transition-colors hover:border-primary/50 lg:p-[18px]">
+                  <a href={`/careers/${j.slug}`} class="lift flex w-full flex-col gap-2 rounded-card border border-[#E3E8F1] bg-white p-4 hover:border-primary/50 lg:p-[18px]">
                     <p class="text-[10px] leading-3 font-bold text-primary uppercase">
                       {j.type} · {j.location}
                     </p>

@@ -19,6 +19,15 @@ export const LOGO_TAGLINE = "Driven by Innovation. Built for Growth.";
 /** Live BiManage product. "Visit BiManage" goes here. */
 export const BIMANAGE_URL = "https://bimanage-frontend.vercel.app";
 
+/** The contact email shown on the site (the same inbox enquiries go to). */
+export const CONTACT_EMAIL = "bitechteamlimited@gmail.com";
+
+/**
+ * Social accounts shown in the footer. Only Instagram exists today (from the
+ * current site's footer); add others here when they are created.
+ */
+export const SOCIAL_LINKS = [{ label: "Instagram", handle: "@itechte4m", href: "https://www.instagram.com/itechte4m/" }] as const;
+
 /** Every enquiry button uses this label and goes to the contact page. */
 export const ENQUIRY_LABEL = "Talk to us";
 export const ENQUIRY_HREF = "/contact";

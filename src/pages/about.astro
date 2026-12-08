@@ -1,13 +1,13 @@
 ---
-// About (Figma "Sitemap / About"). Story, mission, company facts and team
-// profiles are placeholders until approved; the six team roles are from Figma.
+// About (Figma "Sitemap / About"). Story, mission and most company facts are
+// placeholders until approved. The team is from the current site (see CONTENT-SOURCES.md).
 import CardGrid from "../components/CardGrid.astro";
 import InfoCard from "../components/InfoCard.astro";
-import MediaCard from "../components/MediaCard.astro";
 import PageHero from "../components/PageHero.astro";
 import PageSection from "../components/PageSection.astro";
 import Placeholder from "../components/Placeholder.astro";
 import ReadyCta from "../components/ReadyCta.astro";
+import { CONTACT_EMAIL } from "../config/site";
 import { TEAM, aboutPage as p } from "../content/company";
 import BaseLayout from "../layouts/BaseLayout.astro";
 ---
@@ -32,6 +32,10 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       <PageSection id="facts" size="plain" heading={p.facts.heading} lead={p.facts.lead}>
         <div class="rounded-card border border-[#E3E8F1] bg-white p-4 lg:px-[18px] lg:py-4">
           <dl class="grid gap-x-6 gap-y-2 text-[13px] leading-[1.45] sm:grid-cols-2 lg:flex lg:flex-wrap lg:text-[11px]">
+            <div class="flex items-center gap-2">
+              <dt class="font-medium text-ink uppercase">Email</dt>
+              <dd><a href={`mailto:${CONTACT_EMAIL}`} class="inline-flex min-h-11 items-center break-all text-primary underline underline-offset-2 lg:min-h-0">{CONTACT_EMAIL}</a></dd>
+            </div>
             {
               p.facts.labels.map((l) => (
                 <div class="flex gap-2">
@@ -54,15 +58,31 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           {
             TEAM.map((m) => (
               <li class="flex">
-                <MediaCard media="Approved team photo" mediaHeight="lg" class="w-full !gap-2">
-                  <h3 class="text-[16px] leading-5 font-semibold text-ink lg:text-[14px] lg:leading-[17px]">{m.role}</h3>
-                  <p class="text-[13px] leading-[1.45] text-primary lg:text-[11px]">{m.focus}</p>
-                  <Placeholder label={m.profile.placeholder} class="!p-2 !text-[12px]" />
-                </MediaCard>
+                <div class="flex w-full items-center gap-4 rounded-card border border-[#E3E8F1] bg-white p-4 lg:flex-col lg:items-start lg:gap-3 lg:p-[18px]">
+                  {/* Every photo sits in the same soft circle, so the two circle cut-outs match the square photos. */}
+                  <span class="block size-[88px] shrink-0 overflow-hidden rounded-full bg-primary-soft ring-1 ring-[#E3E8F1] lg:size-[120px]">
+                    <img
+                      src={`/images/team/${m.photo}.webp`}
+                      srcset={`/images/team/${m.photo}.webp 300w, /images/team/${m.photo}@2x.webp 600w`}
+                      sizes="(min-width: 1024px) 120px, 88px"
+                      width="300"
+                      height="300"
+                      loading="lazy"
+                      decoding="async"
+                      alt={m.name}
+                      class="size-full object-cover"
+                    />
+                  </span>
+                  <div class="flex min-w-0 flex-col gap-1">
+                    <h3 class="text-[16px] leading-5 font-semibold text-ink lg:text-[15px]">{m.name}</h3>
+                    <p class="text-[13px] leading-[1.45] text-primary lg:text-[12px]">{m.role}</p>
+                  </div>
+                </div>
               </li>
             ))
           }
         </ul>
+        <Placeholder label={p.team.linkedin} class="!p-3 !text-[13px]" />
       </PageSection>
 
       <ReadyCta />

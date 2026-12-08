@@ -1,0 +1,80 @@
+---
+// A laptop drawn in CSS (screen bezel + base) cross-fading between real
+// BiManage screenshots (motion.css .device-slides). Reduced motion shows the first.
+import { DESKTOP_SCREENS, type Screen } from "./screens";
+
+interface Props {
+  screens?: Screen[];
+  /** sizes attribute for the screenshots. */
+  sizes?: string;
+  class?: string;
+}
+const { screens = DESKTOP_SCREENS, sizes = "(min-width: 1024px) 400px, 92vw", class: className } = Astro.props;
+---
+
+<div class:list={["laptop", className]} data-loop>
+  <div class="laptop-lid">
+    <div class="laptop-cam" aria-hidden="true"></div>
+    <div class:list={["laptop-screen", screens.length > 1 && "device-slides"]}>
+      {screens.map((s) => <img src={s.src} srcset={s.srcset} sizes={sizes} width={s.width} height={s.height} alt={s.alt} loading="lazy" decoding="async" />)}
+    </div>
+  </div>
+  <div class="laptop-base" aria-hidden="true"><span></span></div>
+</div>
+
+<style>
+  .laptop {
+    container-type: inline-size;
+    width: 100%;
+  }
+  .laptop-lid {
+    position: relative;
+    width: 88%;
+    margin: 0 auto;
+    padding: 2.6cqw 2.6cqw 3cqw;
+    border-radius: 2.6cqw 2.6cqw 0 0;
+    background: linear-gradient(180deg, #1f2a3d, #0b1220);
+    box-shadow: 0 0 0 0.35cqw #3a475c inset;
+  }
+  .laptop-cam {
+    position: absolute;
+    top: 1cqw;
+    left: 50%;
+    width: 0.9cqw;
+    height: 0.9cqw;
+    margin-left: -0.45cqw;
+    border-radius: 50%;
+    background: #3a475c;
+  }
+  .laptop-screen {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border-radius: 0.6cqw;
+    background: #f4f7fb;
+  }
+  .laptop-screen img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .laptop-base {
+    position: relative;
+    height: 3.4cqw;
+    border-radius: 0 0 3cqw 3cqw;
+    background: linear-gradient(180deg, #e3e9f2 0%, #b7c3d4 70%, #8d9bb0 100%);
+    box-shadow: 0 18px 30px -16px rgba(3, 18, 52, 0.5);
+  }
+  .laptop-base span {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 16cqw;
+    height: 1.4cqw;
+    margin-left: -8cqw;
+    border-radius: 0 0 1.4cqw 1.4cqw;
+    background: #9eabbf;
+  }
+</style>

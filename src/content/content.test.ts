@@ -108,10 +108,29 @@ describe("company pages", () => {
     expect(legal).toContainEqual(["Terms of Use", "/terms"]);
   });
 
-  it("lists the 14 named website templates and six team roles", () => {
+  it("lists the 14 named website templates", () => {
     expect(company.TEMPLATES).toHaveLength(14);
-    expect(company.TEAM.map((m) => m.role)).toContain("Technical Co-founder & CTO");
-    expect(company.TEAM).toHaveLength(6);
+  });
+
+  it("shows the six team members from the current site, each with both photo sizes and nothing else", () => {
+    expect(company.TEAM.map((m) => m.name)).toEqual([
+      "Samuel Inyima",
+      "Elijah Ayanlere",
+      "Victor Chisom",
+      "Glory Alozie",
+      "Faith Elijah",
+      "Temilade Adeniran Oluwatoyin",
+    ]);
+    expect(company.TEAM.map((m) => m.role).slice(0, 2)).toEqual(["Founder / CEO", "Technical Co-founder / CTO"]);
+    const expected = company.TEAM.flatMap((m) => [`${m.photo}.webp`, `${m.photo}@2x.webp`]).sort();
+    const files = Object.keys(import.meta.glob("/public/images/team/*")).map((f) => f.split("/").pop());
+    expect(files.sort()).toEqual(expected);
+  });
+
+  it("shows one contact email and only real social accounts", () => {
+    expect(site.CONTACT_EMAIL).toBe("bitechteamlimited@gmail.com");
+    expect(site.SOCIAL_LINKS.map((l) => l.href)).toEqual(["https://www.instagram.com/itechte4m/"]);
+    for (const s of all) for (const m of s.match(/[\w.+-]+@[\w-]+\.[\w.]+/g) ?? []) expect(m).toBe(site.CONTACT_EMAIL);
   });
 
   it("shows the no-open-roles state by default", () => {

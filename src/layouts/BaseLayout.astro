@@ -2,7 +2,7 @@
 import "../styles/global.css";
 import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
-import { SEO, SITE_LANG, SITE_NAME, canonical } from "../config/site";
+import { SEO, SITE_LANG, SITE_NAME, SITE_URL, canonical } from "../config/site";
 
 interface Props {
   /** Key into SEO in src/config/site.ts, e.g. "/products". */
@@ -31,6 +31,11 @@ const url = canonical(page);
     <meta property="og:description" content={seo.description} />
     <meta property="og:url" content={url} />
     <meta property="og:locale" content="en_NG" />
+    <meta property="og:image" content={new URL("/og-image.jpg", SITE_URL).href} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="1200" />
+    <meta property="og:image:alt" content="BiTechTeam logo: Driven by Innovation, Built for Growth." />
+    <meta name="twitter:card" content="summary" />
     <meta name="theme-color" content="#10203F" />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32" />
@@ -48,5 +53,8 @@ const url = canonical(page);
       <slot />
     </main>
     <Footer />
+    <script>
+      import "../scripts/motion.ts";
+    </script>
   </body>
 </html>

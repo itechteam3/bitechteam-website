@@ -1,0 +1,264 @@
+/* Site motion, in the BiManage motion style.
+   Tokens mirror BiManage (src/styles/theme.css + src/lib/motion.ts on
+   itechteam3/bimanage-frontend): fast 150ms, base 220ms, slow 300ms, count-up
+   600ms, stagger 40ms, distance 8/16px, ease-out cubic-bezier(0.2, 0.8, 0.2, 1).
+   The JS mirror is src/scripts/motion.ts (MOTION).
+
+   Rules:
+   - Only transform and opacity animate.
+   - Every animation, transition and "start hidden" state sits inside
+     @media (prefers-reduced-motion: no-preference). With reduced motion
+     everything is simply shown in its final state (a test checks this).
+   - Scroll reveals only hide content when the motion script is running
+     (html.motion-js), so without JavaScript nothing is ever hidden.
+   - Ambient loops (float, orbit, screen slide) pause when off-screen
+     ([data-loop].is-paused) and when the tab is hidden (html.tab-hidden). */
+
+:root {
+  --motion-fast: 150ms;
+  --motion-base: 220ms;
+  --motion-slow: 300ms;
+  --motion-count: 600ms;
+  --motion-stagger: 40ms;
+  --motion-distance: 8px;
+  --motion-distance-lg: 16px;
+  --motion-reveal: 500ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-in-out: cubic-bezier(0.45, 0, 0.55, 1);
+}
+
+/* Hover-lift cards: the shadow lives on a pseudo-element so only its opacity changes. */
+.lift {
+  position: relative;
+  isolation: isolate;
+}
+.lift::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  box-shadow: 0 10px 28px -10px rgba(16, 36, 61, 0.28);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Laptop slides: only the first screenshot shows when nothing animates. */
+.device-slides > :not(:first-child) {
+  opacity: 0;
+}
+
+@keyframes motion-rise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--motion-distance-lg));
+  }
+}
+@keyframes motion-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes motion-grow-y {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes motion-slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(calc(-1 * var(--motion-distance-lg)));
+  }
+}
+@keyframes motion-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--tilt, 0deg));
+  }
+  50% {
+    transform: translateY(-2.2%) rotate(calc(var(--tilt, 0deg) - 1.2deg));
+  }
+}
+@keyframes motion-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+@keyframes motion-orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+/* Phone screen: two screenshots stacked; show the top of the first, scroll to
+   its end, slide to the second, then back. Percentages are of the track. */
+@keyframes motion-screen-scroll {
+  0%,
+  22% {
+    transform: translateY(0);
+  }
+  34%,
+  42% {
+    transform: translateY(var(--scroll-1, -4%));
+  }
+  54%,
+  80% {
+    transform: translateY(-50%);
+  }
+  88%,
+  92% {
+    transform: translateY(var(--scroll-2, -54%));
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+/* Laptop: three slides, each shown for a third of the cycle with a cross-fade. */
+@keyframes motion-slide-cycle {
+  0% {
+    opacity: 0;
+    transform: translateX(3%);
+  }
+  4%,
+  30% {
+    opacity: 1;
+    transform: none;
+  }
+  36%,
+  100% {
+    opacity: 0;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: var(--motion-base);
+    animation-timing-function: var(--ease-out);
+  }
+
+  /* ---- Feedback: hover and press ---- */
+  .lift {
+    transition: transform var(--motion-base) var(--ease-out);
+  }
+  .lift::after {
+    transition: opacity var(--motion-base) var(--ease-out);
+  }
+  .lift:hover {
+    transform: translateY(-3px);
+  }
+  .lift:hover::after {
+    opacity: 1;
+  }
+  .lift:active {
+    transform: translateY(-1px);
+  }
+  :where(a[href], button):not(.lift) {
+    transition: transform var(--motion-fast) var(--ease-out);
+  }
+  :where(a[href], button):not(.lift):active {
+    transform: scale(0.97);
+  }
+  .nudge-arrow svg {
+    transition: transform var(--motion-fast) var(--ease-out);
+  }
+  .nudge-arrow:hover svg {
+    transform: translateX(3px);
+  }
+
+  /* ---- Entrances ---- */
+  /* Hero text: a light stagger on load (CSS only, ends in the final state). */
+  [data-stagger] > * {
+    animation: motion-rise var(--motion-reveal) var(--ease-out) both;
+  }
+  [data-stagger] > :nth-child(2) { animation-delay: 80ms; }
+  [data-stagger] > :nth-child(3) { animation-delay: 160ms; }
+  [data-stagger] > :nth-child(4) { animation-delay: 240ms; }
+  [data-stagger] > :nth-child(5) { animation-delay: 320ms; }
+  [data-stagger] > :nth-child(n + 6) { animation-delay: 400ms; }
+
+  /* Sections fade and rise in once when scrolled into view (src/scripts/motion.ts). */
+  html.motion-js [data-reveal] {
+    transition:
+      opacity var(--motion-reveal) var(--ease-out),
+      transform var(--motion-reveal) var(--ease-out);
+  }
+  html.motion-js [data-reveal]:not(.is-visible) {
+    opacity: 0;
+    transform: translateY(var(--motion-distance-lg));
+  }
+  /* Grid items inside a revealed section follow one after another. */
+  html.motion-js [data-reveal] :is(ul, ol).grid > li {
+    transition:
+      opacity var(--motion-reveal) var(--ease-out),
+      transform var(--motion-reveal) var(--ease-out);
+    transition-delay: calc(var(--i, 0) * var(--motion-stagger) + 80ms);
+  }
+  html.motion-js [data-reveal]:not(.is-visible) :is(ul, ol).grid > li {
+    opacity: 0;
+    transform: translateY(var(--motion-distance));
+  }
+
+  /* ---- BiManage devices ---- */
+  .device-float {
+    animation: motion-float 7s var(--ease-in-out) infinite;
+  }
+  .device-orbit {
+    animation: motion-orbit 90s linear infinite;
+  }
+  .device-orbit--reverse {
+    animation-direction: reverse;
+    animation-duration: 120s;
+  }
+  .device-scroll {
+    animation: motion-screen-scroll 18s var(--ease-in-out) infinite;
+  }
+  .device-slides > * {
+    animation: motion-slide-cycle 15s var(--ease-out) infinite;
+  }
+  .device-slides > :nth-child(2) { animation-delay: 5s; }
+  .device-slides > :nth-child(3) { animation-delay: 10s; }
+  /* Before the first cycle reaches slides 2 and 3 they stay hidden. */
+  .device-slides > :not(:first-child) {
+    animation-fill-mode: backwards;
+  }
+
+  /* Floating cards drift in, then bob gently. */
+  .device-card {
+    animation:
+      motion-rise 600ms var(--ease-out) both,
+      motion-bob 6s var(--ease-in-out) 600ms infinite;
+  }
+  .device-card--2 {
+    animation-delay: 250ms, 1.6s;
+  }
+  .device-card--3 {
+    animation-delay: 500ms, 2.4s;
+  }
+  /* Bars in the sales card grow, activity rows slide in one by one. */
+  .device-bars > * {
+    transform-origin: bottom;
+    animation: motion-grow-y 600ms var(--ease-out) both;
+    animation-delay: calc(500ms + var(--i, 0) * var(--motion-stagger));
+  }
+  .device-activity > * {
+    animation: motion-slide-in var(--motion-reveal) var(--ease-out) both;
+    animation-delay: calc(900ms + var(--i, 0) * 180ms);
+  }
+
+  /* Pause ambient loops off-screen and while the tab is hidden. */
+  [data-loop].is-paused,
+  [data-loop].is-paused *,
+  html.tab-hidden [data-loop],
+  html.tab-hidden [data-loop] * {
+    animation-play-state: paused !important;
+  }
+}

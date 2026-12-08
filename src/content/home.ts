@@ -1,4 +1,4 @@
-import type { Card, Illustration, Needed, Section, Text } from "./types";
+import type { Card, Needed, Section, Text } from "./types";
 
 export const hero = {
   eyebrow: "Business thinking. Digital craft.",
@@ -7,12 +7,6 @@ export const hero = {
   secondary: { label: "Explore BiManage", href: "/products/bimanage" },
   serviceNote: "Technology solutions / Digital services / Business support",
   scrollCue: "Discover what’s possible",
-  art: {
-    desktop: { src: "/images/hero-art-desktop.webp", width: 804, height: 720 },
-    phone: { src: "/images/hero-art-phone.webp", width: 374, height: 520 },
-    alt: "Illustration of the BiManage app on a phone, with a sample sales total card. Sample data only.",
-    caption: "Illustration · sample data",
-  },
 };
 
 export const services: Section & { cards: Card[] } = {
@@ -36,12 +30,6 @@ export const spotlight = {
     desktop: "A business management platform designed to connect key business workflows. Explore the dedicated product page or talk to BiTechTeam about the confirmed platform capabilities.",
   } as Text,
   primary: { label: "Explore BiManage", href: "/products/bimanage" },
-  illustration: {
-    desktop: { src: "/images/bimanage-dashboard-home.png", width: 390, height: 435 },
-    phone: { src: "/images/bimanage-dashboard-home-phone.png", width: 342, height: 382 },
-    alt: "Illustration of the BiManage business dashboard with sample orders, sales trend and priorities. Sample data only.",
-    caption: "Illustration · product preview with sample data",
-  },
 };
 
 export const delivery: Section & { cards: Card[] } = {
@@ -76,8 +64,8 @@ export const team = {
   eyebrow: "The people behind the work",
   heading: { phone: "Meet the BiTechTeam.", desktop: "Meet the people behind BiTechTeam." } as Text,
   body: {
-    phone: "Learn about our team and how we work. Approved profiles will be added here.",
-    desktop: "Learn about the team, our approach and how we work together. Team profiles are published when approved.",
+    phone: "Learn about our team and how we work.",
+    desktop: "Learn about the team, our approach and how we work together.",
   } as Text,
   link: { label: "Meet the team", href: "/about" },
 };
@@ -107,4 +95,3 @@ export const finalCta = {
   } as Text,
 };
 
-export type { Illustration };

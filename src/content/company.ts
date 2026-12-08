@@ -87,21 +87,18 @@ export const workPage = {
 // ---------------------------------------------------------------------------
 // /about
 
-export type TeamMember = { role: string; focus: string; profile: Needed };
-
-const member = (role: string, focus: string): TeamMember => ({
-  role,
-  focus,
-  profile: { placeholder: `Team member (${role}): name, approved photo and LinkedIn profile URL` },
-});
+// Names, roles and photos as shown on the current site (bitechteam.org/team.html);
+// roles verbatim except consistent spacing around "/". Elijah's photo was
+// supplied by him. Photos: public/images/team/<slug>.webp (300px) and @2x (600px).
+export type TeamMember = { name: string; role: string; photo: string };
 
 export const TEAM: TeamMember[] = [
-  member("Founder & CEO", "Leadership and company direction"),
-  member("Technical Co-founder & CTO", "Software architecture and technology"),
-  member("Content & Social Media", "Content creation and social communication"),
-  member("QA & Business Development", "Quality assurance and business growth"),
-  member("Mobile App Development", "Mobile product development"),
-  member("Legal Officer & Business Strategist", "Legal guidance and business strategy"),
+  { name: "Samuel Inyima", role: "Founder / CEO", photo: "samuel-inyima" },
+  { name: "Elijah Ayanlere", role: "Technical Co-founder / CTO", photo: "elijah-ayanlere" },
+  { name: "Victor Chisom", role: "Head of Content Creation & Social Media Influencer", photo: "victor-chisom" },
+  { name: "Glory Alozie", role: "Head of Quality Assurance Engineering / Business Development & Management", photo: "glory-alozie" },
+  { name: "Faith Elijah", role: "Head of Mobile App Development", photo: "faith-elijah" },
+  { name: "Temilade Adeniran Oluwatoyin", role: "Legal Officer & Business Strategist", photo: "temilade-adeniran-oluwatoyin" },
 ];
 
 export const aboutPage = {
@@ -121,7 +118,7 @@ export const aboutPage = {
     heading: "Company facts",
     lead: "The registered details of the company.",
     labels: ["Legal company name", "Founding year", "Location", "CAC number"],
-    placeholder: "Company facts: registered company name, founding year, location (city and country) and CAC number if applicable (confirm from company records; do not infer)",
+    placeholder: "Company facts: registered company name, founding year, location and address (city and country), office hours, phone or WhatsApp number, and CAC number if applicable (confirm from company records; do not infer)",
   },
   bring: {
     heading: "What we bring",
@@ -134,6 +131,7 @@ export const aboutPage = {
   team: {
     heading: "The people behind BiTechTeam",
     lead: "Meet the team behind our services and products.",
+    linkedin: "Team LinkedIn profiles: the LinkedIn URL each team member wants shown (optional)",
   },
 };
 
@@ -192,7 +190,8 @@ export const careersPage = {
 // ---------------------------------------------------------------------------
 // /faq
 
-export type Faq = { q: string; a: string | Needed };
+/** a: our own answer (or a placeholder). help: a BiManage help article slug (null = help centre home). */
+export type Faq = { q: string; a: string | Needed } | { q: string; help: string | null };
 
 export const faqPage = {
   hero: {
@@ -205,12 +204,14 @@ export const faqPage = {
     {
       id: "bimanage",
       heading: "BiManage",
-      lead: "BiManage is a BiTechTeam product. For current plans and features, visit the BiManage platform.",
+      lead: "BiManage is a BiTechTeam product. Its own help centre has the current answers.",
+      // Answered by BiManage's own help centre (the article is linked when the
+      // build-time fetch finds it; otherwise the help centre home).
       items: [
-        { q: "Is there a free plan?", a: { placeholder: "BiManage FAQ answer: free plan (verify with the BiManage product owner before publishing)" } },
-        { q: "Can I take payments online?", a: { placeholder: "BiManage FAQ answer: online payments (verify with the BiManage product owner before publishing)" } },
-        { q: "Does it work on my phone?", a: { placeholder: "BiManage FAQ answer: phone use (verify with the BiManage product owner before publishing)" } },
-        { q: "Can my team use it?", a: { placeholder: "BiManage FAQ answer: team access (verify with the BiManage product owner before publishing)" } },
+        { q: "Is there a free plan?", help: "daily-credits" },
+        { q: "Can I take payments online?", help: "how-customers-buy" },
+        { q: "Does it work on my phone?", help: null },
+        { q: "Can my team use it?", help: "invite-team-member" },
       ] satisfies Faq[],
     },
     {

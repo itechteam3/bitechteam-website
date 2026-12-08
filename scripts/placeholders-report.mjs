@@ -53,6 +53,11 @@ const rows = [...found.entries()]
   .map(([label, pages]) => ({ label, pages: [...pages].sort() }))
   .sort((a, b) => a.pages[0].localeCompare(b.pages[0]) || a.label.localeCompare(b.label));
 
+// Content still to come that has no on-page slot (nothing is shown until it exists).
+const NOTES = [
+  "Other social accounts: add when created (only Instagram exists today; `SOCIAL_LINKS` in `src/config/site.ts`).",
+];
+
 const lines = [
   "# Content needed",
   "",
@@ -73,6 +78,10 @@ const lines = [
   "Set in `src/config/site.ts` (`SEO`). Remove `draft: true` once approved.",
   "",
   ...seoDrafts.map((p) => "- `" + p + "`"),
+  "",
+  "## Notes",
+  "",
+  ...NOTES.map((n) => "- " + n),
   "",
 ];
 const report = lines.join("\n");

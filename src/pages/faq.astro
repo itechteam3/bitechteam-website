@@ -1,6 +1,7 @@
 ---
-// FAQ (Figma "Sitemap / FAQ"). Bracketed answers in Figma are placeholders;
-// BiManage answers stay placeholders until the product owner verifies them.
+// FAQ (Figma "Sitemap / FAQ"). Bracketed answers in Figma are placeholders.
+// BiManage questions link to BiManage's own help centre (src/lib/bimanage-help.ts).
+import Arrow from "../components/Arrow.astro";
 import PageHero from "../components/PageHero.astro";
 import PageSection from "../components/PageSection.astro";
 import Placeholder from "../components/Placeholder.astro";
@@ -8,6 +9,9 @@ import ReadyCta from "../components/ReadyCta.astro";
 import { faqPage as p } from "../content/company";
 import { isNeeded } from "../content/types";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { getHelpArticles, helpLink } from "../lib/bimanage-help";
+
+const articles = await getHelpArticles();
 ---
 
 <BaseLayout page="/faq">
@@ -21,7 +25,12 @@ import BaseLayout from "../layouts/BaseLayout.astro";
             <ul class="grid gap-[10px] md:grid-cols-2 lg:gap-[14px]">
               {g.items.map((f) => (
                 <li class="flex">
-                  {f.q ? (
+                  {"help" in f ? (
+                    <a href={helpLink(articles, f.help).href} class="lift flex w-full flex-col gap-2 rounded-card border border-[#E3E8F1] bg-white p-4 lg:p-[18px]">
+                      <h3 class="text-[16px] leading-[19px] font-semibold text-ink lg:text-[17px] lg:leading-[21px]">{f.q}</h3>
+                      <span class="nudge-arrow inline-flex items-center gap-2 text-[14px] leading-[1.45] font-semibold text-primary lg:text-[13px]">{helpLink(articles, f.help).label} <Arrow /></span>
+                    </a>
+                  ) : f.q ? (
                     <div class="flex w-full flex-col gap-2 rounded-card border border-[#E3E8F1] bg-white p-4 lg:p-[18px]">
                       <h3 class="text-[16px] leading-[19px] font-semibold text-ink lg:text-[17px] lg:leading-[21px]">{f.q}</h3>
                       {isNeeded(f.a) ? (

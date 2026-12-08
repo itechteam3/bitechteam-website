@@ -3,8 +3,11 @@
 The company website for BiTechTeam (www.bitechteam.org), rebuilt from the Figma
 file "BiTechTeam Website Redesign" (Dec 2026).
 
-Static site: [Astro 5](https://astro.build) + Tailwind CSS 4, TypeScript. No
-client JavaScript except a small inline script for the phone menu.
+Static site: [Astro 5](https://astro.build) + Tailwind CSS 4, TypeScript. Client
+JavaScript is limited to the phone menu and a ~2 KB motion script (no libraries).
+
+Where the real content (team, contact email, Instagram, logo, BiManage
+screenshots and help articles) came from: [CONTENT-SOURCES.md](CONTENT-SOURCES.md).
 
 ## Security
 
@@ -56,8 +59,9 @@ shapes. Copy that differs between the phone and desktop designs is stored as
 
 ## Placeholders
 
-Anything not yet supplied (team, story, contact details, case studies, BiManage
-audience groups and product proof, social links, the company one-liner) renders
+Anything not yet supplied (story, mission, company facts such as phone, address
+and CAC number, case studies, BiManage audience groups and product proof, team
+LinkedIn links, the company one-liner) renders
 as a dashed amber box starting "Content needed:" via
 `<Placeholder label="…" />`. Never replace one with invented clients, quotes,
 numbers, names or facts.
@@ -69,6 +73,30 @@ of date.
 
 The company one-liner is one constant, `SITE_TAGLINE` in `src/config/site.ts`.
 While it starts with `[` it shows as a placeholder.
+
+## BiManage help
+
+`/products/bimanage` shows a few BiManage help articles and `/faq` links its
+BiManage questions to BiManage's help centre. The articles are fetched at
+**build time** from `GET https://bimanage-backend.onrender.com/api/support/faqs`
+(`src/lib/bimanage-help.ts`; 60s timeout for the free Render cold start, one
+retry). If the fetch fails the build still succeeds and the pages show only a
+"Visit the BiManage help centre" link. Rebuild (redeploy) to pick up new articles.
+
+## Motion
+
+`src/styles/motion.css` + `src/scripts/motion.ts`, in the BiManage motion style
+(same tokens: 150/220/300ms, 600ms count-up, ease-out `cubic-bezier(0.2, 0.8, 0.2, 1)`).
+Only transform and opacity animate; every animation sits inside
+`@media (prefers-reduced-motion: no-preference)`, so with reduced motion the page
+shows its final state (no loops, count-ups show the real number, no page fade).
+Scroll reveals only hide content once the script runs. Ambient loops pause
+off-screen and while the tab is hidden. Page transitions use native
+cross-document view transitions (`@view-transition`), so no client router is
+needed and every page's scripts (phone menu included) run on each load.
+
+The BiManage devices (`src/components/devices/`) are drawn in CSS around the
+real screenshots; the floating cards are HTML.
 
 ## Blog and careers
 
@@ -96,7 +124,9 @@ Checks every page found in `dist/` (plus the 404 page once it exists). Starts
 1440px for sideways scroll, elements wider than the screen or their card, cut-off
 or squeezed text, overlapping controls, tap targets under 44px on phones, and
 images without alt text. Below 1024px it also opens the phone menu and checks
-keyboard handling. Failures are saved to `layout-check/` (gitignored). Set
+keyboard handling. Pages are measured with reduced motion emulated so
+animations are in their final state (`--motion` to measure with motion on).
+Failures are saved to `layout-check/` (gitignored). Set
 `CHROME_PATH` if Chrome/Edge is not found.
 
 ## Deploy
