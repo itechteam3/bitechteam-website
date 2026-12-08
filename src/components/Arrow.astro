@@ -1,0 +1,11 @@
+---
+// Small right arrow used after link labels ("Talk to us →").
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+---
+
+<svg class:list={["inline-block shrink-0", className]} width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+  <path d="M1.5 6h8.5M6.5 2.5 10 6l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>

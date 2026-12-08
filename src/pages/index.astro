@@ -1,0 +1,158 @@
+---
+import Arrow from "../components/Arrow.astro";
+import InfoCard from "../components/InfoCard.astro";
+import Placeholder from "../components/Placeholder.astro";
+import SectionIntro from "../components/SectionIntro.astro";
+import T from "../components/T.astro";
+import Tagline from "../components/Tagline.astro";
+import { ENQUIRY_HREF, ENQUIRY_LABEL } from "../config/site";
+import { delivery, finalCta, hero, process, services, spotlight, team, work } from "../content/home";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const heroGradient = "bg-[linear-gradient(80.8deg,#348DFF_20.5%,#0757DA_53.8%,#031A50_96.2%)] lg:bg-[linear-gradient(52.6deg,#348DFF_20.5%,#0757DA_53.8%,#031A50_96.2%)]";
+---
+
+<BaseLayout page="/">
+  <!-- Hero -->
+  <section aria-labelledby="hero-title" class="bg-tint px-2 pt-[9px] pb-2 lg:p-4">
+    <div class:list={["on-dark relative overflow-hidden rounded-hero text-white", heroGradient]}>
+      <!-- Large faint wordmark -->
+      <!-- Drawn as SVG cut at the baseline, so it never adds scrollable overflow. -->
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 1282 212"
+        class="pointer-events-none absolute bottom-[23px] left-[44px] w-[min(330px,calc(100%-44px))] opacity-[0.12] select-none md:w-[500px] lg:bottom-0 lg:left-[126px] lg:w-[min(1282px,calc(100%-126px))] lg:opacity-[0.085]"
+      >
+        <text x="0" y="212" fill="#fff" font-family="Poppins, Inter, sans-serif" font-weight="600" font-size="194" letter-spacing="-10">BITECHTEAM</text>
+      </svg>
+
+      <!-- Desktop art (behind the text column on narrower desktops) -->
+      <figure class="absolute top-5 right-0 hidden w-[min(804px,58%)] lg:block">
+        <img src={hero.art.desktop.src} width={hero.art.desktop.width} height={hero.art.desktop.height} alt={hero.art.alt} fetchpriority="high" class="w-full" />
+        <figcaption class="absolute right-6 bottom-[54px] text-[10px] leading-3 text-white/75">{hero.art.caption}</figcaption>
+      </figure>
+
+      <div class="relative flex flex-col px-6 pt-10 md:px-12 lg:min-h-[740px] lg:px-10 lg:pt-[81px] lg:pb-9 xl:min-h-[800px] xl:px-16">
+        <p class="text-[10px] leading-4 font-medium tracking-[0.08em] uppercase lg:text-[11px] lg:leading-[18px] lg:tracking-[1.8px]">{hero.eyebrow}</p>
+        <h1 id="hero-title" class="mt-7 max-w-[620px] text-[28px] leading-[34px] font-bold tracking-[-0.03em] md:text-[36px] md:leading-[44px] lg:mt-[34px] lg:max-w-[500px] lg:text-[36px] lg:leading-[48px] lg:tracking-[-0.02em] xl:max-w-[620px] xl:text-[40px] xl:leading-[52px]">
+          <T v={hero.headline} breaks />
+        </h1>
+        <Tagline dark class="mt-3 max-w-[620px] lg:hidden" />
+        <p class="mt-6 max-w-[570px] text-[15px] leading-[23px] lg:mt-[90px] lg:max-w-[460px] lg:leading-[27px] xl:mt-[125px] xl:max-w-[570px]">{hero.body}</p>
+        <div class="mt-5 flex flex-col items-stretch gap-2 md:max-w-[420px] lg:mt-9 lg:max-w-none lg:flex-row lg:items-center lg:gap-8">
+          <a
+            href={ENQUIRY_HREF}
+            class="flex h-[52px] items-center justify-center rounded-2xl bg-white text-[15px] leading-[22px] font-semibold text-primary-deep hover:bg-primary-soft lg:h-14 lg:w-[206px] lg:rounded-lg lg:text-[13px]"
+            >{ENQUIRY_LABEL}</a
+          >
+          <a href={hero.secondary.href} class="flex h-11 items-center justify-center gap-[22px] rounded-md text-[13px] leading-[22px] font-medium underline-offset-4 hover:underline lg:justify-start lg:text-[14px]">
+            {hero.secondary.label}
+            <svg class="hidden lg:block" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          </a>
+        </div>
+        <p class="mt-auto hidden pt-10 text-[11px] leading-[18px] font-medium tracking-[0.02em] whitespace-pre uppercase lg:block">{hero.serviceNote.replaceAll(" / ", "  /  ")}</p>
+        <p class="mt-[15px] hidden text-[10px] leading-4 uppercase lg:block">{hero.scrollCue}&nbsp;&nbsp;↓</p>
+
+        <!-- Phone and tablet art -->
+        <figure class="relative -mx-6 mt-1 w-[calc(100%+48px)] max-w-none md:mx-auto md:w-full md:max-w-[480px] lg:hidden">
+          <img src={hero.art.phone.src} width={hero.art.phone.width} height={hero.art.phone.height} alt={hero.art.alt} class="w-full" />
+          <figcaption class="absolute right-2 bottom-[46px] text-[10px] leading-3 text-white/80">{hero.art.caption}</figcaption>
+        </figure>
+        <div class="h-[29px] lg:hidden" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="flex flex-col gap-8 lg:gap-0">
+    <!-- What we do -->
+    <section aria-labelledby="services-title" class="bg-white py-[30px] lg:bg-tint lg:py-12">
+      <div class="container-site">
+        <SectionIntro id="services-title" {...services} />
+        <ul class="mt-[11px] grid gap-[9px] md:grid-cols-2 lg:mt-[14px] lg:grid-cols-5 lg:gap-3">
+          {services.cards.map((c) => <li class="flex"><InfoCard card={c} class="w-full" /></li>)}
+        </ul>
+      </div>
+    </section>
+
+    <!-- BiManage spotlight -->
+    <section aria-labelledby="spotlight-title" class="on-dark bg-panel py-6 lg:py-8">
+      <div class="container-site flex flex-col gap-[30px] lg:flex-row lg:items-start lg:justify-between lg:gap-10">
+        <div class="lg:max-w-[660px] lg:pt-5">
+          <p class="eyebrow !text-on-dark-accent"><T v={spotlight.eyebrow} /></p>
+          <h2 id="spotlight-title" class="mt-4 text-[25px] leading-[30px] font-bold text-white lg:mt-7 lg:text-[34px] lg:leading-[41px]">{spotlight.heading}</h2>
+          <p class="mt-3 text-[15px] leading-[1.5] text-on-dark lg:mt-[18px]"><T v={spotlight.body} /></p>
+          <div class="mt-6 flex flex-wrap items-center gap-x-[26px] gap-y-2 lg:mt-[56px]">
+            <a href={spotlight.primary.href} class="inline-flex h-11 items-center gap-2 rounded-md bg-primary px-[14px] text-[12px] lg:w-[180px] leading-[15px] font-semibold text-white hover:bg-primary-dark">
+              {spotlight.primary.label} <Arrow />
+            </a>
+            <a href={ENQUIRY_HREF} class="inline-flex h-11 items-center gap-2 rounded-md text-[12px] leading-[15px] font-semibold text-white hover:underline">
+              {ENQUIRY_LABEL} <Arrow />
+            </a>
+          </div>
+        </div>
+        <figure class="w-full max-w-[390px] shrink-0 lg:w-[390px]">
+          <picture>
+            <source media="(min-width: 1024px)" srcset={spotlight.illustration.desktop.src} width={spotlight.illustration.desktop.width} height={spotlight.illustration.desktop.height} />
+            <img src={spotlight.illustration.phone.src} width={spotlight.illustration.phone.width} height={spotlight.illustration.phone.height} alt={spotlight.illustration.alt} loading="lazy" class="w-full rounded-card" />
+          </picture>
+          <figcaption class="mt-[6px] text-[12px] leading-4 text-[#B8CCEB] lg:text-[10px] lg:leading-3">{spotlight.illustration.caption}</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- How support works -->
+    <section aria-labelledby="delivery-title" class="bg-tint py-[30px] lg:bg-white lg:py-12">
+      <div class="container-site">
+        <SectionIntro id="delivery-title" {...delivery} />
+        <ul class="mt-[11px] grid gap-[9px] md:grid-cols-3 lg:mt-[14px] lg:gap-3">
+          {delivery.cards.map((c) => <li class="flex"><InfoCard card={c} class="w-full" /></li>)}
+        </ul>
+      </div>
+    </section>
+
+    <!-- Selected work -->
+    <section aria-labelledby="work-title" class="bg-white py-[30px] lg:bg-tint lg:py-12">
+      <div class="container-site">
+        <SectionIntro id="work-title" {...work} />
+        <ul class="mt-[11px] grid gap-[9px] md:grid-cols-3 lg:mt-[14px] lg:gap-3">
+          {work.items.map((w) => <li class="flex"><Placeholder label={w.placeholder} class="w-full" /></li>)}
+        </ul>
+      </div>
+    </section>
+
+    <!-- Team teaser -->
+    <section aria-labelledby="team-title" class="bg-tint py-4 lg:rounded-card lg:pt-7 lg:pb-5">
+      <div class="container-site">
+        <p class="text-[10px] leading-3 font-semibold text-[#0A59F5] uppercase"><T v={team.eyebrow} /></p>
+        <h2 id="team-title" class="mt-2 text-[18px] leading-[22px] font-semibold text-[#122945] lg:mt-3 lg:text-[22px] lg:leading-[27px]"><T v={team.heading} /></h2>
+        <p class="mt-[6px] max-w-[880px] text-[15px] leading-[1.5] text-[#59697D] lg:mt-[10px] lg:text-[14px]"><T v={team.body} /></p>
+        <a href={team.link.href} class="mt-1 inline-flex h-11 items-center gap-2 text-[13px] leading-4 font-semibold text-[#0A59F5] hover:underline lg:text-[12px]">
+          {team.link.label} <Arrow />
+        </a>
+      </div>
+    </section>
+
+    <!-- Process -->
+    <section aria-labelledby="process-title" class="bg-tint py-[30px] lg:bg-white lg:py-12">
+      <div class="container-site">
+        <SectionIntro id="process-title" {...process} />
+        <ol class="mt-[11px] grid gap-[9px] md:grid-cols-2 lg:mt-[14px] lg:grid-cols-5 lg:gap-3">
+          {process.cards.map((c) => <li class="flex"><InfoCard card={c} class="w-full" /></li>)}
+        </ol>
+      </div>
+    </section>
+
+    <!-- Final call to action -->
+    <section aria-labelledby="cta-title" class="bg-white py-[30px] lg:bg-tint lg:pt-12 lg:pb-[39px]">
+      <div class="container-site flex flex-col items-start gap-[11px] lg:gap-[14px]">
+        <p class="eyebrow">{finalCta.eyebrow}</p>
+        <h2 id="cta-title" class="text-[23px] leading-[28px] font-bold text-ink lg:text-[30px] lg:leading-[36px]"><T v={finalCta.heading} /></h2>
+        <p class="text-[15px] leading-[1.5] text-muted"><T v={finalCta.body} /></p>
+        <a href={ENQUIRY_HREF} class="inline-flex h-11 w-[150px] items-center justify-center gap-2 rounded-md bg-primary text-[12px] leading-[15px] font-semibold text-white hover:bg-primary-dark lg:h-[38px]">
+          {ENQUIRY_LABEL} <Arrow />
+        </a>
+      </div>
+    </section>
+  </div>
+  <div class="h-10 lg:h-[60px]" aria-hidden="true"></div>
+</BaseLayout>
