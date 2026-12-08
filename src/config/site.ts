@@ -91,7 +91,11 @@ export const FOOTER = {
  * Per-page SEO. Titles and descriptions are drafts taken from the page copy;
  * `draft: true` keeps them on the placeholder list until they are approved.
  */
-export type PageSeo = { title: string; description: string; draft?: boolean };
+export type ShareImage = { src: string; width: number; height: number; alt: string };
+export type PageSeo = { title: string; description: string; draft?: boolean; image?: ShareImage };
+
+/** The share card used by every page unless SEO[page].image says otherwise. */
+export const DEFAULT_SHARE_IMAGE: ShareImage = { src: "/og-image.jpg", width: 1200, height: 1200, alt: "BiTechTeam logo: Driven by Innovation, Built for Growth." };
 
 export const SEO: Record<string, PageSeo> = {
   "/": {
@@ -111,6 +115,7 @@ export const SEO: Record<string, PageSeo> = {
     description:
       "BiManage, a BiTechTeam product: a connected workspace for inventory, sales, orders, invoices, online store, wallets, projects and support.",
     draft: true,
+    image: { src: "/images/bimanage/og-bimanage.jpg", width: 1200, height: 630, alt: "The BiManage business dashboard showing revenue, orders, channels and low-stock alerts." },
   },
   "/services": {
     title: "Services | BiTechTeam",
@@ -146,7 +151,7 @@ export const SEO: Record<string, PageSeo> = {
   "/start-a-business": {
     title: "Start a business | BiTechTeam",
     description:
-      "A guided starting point for business planning, company registration assistance and getting a business ready. Registration is coordinated with external partners.",
+      "A guided start: business planning, company registration help and getting your business ready. Registration is coordinated with external partners.",
     draft: true,
   },
   "/packages": {
