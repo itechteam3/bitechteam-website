@@ -6,24 +6,49 @@ Every item below renders on the site as a dashed amber "Content needed" box unti
 approved content is supplied. Never fill these with invented clients, quotes, numbers,
 names or facts.
 
-## On-page placeholders (9)
+## On-page placeholders (26)
 
 | # | Page(s) | What is needed |
 |---|---------|----------------|
 | 1 | `/` | Case study 01: approved project name, short summary and verified outcome (with client permission) |
 | 2 | `/` | Case study 02: approved project name, short summary and verified outcome (with client permission) |
-| 3 | `/`, `/products`, `/products/bimanage` | Company one-liner: Samuel to choose |
-| 4 | `/`, `/products`, `/products/bimanage` | Social media links: the BiTechTeam accounts to show (e.g. Facebook, Instagram, X, LinkedIn) and their URLs |
+| 3 | `/`, `/packages`, `/products`, `/products/bimanage`, `/services`, `/services/business-setup-and-development`, `/services/data-and-ai-automation`, `/services/digital-marketing-and-content`, `/services/software-and-web`, `/services/training-and-consultancy`, `/start-a-business` | Company one-liner: Samuel to choose |
+| 4 | `/`, `/packages`, `/products`, `/products/bimanage`, `/services`, `/services/business-setup-and-development`, `/services/data-and-ai-automation`, `/services/digital-marketing-and-content`, `/services/software-and-web`, `/services/training-and-consultancy`, `/start-a-business` | Social media links: the BiTechTeam accounts to show (e.g. Facebook, Instagram, X, LinkedIn) and their URLs |
 | 5 | `/` | Website templates: approved template previews and live links |
-| 6 | `/products/bimanage` | Audience group 1: approved user profile, their key need and the BiManage workflow that supports it |
-| 7 | `/products/bimanage` | Audience group 2: approved role, need and task from the product brief |
-| 8 | `/products/bimanage` | Audience group 3: approved audience and the job they need done |
-| 9 | `/products/bimanage` | BiManage product proof: approved evidence of current capabilities (screenshots, figures or customer quotes the product owner has approved) |
+| 6 | `/packages` | Brand and content package: scope, duration and price in naira (to confirm) |
+| 7 | `/packages` | Business set up package: scope, duration and price in naira (to confirm) |
+| 8 | `/packages` | Fast service package: scope, duration and price in naira (to confirm) |
+| 9 | `/packages` | Web and software package: scope, duration and price in naira (to confirm) |
+| 10 | `/products/bimanage` | Audience group 1: approved user profile, their key need and the BiManage workflow that supports it |
+| 11 | `/products/bimanage` | Audience group 2: approved role, need and task from the product brief |
+| 12 | `/products/bimanage` | Audience group 3: approved audience and the job they need done |
+| 13 | `/products/bimanage` | BiManage product proof: approved evidence of current capabilities (screenshots, figures or customer quotes the product owner has approved) |
+| 14 | `/services/business-setup-and-development` | Business Setup & Development business outcomes: two or three approved outcomes, each with a short explanation |
+| 15 | `/services/business-setup-and-development` | Business Setup & Development case study: approved project name, summary and verified outcome (client permission required) |
+| 16 | `/services/business-setup-and-development` | Business Setup & Development scope: a one-line description of each area of work |
+| 17 | `/services/data-and-ai-automation` | Data & AI Automation business outcomes: two or three approved outcomes, each with a short explanation |
+| 18 | `/services/data-and-ai-automation` | Data & AI Automation case study: approved project name, summary and verified outcome (client permission required) |
+| 19 | `/services/data-and-ai-automation` | Data & AI Automation scope: a one-line description of each area of work |
+| 20 | `/services/digital-marketing-and-content` | Digital Marketing & Content business outcomes: two or three approved outcomes, each with a short explanation |
+| 21 | `/services/digital-marketing-and-content` | Digital Marketing & Content case study: approved project name, summary and verified outcome (client permission required) |
+| 22 | `/services/digital-marketing-and-content` | Digital Marketing & Content scope: a one-line description of each area of work |
+| 23 | `/services/software-and-web` | Software & Web case study: approved project name, summary and verified outcome (client permission required) |
+| 24 | `/services/training-and-consultancy` | Training & Consultancy business outcomes: two or three approved outcomes, each with a short explanation |
+| 25 | `/services/training-and-consultancy` | Training & Consultancy case study: approved project name, summary and verified outcome (client permission required) |
+| 26 | `/services/training-and-consultancy` | Training & Consultancy scope: a one-line description of each area of work |
 
-## Draft page titles and descriptions to approve (3)
+## Draft page titles and descriptions to approve (11)
 
 Set in `src/config/site.ts` (`SEO`). Remove `draft: true` once approved.
 
 - `/`
 - `/products`
 - `/products/bimanage`
+- `/services`
+- `/services/software-and-web`
+- `/services/digital-marketing-and-content`
+- `/services/business-setup-and-development`
+- `/services/data-and-ai-automation`
+- `/services/training-and-consultancy`
+- `/start-a-business`
+- `/packages`

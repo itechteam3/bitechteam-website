@@ -1,0 +1,51 @@
+---
+// A content band on the inner pages: eyebrow, heading, lead, then the slot
+// (usually a CardGrid). Tinted bands are inset (48px padding on desktop);
+// plain bands sit on the page gutter. On phones every band has 16px padding.
+import type { Text } from "../content/types";
+import T from "./T.astro";
+
+interface Props {
+  eyebrow?: Text;
+  heading: Text;
+  lead?: Text;
+  /** Used for the anchor and the heading id; must be unique on the page. */
+  id: string;
+  tint?: boolean;
+  /** "lg": 28px titles, 44px vertical padding (Services). "md": 25px, 34px (detail pages). "plain": 24px, no eyebrow (Packages). */
+  size?: "lg" | "md" | "plain";
+  class?: string;
+}
+const { eyebrow, heading, lead, id, tint = false, size = "md", class: className } = Astro.props;
+const headingId = `${id}-title`;
+---
+
+<section
+  id={id}
+  aria-labelledby={headingId}
+  class:list={[
+    "scroll-mt-4",
+    size === "plain" ? "lg:py-[10px]" : "px-4 py-[23px]",
+    tint && "bg-tint",
+    size === "lg" && (tint ? "lg:px-12 lg:py-11" : "lg:px-0 lg:py-11"),
+    size === "md" && (tint ? "lg:px-12 lg:py-[34px]" : "lg:px-0 lg:py-[34px]"),
+    className,
+  ]}
+>
+  <div class:list={["flex flex-col", size === "plain" ? "gap-[10px] lg:gap-[14px]" : size === "lg" ? "gap-[9px] lg:gap-4" : "gap-[9px] lg:gap-3"]}>
+    {eyebrow && <p class="eyebrow"><T v={eyebrow} /></p>}
+    <h2
+      id={headingId}
+      class:list={[
+        "font-bold tracking-[-0.01em] text-ink",
+        size === "lg" && "text-[20px] leading-[24px] lg:text-[28px] lg:leading-[34px]",
+        size === "md" && "text-[20px] leading-[24px] lg:text-[25px] lg:leading-[30px]",
+        size === "plain" && "text-[21px] leading-[25px] lg:text-[24px] lg:leading-[29px]",
+      ]}
+    >
+      <T v={heading} />
+    </h2>
+    {lead && <p class:list={["max-w-[1000px] text-[14px] leading-[1.45] text-muted", size === "lg" ? "lg:text-[14px]" : "lg:text-[13px]"]}><T v={lead} /></p>}
+    <slot />
+  </div>
+</section>

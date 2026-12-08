@@ -1,0 +1,29 @@
+---
+// Closing "Talk to us →" band at the bottom of the inner pages.
+import type { Text } from "../content/types";
+import { ENQUIRY_HREF, ENQUIRY_LABEL } from "../config/site";
+import Arrow from "./Arrow.astro";
+import PageSection from "./PageSection.astro";
+
+interface Props {
+  eyebrow?: Text;
+  heading: Text;
+  lead?: Text;
+  href?: string;
+  tint?: boolean;
+  size?: "lg" | "md";
+}
+const { eyebrow, heading, lead, href = ENQUIRY_HREF, tint = false, size = "md" } = Astro.props;
+---
+
+<PageSection id="talk" eyebrow={eyebrow} heading={heading} lead={lead} tint={tint} size={size}>
+  <a
+    href={href}
+    class:list={[
+      "inline-flex h-11 items-center gap-2 self-start rounded-lg bg-primary-dark px-4 text-[13px] leading-4 font-semibold text-white hover:bg-primary lg:px-5",
+      size === "lg" && "lg:h-[47px] lg:px-[22px] lg:text-[14px] lg:leading-[17px]",
+    ]}
+  >
+    {ENQUIRY_LABEL} <Arrow />
+  </a>
+</PageSection>

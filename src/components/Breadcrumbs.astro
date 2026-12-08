@@ -1,0 +1,27 @@
+---
+// "Home / Services / Software & Web" above the hero card.
+interface Props {
+  items: { label: string; href: string }[];
+  class?: string;
+}
+const { items, class: className } = Astro.props;
+---
+
+<nav aria-label="Breadcrumb" class={className}>
+  <ol class="flex flex-wrap items-center gap-x-[6px] text-[11px] leading-[14px] text-muted">
+    {
+      items.map((b, i) => (
+        <li class="flex items-center gap-[6px]">
+          {i > 0 && <span aria-hidden="true">/</span>}
+          <a
+            href={b.href}
+            aria-current={i === items.length - 1 ? "page" : undefined}
+            class="relative px-[2px] hover:text-primary hover:underline after:absolute after:-inset-x-2 after:-inset-y-4 after:content-[''] aria-[current=page]:text-ink"
+          >
+            {b.label}
+          </a>
+        </li>
+      ))
+    }
+  </ol>
+</nav>

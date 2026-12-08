@@ -1,0 +1,20 @@
+---
+// Grid of InfoCards. The column count applies from 1024px; 2 columns from 768px.
+import type { Card } from "../content/types";
+import InfoCard from "./InfoCard.astro";
+
+interface Props {
+  cards: Card[];
+  cols?: 2 | 3 | 4;
+  size?: "sm" | "lg";
+  ordered?: boolean;
+  class?: string;
+}
+const { cards, cols = 3, size = "sm", ordered = false, class: className } = Astro.props;
+const Tag = ordered ? "ol" : "ul";
+const colClass = { 2: "lg:grid-cols-2", 3: "lg:grid-cols-3", 4: "lg:grid-cols-4" }[cols];
+---
+
+<Tag class:list={["grid gap-[9px] md:grid-cols-2", colClass, size === "lg" ? "lg:gap-[14px]" : "lg:gap-3", className]}>
+  {cards.map((c) => <li class="flex"><InfoCard card={c} size={size} class="w-full" /></li>)}
+</Tag>

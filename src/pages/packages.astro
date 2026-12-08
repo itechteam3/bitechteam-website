@@ -1,0 +1,107 @@
+---
+// Packages (Figma "Sitemap / Packages"). No prices: each package's scope,
+// duration and price are placeholders until confirmed. The filters are
+// progressive enhancement: without JavaScript every package is listed.
+import Icon from "../components/Icon.astro";
+import InfoCard from "../components/InfoCard.astro";
+import PageHero from "../components/PageHero.astro";
+import PageSection from "../components/PageSection.astro";
+import Placeholder from "../components/Placeholder.astro";
+import { PACKAGE_FILTERS, PACKAGE_REQUEST, PACKAGES, packagesPage as p } from "../content/services";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const filters = [
+  { key: "duration", label: "Duration", all: "Any duration", options: PACKAGE_FILTERS.duration, phone: "Duration" },
+  { key: "category", label: "Category", all: "All categories", options: PACKAGE_FILTERS.category, phone: "Category" },
+  { key: "service", label: "Service line", all: "All service lines", options: PACKAGE_FILTERS.serviceLine, phone: "Service" },
+];
+---
+
+<BaseLayout page="/packages">
+  <div class="container-site flex flex-col pt-5 pb-8 max-md:!px-4 lg:pt-[38px] lg:pb-[100px]">
+    <PageHero {...p.hero} />
+
+    <div class="mt-8 flex flex-col gap-8 lg:mt-[34px] lg:gap-[34px]">
+      <PageSection id="find" size="plain" {...p.find}>
+        <div class="flex flex-wrap gap-[6px] lg:gap-[10px]" role="group" aria-label="Filter packages">
+          {
+            filters.map((f) => (
+              <label class="relative">
+                <span class="sr-only">{f.label}</span>
+                <select
+                  data-filter={f.key}
+                  class="h-11 w-[104px] cursor-pointer appearance-none rounded-[18px] border border-[#D8E4FA] bg-primary-soft pr-6 pl-[9px] text-[12px] leading-4 font-medium text-primary md:w-[160px] lg:h-8 lg:rounded-[20px] lg:pl-[14px] lg:text-[11px]"
+                >
+                  <option value="">{f.label}</option>
+                  {f.options.map((o) => <option value={o.value}>{o.label}</option>)}
+                  {f.options.length === 0 && <option disabled>To be confirmed</option>}
+                </select>
+                <svg class="pointer-events-none absolute top-1/2 right-[10px] -translate-y-1/2 text-primary" width="8" height="5" viewBox="0 0 8 5" aria-hidden="true">
+                  <path d="M0 0h8L4 5z" fill="currentColor" />
+                </svg>
+              </label>
+            ))
+          }
+        </div>
+        <ul id="package-list" class="grid gap-[10px] lg:grid-cols-2 lg:gap-[14px]">
+          {
+            PACKAGES.map((pkg) => (
+              <li class="flex" data-category={pkg.category} data-service={pkg.serviceLine ?? ""} data-duration={pkg.duration ?? ""}>
+                <InfoCard size="pkg" class="w-full" card={{ title: pkg.name }}>
+                  <Icon slot="icon" name={pkg.icon} />
+                  <Placeholder label={pkg.details.placeholder} class="!p-3 !text-[13px]" />
+                  <a
+                    href={PACKAGE_REQUEST(pkg.slug)}
+                    class="flex h-11 w-[212px] items-center rounded-lg bg-primary px-4 text-[12px] leading-[15px] font-semibold text-white hover:bg-primary-dark lg:h-9 lg:w-[222px] lg:text-[11px]"
+                  >
+                    Request this package<span class="sr-only">: {pkg.name}</span>
+                  </a>
+                </InfoCard>
+              </li>
+            ))
+          }
+        </ul>
+        <p id="package-empty" hidden class="rounded-card border border-line bg-tint p-4 text-[14px] text-muted" role="status">
+          No package matches these filters. Clear a filter or <a href="/contact" class="font-semibold text-primary underline">talk to us</a> about what you need.
+        </p>
+      </PageSection>
+
+      <PageSection size="plain" {...p.how}>
+        <ol class="grid gap-[10px] md:grid-cols-3 lg:gap-[14px]">
+          {
+            p.how.cards.map((c) => (
+              <li class="flex">
+                <InfoCard size="pkg" class="w-full" card={c}>
+                  <Icon slot="icon" name={c.icon as "filter"} />
+                </InfoCard>
+              </li>
+            ))
+          }
+        </ol>
+      </PageSection>
+
+      <PageSection id="talk" size="plain" heading={p.cta.heading} lead={p.cta.lead}>
+        <InfoCard size="pkg" card={p.cta.card} />
+      </PageSection>
+    </div>
+  </div>
+</BaseLayout>
+
+<script is:inline>
+  (() => {
+    const list = document.getElementById("package-list");
+    const empty = document.getElementById("package-empty");
+    const selects = [...document.querySelectorAll("select[data-filter]")];
+    if (!list || !empty) return;
+    const apply = () => {
+      let shown = 0;
+      for (const li of list.children) {
+        const ok = selects.every((s) => !s.value || li.dataset[s.dataset.filter] === s.value);
+        li.hidden = !ok;
+        if (ok) shown++;
+      }
+      empty.hidden = shown > 0;
+    };
+    selects.forEach((s) => s.addEventListener("change", apply));
+  })();
+</script>

@@ -1,0 +1,60 @@
+---
+import CardGrid from "../../components/CardGrid.astro";
+import EndCta from "../../components/EndCta.astro";
+import InfoCard from "../../components/InfoCard.astro";
+import PageHero from "../../components/PageHero.astro";
+import PageSection from "../../components/PageSection.astro";
+import { SERVICE_LINES, servicesPage as p } from "../../content/services";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const href = (slug: string) => `/services/${slug}`;
+---
+
+<BaseLayout page="/services">
+  <div class="container-site flex flex-col pt-5 max-md:!px-4 lg:pt-[38px]">
+    <PageHero {...p.hero} />
+
+    <!-- Service categories: quick links to each detail page -->
+    <nav aria-label="Service categories" class="mt-8 rounded-card bg-tint px-4 py-2 lg:mt-[19px] lg:px-[18px] lg:py-0">
+      <ul class="flex flex-wrap gap-x-[14px] gap-y-0">
+        {
+          SERVICE_LINES.map((s) => (
+            <li>
+              <a href={href(s.slug)} class="flex h-11 items-center text-[13px] leading-4 font-semibold text-ink hover:text-primary hover:underline lg:h-[47px] lg:text-[12px] lg:leading-[15px]">
+                {s.name}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="mt-[9px] flex flex-col lg:mt-0">
+      <PageSection id="explore" tint size="lg" {...p.overview}>
+        <ul class="grid gap-[9px] md:grid-cols-2 lg:grid-cols-6 lg:gap-[14px]">
+          {
+            SERVICE_LINES.map((s, i) => (
+              <li class:list={["flex", i < 3 ? "lg:col-span-2" : "lg:col-span-3"]}>
+                <InfoCard size="lg" class="w-full" card={{ title: `${s.number} ${s.name}`, body: s.summary, href: href(s.slug) }} />
+              </li>
+            ))
+          }
+        </ul>
+      </PageSection>
+
+      <PageSection size="lg" {...p.engagement}>
+        <CardGrid cards={p.engagement.cards} size="lg" ordered />
+      </PageSection>
+
+      <PageSection id="pathways" tint size="lg" {...p.pathways}>
+        <CardGrid cards={p.pathways.cards} size="lg" cols={2} />
+      </PageSection>
+
+      <PageSection id="faq" size="lg" {...p.faq}>
+        <CardGrid cards={p.faq.cards} size="lg" />
+      </PageSection>
+
+      <EndCta tint size="lg" {...p.cta} />
+    </div>
+  </div>
+</BaseLayout>
