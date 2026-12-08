@@ -1,0 +1,67 @@
+---
+// Service detail template (Figma "Sitemap / Service detail", Software & Web).
+// All five service lines are built from it; see src/content/services.ts.
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import CardGrid from "../../components/CardGrid.astro";
+import EndCta from "../../components/EndCta.astro";
+import InfoCard from "../../components/InfoCard.astro";
+import PageHero from "../../components/PageHero.astro";
+import PageSection from "../../components/PageSection.astro";
+import Placeholder from "../../components/Placeholder.astro";
+import { ENQUIRY_SERVICE, SERVICE_LINES, type ServiceLine } from "../../content/services";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+export function getStaticPaths() {
+  return SERVICE_LINES.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+}
+
+interface Props {
+  s: ServiceLine;
+}
+const { s } = Astro.props as Props;
+const path = `/services/${s.slug}`;
+const cols = (n: number) => (n >= 4 ? 4 : n === 2 ? 2 : 3) as 2 | 3 | 4;
+---
+
+<BaseLayout page={path}>
+  <div class="container-site flex flex-col pt-[6px] pb-6 max-md:!px-4 lg:pt-3 lg:pb-[26px]">
+    <Breadcrumbs
+      class="mb-[2px] lg:mb-[10px]"
+      items={[
+        { label: "Home", href: "/" },
+        { label: "Services", href: "/services" },
+        { label: s.name, href: path },
+      ]}
+    />
+    <PageHero {...s.hero} />
+
+    <div class="mt-8 flex flex-col lg:mt-[34px]">
+      <PageSection id="outcomes" tint {...s.outcomes}>
+        {s.outcomes.cards.length > 0 && <CardGrid cards={s.outcomes.cards} cols={cols(s.outcomes.cards.length)} />}
+        {s.outcomes.placeholder && <Placeholder label={s.outcomes.placeholder} />}
+      </PageSection>
+
+      <PageSection {...s.scope} id="deliverables">
+        <CardGrid cards={s.scope.cards} cols={cols(s.scope.cards.length)} />
+        {s.scope.placeholder && <Placeholder label={s.scope.placeholder} />}
+      </PageSection>
+
+      <PageSection id="process" tint {...s.process}>
+        <CardGrid cards={s.process.cards} cols={cols(s.process.cards.length)} ordered />
+      </PageSection>
+
+      <PageSection id="work" {...s.work}>
+        <ul class="grid gap-[9px] md:grid-cols-2 lg:gap-3">
+          <li class="flex"><Placeholder label={s.work.caseStudy} class="w-full" /></li>
+          <li class="flex"><InfoCard card={s.work.related} class="w-full" /></li>
+        </ul>
+      </PageSection>
+
+      <PageSection id="questions" tint {...s.faq}>
+        <CardGrid cards={s.faq.cards} />
+      </PageSection>
+
+      <EndCta {...s.cta} href={ENQUIRY_SERVICE(s.slug)} />
+    </div>
+  </div>
+</BaseLayout>

@@ -92,6 +92,48 @@ export const SEO: Record<string, PageSeo> = {
       "BiManage, a BiTechTeam product: a connected workspace for inventory, sales, orders, invoices, online store, wallets, projects and support.",
     draft: true,
   },
+  "/services": {
+    title: "Services | BiTechTeam",
+    description:
+      "Software & Web, Digital Marketing & Content, Business Setup & Development, Data & AI Automation, and Training & Consultancy from BiTechTeam.",
+    draft: true,
+  },
+  "/services/software-and-web": {
+    title: "Software & web development | BiTechTeam",
+    description: "Websites, mobile apps, custom software and quality assurance from BiTechTeam, shaped around real business needs.",
+    draft: true,
+  },
+  "/services/digital-marketing-and-content": {
+    title: "Digital marketing & content | BiTechTeam",
+    description: "Brand identity, graphic design, social media, email campaigns and creative content from BiTechTeam.",
+    draft: true,
+  },
+  "/services/business-setup-and-development": {
+    title: "Business setup & development | BiTechTeam",
+    description: "Business planning, consulting, project management and partner coordinated setup support from BiTechTeam.",
+    draft: true,
+  },
+  "/services/data-and-ai-automation": {
+    title: "Data & AI automation | BiTechTeam",
+    description: "Data science, AI tools, workflow automation and cybersecurity support from BiTechTeam.",
+    draft: true,
+  },
+  "/services/training-and-consultancy": {
+    title: "Training & consultancy | BiTechTeam",
+    description: "Practical training and guidance from BiTechTeam to help individuals and teams build confidence with digital tools.",
+    draft: true,
+  },
+  "/start-a-business": {
+    title: "Start a business | BiTechTeam",
+    description:
+      "A guided starting point for business planning, company registration assistance and getting a business ready. Registration is coordinated with external partners.",
+    draft: true,
+  },
+  "/packages": {
+    title: "Packages | BiTechTeam",
+    description: "Explore BiTechTeam service packages, filter by duration, category or service line, and request the package that fits your needs.",
+    draft: true,
+  },
 };
 
 export const canonical = (path: string) => SITE_URL + (path === "/" ? "/" : path.replace(/\/$/, ""));

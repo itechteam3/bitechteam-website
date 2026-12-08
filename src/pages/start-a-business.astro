@@ -1,0 +1,73 @@
+---
+// Start a business (Figma "Sitemap / Start a business"). The stage picker is a
+// plain GET form: "Talk to us" sends the chosen stage to the central enquiry
+// page (/contact?type=start-a-business&stage=…). The full guided form arrives
+// with the enquiry flow (PR 4).
+import Arrow from "../components/Arrow.astro";
+import CardGrid from "../components/CardGrid.astro";
+import PageHero from "../components/PageHero.astro";
+import PageSection from "../components/PageSection.astro";
+import T from "../components/T.astro";
+import { ENQUIRY_LABEL } from "../config/site";
+import { STAGES, startPage as p } from "../content/services";
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout page="/start-a-business">
+  <div class="container-site flex flex-col pt-5 pb-6 max-md:!px-4 lg:pt-[38px] lg:pb-[26px]">
+    <PageHero {...p.hero} phoneSecondary />
+
+    <!-- The form wraps the picker; its submit button sits in the closing panel. -->
+    <form id="start-enquiry" action="/contact" method="get" class="mt-8 flex flex-col lg:mt-[34px]">
+      <input type="hidden" name="type" value="start-a-business" />
+
+      <PageSection id="stage" tint {...p.stage}>
+        <fieldset>
+          <legend class="sr-only">Your business stage</legend>
+          <ul class="grid gap-[9px] md:grid-cols-3 lg:gap-3">
+            {
+              STAGES.map((st) => (
+                <li class="flex">
+                  <label class="relative flex w-full cursor-pointer flex-col gap-2 rounded-card border border-line bg-white p-[18px] pr-12 transition-colors hover:border-primary/50 has-checked:border-primary has-checked:bg-primary-soft has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-primary max-lg:rounded-[11px] max-lg:p-4 max-lg:pr-12">
+                    <input type="radio" name="stage" value={st.value} class="peer sr-only" />
+                    <span class="text-[15px] leading-[18px] font-semibold text-ink">{st.title}</span>
+                    <span class="text-[14px] leading-[1.45] text-muted lg:text-[13px]">
+                      <T v={st.body} />
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      class="absolute top-4 right-4 size-5 rounded-full border-2 border-[#B8C6DA] bg-white peer-checked:border-[6px] peer-checked:border-primary"
+                    />
+                  </label>
+                </li>
+              ))
+            }
+          </ul>
+        </fieldset>
+      </PageSection>
+
+      <PageSection {...p.steps}>
+        <CardGrid cards={p.steps.cards} cols={4} ordered />
+      </PageSection>
+
+      <PageSection id="next" tint {...p.next}>
+        <CardGrid cards={p.next.cards} ordered />
+      </PageSection>
+
+      <PageSection id="care" {...p.trust}>
+        <CardGrid cards={p.trust.cards} />
+      </PageSection>
+
+      <PageSection id="enquire" tint {...p.confirm}>
+        <div class="flex flex-col gap-2 rounded-card border border-line bg-white p-4 lg:max-w-[380px] lg:border-0 lg:bg-tint lg:px-5 lg:py-[18px]">
+          <p class="eyebrow">{p.confirm.box.eyebrow}</p>
+          <h3 class="text-[16px] leading-5 font-semibold text-ink lg:text-[17px] lg:leading-[21px]">{p.confirm.box.heading}</h3>
+          <p class="text-[14px] leading-[1.45] text-muted lg:text-[13px]"><T v={p.confirm.box.body} /></p>
+          <button type="submit" class="mt-1 inline-flex h-11 cursor-pointer items-center gap-2 self-start rounded-lg bg-[#0A59F5] px-4 text-[13px] leading-4 font-semibold text-white hover:bg-primary-dark">
+            {ENQUIRY_LABEL} <Arrow />
+          </button>
+        </div>
+      </PageSection>
+    </form>
+  </div>
+</BaseLayout>

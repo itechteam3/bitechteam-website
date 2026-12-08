@@ -13,13 +13,13 @@
 // (focus moves in, Escape closes and returns focus) and audits the open menu.
 //
 //   npm run layout
-//   node scripts/check-layout.mjs --only=/products --widths=360,1440
+//   node scripts/check-layout.mjs --only=/products --widths=360,1440   # pages are found in dist/
 //   node scripts/check-layout.mjs --full=1440,390 --out=shots   # full-page screenshots only
 //
 // Failure screenshots and report.json go to layout-check/ (gitignored).
 // Exit code 1 when anything fails. At most 2 browsers run at once.
 import { spawn } from "node:child_process";
-import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
@@ -31,7 +31,13 @@ const WEB_PORT = Number(args.webPort ?? 4679);
 const CDP_PORT = Number(args.cdpPort ?? 9900);
 const WORKERS = Math.max(1, Math.min(2, Number(args.workers ?? 2)));
 const ORIGIN = args.origin ?? `http://127.0.0.1:${WEB_PORT}`;
-const PAGES = ["/", "/products", "/products/bimanage"].filter((p) => !args.only || args.only.split(",").includes(p));
+// Every built page (dist/**/index.html), plus the 404 page when there is one.
+const routesIn = (dir, base = "") =>
+  readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
+    e.isDirectory() && !e.name.startsWith("_") ? routesIn(join(dir, e.name), `${base}/${e.name}`) : e.name === "index.html" ? [base || "/"] : [],
+  );
+const ALL_PAGES = existsSync("dist") ? [...routesIn("dist").sort(), ...(existsSync("dist/404.html") ? ["/this-page-does-not-exist"] : [])] : [];
+const PAGES = ALL_PAGES.filter((p) => !args.only || args.only.split(",").includes(p));
 const PHONE = 430;
 
 const BROWSER = [process.env.CHROME_PATH, "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe", "C:/Program Files/Google/Chrome/Application/chrome.exe",

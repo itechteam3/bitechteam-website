@@ -1,28 +1,38 @@
 ---
 // White bordered card (title + short text). Becomes a link when href is set.
+// Slots: "icon" (top-right 24px icon) and the default slot (actions under the text).
 import type { Card } from "../content/types";
 import T from "./T.astro";
 
 interface Props {
   card: Card;
-  /** "sm": 15px titles (homepage); "md": 16px titles (products). */
-  size?: "sm" | "md";
+  /** "sm": 15px titles (homepage, detail pages); "md": 16px titles (products); "lg": 18px titles (Services page); "pkg": 17px titles (Packages). */
+  size?: "sm" | "md" | "lg" | "pkg";
   class?: string;
 }
 const { card, size = "sm", class: className } = Astro.props;
 const Tag = card.href ? "a" : "div";
+const hasIcon = Astro.slots.has("icon");
+const titles = {
+  sm: "text-[15px] leading-[18px]",
+  md: "text-[15px] leading-[18px] lg:text-[16px] lg:leading-[19px]",
+  lg: "text-[15px] leading-[18px] lg:text-[18px] lg:leading-[22px]",
+  pkg: "text-[16px] leading-[19px] lg:text-[17px] lg:leading-[21px]",
+};
 ---
 
 <Tag
   href={card.href}
   class:list={[
-    "flex flex-col gap-2 rounded-card border border-line bg-white p-[18px]",
+    "relative flex flex-col gap-2 rounded-card border border-line bg-white p-[18px]",
     size === "md" && "max-lg:gap-[7px] max-lg:rounded-[11px] max-lg:p-4",
+    size === "lg" && "max-lg:gap-[7px] max-lg:rounded-[11px] max-lg:p-4 lg:gap-[10px] lg:rounded-panel lg:p-[22px]",
+    size === "pkg" && "max-lg:p-4 lg:gap-[10px]",
     card.href && "transition-colors hover:border-primary/50 hover:bg-primary-soft/40",
     className,
   ]}
 >
-  <h3 class:list={["font-semibold text-ink", size === "md" ? "text-[15px] leading-[18px] lg:text-[16px] lg:leading-[19px]" : "text-[15px] leading-[18px]"]}>
+  <h3 class:list={["font-semibold text-ink", titles[size], hasIcon && "pr-9"]}>
     <T v={card.title} />
   </h3>
   {
@@ -32,4 +42,6 @@ const Tag = card.href ? "a" : "div";
       </p>
     )
   }
+  {hasIcon && <span class="absolute top-3 right-4 text-[#0b4a6f]" aria-hidden="true"><slot name="icon" /></span>}
+  <slot />
 </Tag>

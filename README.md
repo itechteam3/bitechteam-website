@@ -34,12 +34,14 @@ npm run layout    # responsive layout check (needs a build first; see below)
 ```
 src/
   config/site.ts        site URL, nav, footer links, SEO per page, SITE_TAGLINE, BiManage URL
-  content/              page copy as typed data (home.ts, products.ts, bimanage.ts)
+  content/              page copy as typed data (home.ts, products.ts, bimanage.ts, services.ts)
     types.ts            shared shapes; Text = one string or { phone, desktop }
     PLACEHOLDERS.md     generated list of every "Content needed" slot
-  components/           Header (with phone menu), Footer, Logo, Placeholder, Tagline, ...
+  components/           Header (with phone menu), Footer, Logo, Placeholder, Tagline,
+                        PageHero, PageSection, CardGrid, Breadcrumbs, EndCta, Icon, ...
   layouts/BaseLayout    <head> (title, description, canonical, favicon), skip link, landmarks
-  pages/                index, products/index, products/bimanage
+  pages/                index, products/, services/ (index + [slug] for the 5 service
+                        lines), start-a-business, packages
   styles/global.css     Tailwind import, fonts, design tokens (@theme)
 public/                 favicon (from the current site), logo marks, illustrations
 scripts/
@@ -73,7 +75,8 @@ While it starts with `[` it shows as a placeholder.
 npm run build && npm run layout
 ```
 
-Starts `astro preview` on port 4679 and headless Chrome/Edge (DevTools ports
+Checks every page found in `dist/` (plus the 404 page once it exists). Starts
+`astro preview` on port 4679 and headless Chrome/Edge (DevTools ports
 9900+, at most 2 at once). Each page is checked at 360, 390, 768, 1024, 1280 and
 1440px for sideways scroll, elements wider than the screen or their card, cut-off
 or squeezed text, overlapping controls, tap targets under 44px on phones, and
