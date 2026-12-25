@@ -21,7 +21,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
   <!-- Featured product -->
   <section aria-labelledby="featured-title" class="container-site mt-[14px] lg:mt-[85px]">
     <div class="grid gap-6 lg:grid-cols-[820fr_468fr]">
-      <article class="on-dark relative flex min-h-[650px] flex-col items-center rounded-card bg-brand-darkest px-6 pt-8 pb-10 text-center lg:min-h-[580px] lg:flex-row lg:items-stretch lg:px-9 lg:pt-9 lg:pb-[10px]">
+      <article data-spotlight class="on-dark relative isolate overflow-hidden flex min-h-[650px] flex-col items-center rounded-card bg-brand-darkest px-6 pt-8 pb-10 text-center lg:min-h-[580px] lg:flex-row lg:items-stretch lg:px-9 lg:pt-9 lg:pb-[10px]">
         <div class="flex flex-col items-center lg:w-[min(340px,44%)] lg:shrink-0">
           <p class="text-[10px] leading-3 font-bold whitespace-pre text-on-dark-accent uppercase lg:text-[11px] lg:leading-[13px]"><T v={featured.tag} /></p>
           <h2 id="featured-title" class="mt-[30px] text-[30px] leading-[36px] font-bold text-white lg:mt-[39px] lg:text-[44px] lg:leading-[53px]">{featured.name}</h2>

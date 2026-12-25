@@ -62,12 +62,13 @@ describe("motion.css", () => {
   it("animates only transform and opacity (plus paint-only colour transitions on hover/focus)", () => {
     const transitions = [...css.matchAll(/transition\s*:\s*([^;]+);/g)].map((m) => m[1]);
     expect(transitions.length).toBeGreaterThan(0);
-    for (const t of transitions) for (const part of t.split(",")) expect(part.trim().split(/\s+/)[0], t).toMatch(/^(transform|opacity|color|background-color|border-color)$/);
+    for (const t of transitions) for (const part of t.split(",")) expect(part.trim().split(/\s+/)[0], t).toMatch(/^(transform|translate|opacity|color|background-color|border-color)$/);
     // No layout properties ever transition or animate.
     expect(css).not.toMatch(/transition[^;]*(width|height|top|left|right|bottom|margin|padding)/);
     const frames = [...css.matchAll(/@keyframes[^{]+\{([\s\S]*?)\n\}/g)].map((m) => m[1]);
     expect(frames.length).toBeGreaterThan(0);
-    for (const f of frames) for (const prop of f.matchAll(/([a-z-]+)\s*:/g)) expect(prop[1]).toMatch(/^(transform|opacity)$/);
+    // SVG stroke-dashoffset (data pulses) is paint-only and allowed.
+    for (const f of frames) for (const prop of f.matchAll(/([a-z-]+)\s*:/g)) expect(prop[1]).toMatch(/^(transform|opacity|stroke-dashoffset)$/);
   });
 
   it("mirrors the BiManage motion tokens", () => {
@@ -80,6 +81,29 @@ describe("motion.css", () => {
     expect(token("motion-distance")).toBe(`${MOTION.distance}px`);
     expect(token("ease-out")).toBe(MOTION.easeOut);
     expect(token("ease-in")).toBe(MOTION.easeIn);
+  });
+});
+
+describe("tech layer", () => {
+  it("the scroll bar, circuit pulses, typing caret, CTA ring and heading reveal only move inside no-preference", () => {
+    const outside = outsideNoPreference(css);
+    expect(outside).not.toMatch(/animation\s*:/);
+    expect(outside).toMatch(/\.scroll-progress \{[^}]*display: none/);
+    expect(outside).toMatch(/\.circuit-pulses path \{[^}]*opacity: 0/);
+  });
+  it("the canvas network only runs on capable desktops", () => {
+    const src = readFileSync(new URL("../scripts/hero-network.ts", import.meta.url), "utf8");
+    for (const gate of ["prefers-reduced-motion: reduce", "pointer: fine", "min-width: 1024px", "hardwareConcurrency", "deviceMemory", "saveData", "Math.min(60", "Math.min(1.5", "IntersectionObserver", "document.hidden"])
+      expect(src, gate).toContain(gate);
+  });
+  it("desktop-only effects need a fine pointer and nothing runs with reduced motion", () => {
+    const src = readFileSync(new URL("../scripts/fx.ts", import.meta.url), "utf8");
+    expect(src).toMatch(/if \(!reduce\) \{[\s\S]*if \(fine\) \{[\s\S]*tilt\(\);[\s\S]*spotlight\(\);[\s\S]*magnetic\(\);/);
+  });
+  it("card tilt is capped at 6 degrees", () => {
+    const src = readFileSync(new URL("../scripts/fx.ts", import.meta.url), "utf8");
+    expect(src).toContain("py * 6");
+    expect(src).toContain("px * 6");
   });
 });
 

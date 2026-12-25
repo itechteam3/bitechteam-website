@@ -1,0 +1,28 @@
+---
+// Home hero tech backdrop: faint circuit traces, data pulses travelling along
+// them (stroke-dashoffset) and softly pulsing nodes. Brand family only (white
+// and the light accent at low opacity). Decorative; paused off-screen
+// ([data-loop]); with reduced motion only the static traces show.
+const traces = [
+  "M0 140 H260 L320 200 H560 L600 160 H860",
+  "M1200 90 H980 L930 140 H760 L720 100 H560",
+  "M0 520 H180 L240 460 H420 L470 510 H700 L760 450 H1000 L1040 490 H1200",
+  "M140 800 V660 L200 600 H380",
+  "M1060 800 V700 L1000 640 H860 L820 600 H640",
+  "M620 0 V80 L680 140 V260 L640 300 V380",
+  "M900 260 H1080 L1130 310 V420",
+];
+const nodes: [number, number][] = [[320, 200], [600, 160], [930, 140], [240, 460], [700, 510], [1000, 450], [200, 600], [1000, 640], [680, 140], [1080, 260]];
+---
+
+<svg class="hero-circuit" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" data-loop>
+  <g class="circuit-traces">
+    {traces.map((d) => <path d={d} />)}
+  </g>
+  <g class="circuit-pulses">
+    {traces.map((d, i) => <path d={d} pathLength="1000" style={`--i:${i}`} />)}
+  </g>
+  <g class="circuit-nodes">
+    {nodes.map(([x, y], i) => <circle cx={x} cy={y} r="4" style={`--i:${i}`} />)}
+  </g>
+</svg>

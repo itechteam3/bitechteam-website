@@ -36,6 +36,7 @@ const Tag = href ? "a" : "div";
       </div>
     )
   }
+  {href && <span class="shine" aria-hidden="true"></span>}
   {tag && <p class="text-[10px] leading-3 font-bold text-primary uppercase lg:text-[9px] lg:leading-[11px]">{tag}</p>}
   <slot />
 </Tag>

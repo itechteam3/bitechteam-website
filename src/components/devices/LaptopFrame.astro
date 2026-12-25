@@ -12,7 +12,7 @@ interface Props {
 const { screens = DESKTOP_SCREENS, sizes = "(min-width: 1024px) 400px, 92vw", class: className } = Astro.props;
 ---
 
-<div class:list={["laptop", className]} data-loop>
+<div class:list={["laptop laptop-float", className]} data-loop>
   <div class="laptop-lid">
     <div class="laptop-cam" aria-hidden="true"></div>
     <div class="laptop-screen">

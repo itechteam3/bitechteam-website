@@ -18,7 +18,7 @@ interface Props {
 const { eyebrow, title, lead, actions = [], phoneSecondary = false, class: className } = Astro.props;
 ---
 
-<section aria-labelledby="page-title" data-stagger class:list={["on-dark relative isolate overflow-hidden rounded-[18px] bg-brand-deep px-[22px] py-7 text-white lg:rounded-[22px] lg:px-[52px] lg:py-11", className]}>
+<section aria-labelledby="page-title" data-stagger data-spotlight class:list={["on-dark relative isolate overflow-hidden rounded-[18px] bg-brand-deep px-[22px] py-7 text-white lg:rounded-[22px] lg:px-[52px] lg:py-11", className]}>
   <div class="hero-drift hero-drift--page -z-10" aria-hidden="true" data-loop></div>
   <p class="text-[9px] leading-[11px] font-bold tracking-[0.02em] text-on-dark-accent uppercase lg:text-[10px] lg:leading-3">{eyebrow}</p>
   <h1 id="page-title" class="mt-3 text-[28px] leading-[34px] font-bold tracking-[-0.01em] lg:mt-[18px] lg:max-w-[1200px] lg:text-[42px] lg:leading-[51px]">

@@ -42,6 +42,7 @@ const titles = {
       </p>
     )
   }
+  {card.href && <span class="shine" aria-hidden="true"></span>}
   {hasIcon && <span class="icon-pop absolute top-3 right-4 text-brand" aria-hidden="true"><slot name="icon" /></span>}
   <slot />
 </Tag>

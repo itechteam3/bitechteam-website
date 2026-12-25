@@ -6,7 +6,7 @@ Every item below renders on the site as a dashed amber "Content needed" box unti
 approved content is supplied. Never fill these with invented clients, quotes, numbers,
 names or facts.
 
-## On-page placeholders (33)
+## On-page placeholders (28)
 
 | # | Page(s) | What is needed |
 |---|---------|----------------|
@@ -30,19 +30,14 @@ names or facts.
 | 18 | `/products/bimanage` | Audience group 3: approved audience and the job they need done |
 | 19 | `/products/bimanage` | BiManage product proof: approved evidence of current capabilities (screenshots, figures or customer quotes the product owner has approved) |
 | 20 | `/services/business-setup-and-development` | Business Setup & Development business outcomes: two or three approved outcomes, each with a short explanation |
-| 21 | `/services/business-setup-and-development` | Business Setup & Development case study: approved project name, summary and verified outcome (client permission required) |
-| 22 | `/services/business-setup-and-development` | Business Setup & Development scope: a one-line description of each area of work |
-| 23 | `/services/data-and-ai-automation` | Data & AI Automation business outcomes: two or three approved outcomes, each with a short explanation |
-| 24 | `/services/data-and-ai-automation` | Data & AI Automation case study: approved project name, summary and verified outcome (client permission required) |
-| 25 | `/services/data-and-ai-automation` | Data & AI Automation scope: a one-line description of each area of work |
-| 26 | `/services/digital-marketing-and-content` | Digital Marketing & Content business outcomes: two or three approved outcomes, each with a short explanation |
-| 27 | `/services/digital-marketing-and-content` | Digital Marketing & Content case study: approved project name, summary and verified outcome (client permission required) |
-| 28 | `/services/digital-marketing-and-content` | Digital Marketing & Content scope: a one-line description of each area of work |
-| 29 | `/services/software-and-web` | Software & Web case study: approved project name, summary and verified outcome (client permission required) |
-| 30 | `/services/training-and-consultancy` | Training & Consultancy business outcomes: two or three approved outcomes, each with a short explanation |
-| 31 | `/services/training-and-consultancy` | Training & Consultancy case study: approved project name, summary and verified outcome (client permission required) |
-| 32 | `/services/training-and-consultancy` | Training & Consultancy scope: a one-line description of each area of work |
-| 33 | `/terms` | Terms of Use: legal text needed (legal approval required). The design plans sections on website use, services and quotes, intellectual property, and liability and contact. |
+| 21 | `/services/business-setup-and-development` | Business Setup & Development scope: a one-line description of each area of work |
+| 22 | `/services/data-and-ai-automation` | Data & AI Automation business outcomes: two or three approved outcomes, each with a short explanation |
+| 23 | `/services/data-and-ai-automation` | Data & AI Automation scope: a one-line description of each area of work |
+| 24 | `/services/digital-marketing-and-content` | Digital Marketing & Content business outcomes: two or three approved outcomes, each with a short explanation |
+| 25 | `/services/digital-marketing-and-content` | Digital Marketing & Content scope: a one-line description of each area of work |
+| 26 | `/services/training-and-consultancy` | Training & Consultancy business outcomes: two or three approved outcomes, each with a short explanation |
+| 27 | `/services/training-and-consultancy` | Training & Consultancy scope: a one-line description of each area of work |
+| 28 | `/terms` | Terms of Use: legal text needed (legal approval required). The design plans sections on website use, services and quotes, intellectual property, and liability and contact. |
 
 ## Draft page titles and descriptions to approve (19)
 

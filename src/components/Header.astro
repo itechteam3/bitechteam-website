@@ -14,7 +14,7 @@ const isCurrent = (href: string) => path === href || path.startsWith(href + "/")
 <header class="site-header on-dark sticky top-0 z-40">
   <!-- Desktop (1024px and up) -->
   <div class="bar--desktop relative hidden h-[104px] lg:block">
-    <div class="bar-bg" aria-hidden="true"></div>
+    <div class="bar-bg" aria-hidden="true"><span class="scroll-progress"></span></div>
     <div class="bar-row container-site grid h-full grid-cols-[1fr_auto_1fr] items-center">
       <a href="/" class="justify-self-start rounded-md" aria-label="BiTechTeam home">
         <Logo variant="header" />
@@ -48,7 +48,7 @@ const isCurrent = (href: string) => path === href || path.startsWith(href + "/")
   <!-- Phone and tablet (below 1024px) -->
   <div class="lg:hidden">
     <div class="bar--phone relative h-[72px]">
-      <div class="bar-bg" aria-hidden="true"></div>
+      <div class="bar-bg" aria-hidden="true"><span class="scroll-progress"></span></div>
       <div class="bar-row flex h-full items-center justify-between pr-4 pl-4">
         <a href="/" class="rounded-xl" aria-label="BiTechTeam home">
           <Logo variant="tile" />

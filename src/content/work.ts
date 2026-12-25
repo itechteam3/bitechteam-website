@@ -17,6 +17,8 @@ export type Project = {
   outcome: string;
   images: { src: string; alt: string; width: number; height: number }[];
   liveUrl?: string;
+  /** Service slugs this project shows under ("Related work" on /services/<slug>). */
+  services?: string[];
   /** Written client permission to publish. Nothing shows without it. */
   permission: boolean;
 };
@@ -29,6 +31,9 @@ export const WORK_MIN_PROJECTS = 1;
 
 export const permittedProjects = (list: Project[] = PROJECTS) => list.filter((p) => p.permission === true);
 export const workVisible = (list: Project[] = PROJECTS) => permittedProjects(list).length >= WORK_MIN_PROJECTS;
+
+/** Permitted projects for one service line; its "Related work" block only renders when this is non-empty. */
+export const projectsForService = (slug: string, list: Project[] = PROJECTS) => permittedProjects(list).filter((p) => p.services?.includes(slug));
 
 /** Section copy (Samuel, Dec 2026). Used on Home and as the /work intro. */
 export const WORK_SECTION = {

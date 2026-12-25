@@ -25,7 +25,9 @@ const { label, items, duration = 40, class: className } = Astro.props;
         {[0, 1].map((copy) =>
           items.map((it) => (
             <li class:list={[copy === 1 && "marquee-copy"]} aria-hidden={copy === 1 ? "true" : undefined} inert={copy === 1 ? true : undefined}>
-              {it.kind === "quote" ? (
+              {it.kind === "text" ? (
+                <span class="tech-chip">{it.text}</span>
+              ) : it.kind === "quote" ? (
                 <figure class="w-[300px] rounded-card border border-line bg-white p-4">
                   <blockquote class="text-[14px] leading-[1.5] text-ink">“{it.quote}”</blockquote>
                   <figcaption class="mt-2 text-[13px] text-muted">

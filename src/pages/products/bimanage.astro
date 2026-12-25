@@ -59,7 +59,7 @@ const h2 = "mt-3 text-[18px] leading-[22px] font-bold text-ink lg:mt-[18px] lg:t
         <LaptopFrame sizes="(min-width: 768px) 420px, 92vw" />
       </div>
       <!-- Desktop: dark showcase card with the laptop -->
-      <div class="on-dark relative hidden h-[300px] overflow-hidden rounded-hero bg-brand-darkest lg:block">
+      <div class="on-dark relative isolate hidden h-[300px] overflow-hidden rounded-hero bg-brand-darkest lg:block" data-spotlight>
         <div class="relative z-10 max-w-[52%] pt-[38px] pl-10 xl:max-w-[50%]">
           <p class="text-[11px] leading-[13px] font-bold text-on-dark-accent uppercase">{showcase.eyebrow}</p>
           <p class="mt-[29px] text-[26px] leading-[32px] font-bold text-white xl:text-[30px] xl:leading-[37px]">{showcase.heading}</p>
@@ -142,7 +142,7 @@ const h2 = "mt-3 text-[18px] leading-[22px] font-bold text-ink lg:mt-[18px] lg:t
 
   <!-- Decision -->
   <section aria-labelledby="decision-title" class="container-site mt-8 lg:mt-5">
-    <div class="on-dark flex flex-col items-center gap-3 rounded-card bg-brand-darkest px-4 py-6 text-center lg:rounded-[18px] lg:px-10 lg:py-7">
+    <div class="on-dark relative isolate flex flex-col items-center gap-3 overflow-hidden rounded-card bg-brand-darkest px-4 py-6 text-center lg:rounded-[18px] lg:px-10 lg:py-7">
       <p class="text-[10px] leading-3 font-bold text-on-dark-accent uppercase lg:text-[11px] lg:leading-[13px]">{decision.eyebrow}</p>
       <h2 id="decision-title" class="text-[22px] leading-[27px] font-bold text-white lg:text-[26px] lg:leading-[31px]">{decision.heading}</h2>
       <p class="text-[15px] leading-[1.45] text-on-dark">{decision.body}</p>

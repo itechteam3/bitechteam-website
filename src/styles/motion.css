@@ -41,7 +41,10 @@
   inset: 0;
   z-index: -1;
   border-radius: inherit;
-  box-shadow: 0 10px 28px -10px color-mix(in srgb, var(--color-brand-darkest) 28%, transparent);
+  box-shadow:
+    0 0 0 1px var(--color-on-brand-accent),
+    0 0 22px -6px color-mix(in srgb, var(--color-on-brand-accent) 80%, transparent),
+    0 10px 28px -10px color-mix(in srgb, var(--color-brand-darkest) 28%, transparent);
   opacity: 0;
   pointer-events: none;
 }
@@ -203,6 +206,219 @@
   display: none;
 }
 
+/* ---- Tech-company layer (static parts) ---- */
+
+/* Scroll progress under the header (shown and driven only with motion). */
+.scroll-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: var(--color-on-brand-accent);
+  transform-origin: left;
+  transform: scaleX(0);
+  display: none;
+}
+
+/* Home hero backdrop: SVG circuit (default) or canvas network (capable desktops). */
+.hero-circuit,
+.hero-network {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.hero-network {
+  display: none;
+}
+.hero-shell.net-on .hero-network {
+  display: block;
+}
+.hero-shell.net-on .hero-circuit {
+  display: none;
+}
+.circuit-traces path {
+  stroke: white;
+  stroke-opacity: 0.12;
+  stroke-width: 1.2;
+}
+.circuit-pulses path {
+  stroke: var(--color-on-brand-accent);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-dasharray: 70 930;
+  stroke-dashoffset: 1000;
+  opacity: 0;
+}
+.circuit-nodes circle {
+  fill: var(--color-on-brand-accent);
+  opacity: 0.35;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* Rotating "We build …" word: every word sits in the same grid cell
+   (invisible) so the line keeps the width of the longest; no shift. */
+.typing-slot {
+  display: inline-grid;
+  justify-items: start;
+}
+.typing-reserve,
+.typing-live {
+  grid-area: 1 / 1;
+  white-space: pre;
+}
+.typing-reserve {
+  visibility: hidden;
+}
+.typing-reserve.is-first {
+  visibility: visible;
+}
+.typing-live,
+.typing-caret {
+  display: none;
+}
+html.typing-on .typing-reserve.is-first {
+  visibility: hidden;
+}
+html.typing-on .typing-live {
+  display: inline;
+  color: var(--color-on-brand-accent);
+}
+html.typing-on .typing-live::after {
+  content: "";
+  display: inline-block;
+  width: 2px;
+  height: 0.95em;
+  margin-left: 3px;
+  vertical-align: -0.12em;
+  background: currentColor;
+}
+
+/* Hero CTA: animated gradient ring (a rotating conic layer behind the button). */
+.cta-ring {
+  position: relative;
+  isolation: isolate;
+  padding: 2px;
+}
+.cta-ring-spin {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+}
+.cta-ring-spin::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: -1;
+  width: 300%;
+  aspect-ratio: 1;
+  background: conic-gradient(var(--color-on-brand-accent), white, var(--color-brand-hover), var(--color-on-brand-accent), white, var(--color-on-brand-accent));
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+/* Section headings: accent line under the heading (absolutely placed, so it
+   takes no space) and words that can rise in one by one. */
+.heading-fx {
+  position: relative;
+}
+.heading-fx::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 36px;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--color-brand);
+  transform-origin: left;
+  pointer-events: none;
+}
+.heading-fx--dark::after {
+  background: var(--color-on-brand-accent);
+}
+.word {
+  display: inline-block;
+}
+
+/* Card shine (hover sweep) and the cursor spotlight on dark sections. */
+.shine {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+}
+.shine::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 55%;
+  background: linear-gradient(105deg, transparent, color-mix(in srgb, var(--color-on-brand-accent) 35%, transparent), transparent);
+  transform: translateX(-130%) skewX(-12deg);
+  opacity: 0;
+}
+.spotlight {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: -1;
+  width: 520px;
+  height: 520px;
+  margin: -260px 0 0 -260px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--color-on-brand-accent) 24%, transparent), transparent);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Tech stack strip chips. */
+.tech-chip {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 14px;
+  border: 1px solid color-mix(in srgb, var(--color-on-brand-accent) 45%, transparent);
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Count-up glow and the device screen shimmer layers. */
+[data-count] {
+  position: relative;
+}
+[data-count]::after,
+.laptop-screen::after,
+.phone-viewport::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  opacity: 0;
+}
+[data-count]::after {
+  inset: -0.25em -0.4em;
+  border-radius: 0.5em;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--color-on-brand-accent) 65%, transparent), transparent);
+}
+.laptop-screen::after,
+.phone-viewport::after {
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(100deg, transparent 35%, color-mix(in srgb, white 45%, transparent) 50%, transparent 65%);
+  transform: translateX(-100%);
+}
+
 @keyframes motion-rise {
   from {
     opacity: 0;
@@ -341,6 +557,73 @@
 @keyframes motion-marquee {
   to {
     transform: translateX(-50%);
+  }
+}
+
+@keyframes motion-trace {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes motion-node {
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.7);
+  }
+}
+@keyframes motion-ring {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+@keyframes motion-blink {
+  0%,
+  45% {
+    opacity: 1;
+  }
+  55%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes motion-count-glow {
+  0% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  35% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.25);
+  }
+}
+@keyframes motion-shimmer {
+  0%,
+  72% {
+    opacity: 0;
+    transform: translateX(-100%);
+  }
+  74% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(100%);
+  }
+}
+@keyframes motion-accent {
+  from {
+    transform: scaleX(0);
   }
 }
 
@@ -613,15 +896,102 @@
     animation-play-state: paused;
   }
 
+
+  /* ---- Tech-company layer ---- */
+  .scroll-progress {
+    display: block;
+  }
+  .circuit-pulses path {
+    opacity: 1;
+    animation: motion-trace 5.5s linear infinite;
+    animation-delay: calc(var(--i, 0) * -0.8s);
+  }
+  .circuit-nodes circle {
+    animation: motion-node 3.2s var(--ease-in-out) infinite;
+    animation-delay: calc(var(--i, 0) * -0.45s);
+  }
+  html.typing-on .typing-live::after {
+    animation: motion-blink 1s steps(1) infinite;
+  }
+  .cta-ring-spin::before {
+    animation: motion-ring 4s linear infinite;
+  }
+  /* Headings: words rise in one by one, then the accent line draws. */
+  html.motion-js [data-reveal] .heading-fx .word {
+    transition:
+      opacity var(--motion-reveal) var(--ease-out),
+      transform var(--motion-reveal) var(--ease-out);
+    transition-delay: calc(var(--w, 0) * 45ms + 60ms);
+  }
+  html.motion-js [data-reveal]:not(.is-visible) .heading-fx .word {
+    opacity: 0;
+    transform: translateY(0.45em);
+  }
+  html.motion-js [data-reveal] .heading-fx::after {
+    transition: transform var(--motion-reveal) var(--ease-out) 350ms;
+  }
+  html.motion-js [data-reveal]:not(.is-visible) .heading-fx::after {
+    transform: scaleX(0);
+  }
+  [data-count].count-done::after {
+    animation: motion-count-glow 900ms var(--ease-out) both;
+  }
+  .laptop-float {
+    animation: motion-bob 7s var(--ease-in-out) infinite;
+  }
+  .laptop-screen::after,
+  .phone-viewport::after {
+    animation: motion-shimmer 6.5s var(--ease-in-out) infinite;
+  }
+  .phone-viewport::after {
+    animation-delay: 2.5s;
+  }
+  a:hover .arrow-icon,
+  button:hover .arrow-icon {
+    transform: translateX(3px);
+  }
+  .arrow-icon {
+    transition: transform var(--motion-fast) var(--ease-out);
+  }
+  .spotlight {
+    transition: opacity var(--motion-slow) var(--ease-out);
+  }
+  [data-spotlight]:hover > .spotlight {
+    opacity: 1;
+  }
+  .magnet.magnet {
+    transition:
+      translate var(--motion-slow) var(--ease-out),
+      transform var(--motion-base) var(--ease-out),
+      background-color var(--motion-base) var(--ease-out);
+  }
+  /* Cards (desktop, fine pointer): tilt toward the cursor (max 6deg, set by
+     src/scripts/fx.ts), a light sweep and a glowing brand-tint edge. */
+  @media (hover: hover) and (pointer: fine) {
+    .lift.is-tilting {
+      transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-3px);
+    }
+    .lift:hover .shine::before {
+      opacity: 1;
+      transform: translateX(260%) skewX(-12deg);
+      transition:
+        transform 750ms var(--ease-out),
+        opacity var(--motion-fast) var(--ease-out);
+    }
+  }
+
   /* Pause ambient loops off-screen and while the tab is hidden. */
   [data-loop].is-paused,
   [data-loop].is-paused *,
   [data-loop].is-paused::before,
   [data-loop].is-paused *::before,
+  [data-loop].is-paused *::after,
   html.tab-hidden [data-loop],
   html.tab-hidden [data-loop] *,
   html.tab-hidden [data-loop]::before,
-  html.tab-hidden [data-loop] *::before {
+  html.tab-hidden [data-loop] *::before,
+  html.tab-hidden [data-loop] *::after,
+  html.tab-hidden .cta-ring-spin::before {
     animation-play-state: paused !important;
   }
 }

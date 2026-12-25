@@ -2,6 +2,7 @@
 // client's permission) are supplied: never invent quotes, names or logos.
 // The Marquee component renders nothing while these lists are empty.
 export type MarqueeItem =
+  | { kind: "text"; text: string }
   | { kind: "quote"; quote: string; name: string; role?: string }
   | { kind: "logo"; src: string; alt: string; width: number; height: number; href?: string };
 

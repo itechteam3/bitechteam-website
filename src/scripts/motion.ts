@@ -29,6 +29,7 @@ function countUp(el: HTMLElement) {
     const t = Math.min(1, (now - start) / MOTION.count);
     el.textContent = t < 1 ? formatCount(value * easeOutCubic(t), opts) : final;
     if (t < 1) requestAnimationFrame(step);
+    else el.classList.add("count-done"); // short glow (motion.css)
   };
   requestAnimationFrame(step);
 }
