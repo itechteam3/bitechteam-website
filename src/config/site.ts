@@ -33,6 +33,12 @@ export const ENQUIRY_LABEL = "Talk to us";
 export const ENQUIRY_HREF = "/contact";
 
 /**
+ * How soon the team replies to an enquiry (shown on /contact/thanks). While it
+ * starts with "[" it renders as a "Content needed" placeholder.
+ */
+export const ENQUIRY_REPLY_TIME = "[e.g. 1 working day: team to confirm]";
+
+/**
  * The blog is built but hidden until it is switched on and has at least 3
  * published posts (src/content/blog.ts). While hidden, /blog is not built
  * (it returns the 404 page) and no link points to it.
@@ -182,6 +188,15 @@ export const SEO: Record<string, PageSeo> = {
     title: "Terms of Use | BiTechTeam",
     description: "The terms for using the BiTechTeam website and the services described on it.",
     draft: true,
+  },
+  "/contact": {
+    title: "Contact | BiTechTeam",
+    description: "Talk to BiTechTeam: one enquiry form for general questions, project quotes and starting a business.",
+    draft: true,
+  },
+  "/contact/thanks": {
+    title: "Thanks for your enquiry | BiTechTeam",
+    description: "Your enquiry has been sent to the BiTechTeam team.",
   },
   "/404": {
     title: "Page not found | BiTechTeam",

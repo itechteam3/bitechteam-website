@@ -131,6 +131,61 @@ Failures are saved to `layout-check/` (gitignored). Set
 
 ## Deploy
 
-Vercel, static. Framework preset: Astro. Build command `npm run build`, output
-directory `dist`. No adapter or server functions yet. Canonical URLs point to
-`https://www.bitechteam.org`.
+Vercel. Framework preset: Astro. Build command `npm run build`, output
+directory `dist`. The pages are static; the one server function is
+`api/enquiry.ts` (Vercel deploys every file in the root `api/` folder as a
+Node.js function next to the static output, no adapter needed). Canonical URLs
+point to `https://www.bitechteam.org`.
+
+## Enquiry form ("Talk to us")
+
+`/contact` has one form for Contact, Quote and Start a business enquiries. It
+posts to `POST /api/enquiry`, which validates (same rules as the page, in
+`src/lib/enquiry/schema.ts`), filters spam, stores the enquiry in MongoDB
+(`bitechteam_site.enquiries`, `status: "new"`, read later by the private admin
+service), emails the team (reply-to = the visitor) and sends the visitor an
+auto-reply (reply-to = bitechteamlimited@gmail.com) through Resend. It answers
+`{ ok: true }` or `{ message, field, errors: [{ field, message }] }`.
+
+- Without JavaScript the form is one long page; the browser posts it and is
+  redirected to `/contact/thanks` (or shown a short page listing what to fix).
+- Links from other pages prefill it: `?type=quote&package=…`,
+  `?type=start-a-business&stage=…`, `?type=service&service=…`, `?service=…`.
+- Success means the team has the enquiry: the team email was sent or it was
+  saved in MongoDB. If both fail the visitor sees a friendly error with the
+  email address, and their answers stay in the form. Logs never contain
+  personal data (error names and codes only).
+- Spam: a hidden honeypot field and a minimum fill time (3 seconds, measured by
+  the page script) are silently dropped with a normal-looking success. A
+  per-IP limit allows 5 enquiries per hour (kept in memory per function
+  instance, so it is a soft limit that resets on cold starts). Cloudflare
+  Turnstile is checked only when its keys are set. IPs are never stored; only a
+  salted SHA-256 hash.
+
+### Vercel environment variables
+
+Add these in Vercel: Project > Settings > Environment Variables (Production and
+Preview). Names are also in `.env.example`.
+
+| Name | What it is | Where to get it |
+|------|------------|-----------------|
+| `MONGODB_URI` | MongoDB connection string | MongoDB Atlas > your cluster > Connect > Drivers. Allow Vercel's IPs (Network Access: `0.0.0.0/0` on the free plan). |
+| `RESEND_API_KEY` | Resend API key | resend.com > API Keys > Create (sending access, domain bitechteam.org) |
+| `ENQUIRY_TO` | Team inbox for new enquiries | `bitechteamlimited@gmail.com` |
+| `ENQUIRY_FROM` | Sender on the verified domain | e.g. `BiTechTeam <no-reply@bitechteam.org>` |
+| `ENQUIRY_IP_SALT` | Random secret for hashing IPs | Generate one, e.g. `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"` |
+| `PUBLIC_TURNSTILE_SITE_KEY` | Turnstile widget key (optional, build time: redeploy after setting) | Cloudflare dashboard > Turnstile > Add widget (hostnames: www.bitechteam.org, bitechteam.org, bitechteam-website.vercel.app) |
+| `TURNSTILE_SECRET_KEY` | Turnstile server key (optional) | Same widget's secret key. Set both Turnstile keys or neither. |
+
+### Test it locally
+
+```sh
+cp .env.example .env     # fill in test values; .env is gitignored, never commit it
+npx vercel dev --listen 4679   # serves the site and /api/enquiry together
+```
+
+`npm run dev` serves the pages only (the form then shows its "could not be
+sent" message). Without `RESEND_API_KEY` and `MONGODB_URI` the function cannot
+deliver anything and answers with the friendly error. `npm test` covers
+validation, spam checks, Turnstile on and off, the rate limit, email escaping,
+the MongoDB failure path and the error shape with mocks.
