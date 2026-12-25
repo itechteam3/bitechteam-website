@@ -5,7 +5,7 @@
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { COLOR, EMAIL_COLOR } from "./tokens";
+import { COLOR, EMAIL_COLOR, EMAIL_COLOR_HOVER } from "./tokens";
 
 const globalCss = readFileSync("src/styles/global.css", "utf8");
 const themeBlock = globalCss.slice(globalCss.indexOf("@theme {"), globalCss.indexOf("@layer base"));
@@ -32,8 +32,7 @@ const files = (dir: string): string[] =>
     const p = join(dir, n);
     return statSync(p).isDirectory() ? files(p) : /\.(astro|ts|css|mjs)$/.test(n) ? [p.replace(/\\/g, "/")] : [];
   });
-// Emails can't use CSS variables: their palette (same values) lives in src/lib/email/layout.ts.
-const ALLOWED = ["src/styles/global.css", "src/styles/tokens.ts", "src/lib/email/layout.ts"];
+const ALLOWED = ["src/styles/global.css", "src/styles/tokens.ts"];
 const LITERAL = /(?<!&)#[0-9a-f]{3,8}(?![0-9a-z_-])|\brgba?\(|\bhsla?\(/gi;
 
 describe("colours live in one place", () => {
@@ -45,6 +44,7 @@ describe("colours live in one place", () => {
   });
   it("the literal mirror matches the theme", () => {
     expect(COLOR.brand).toBe(hex("brand"));
+    expect(EMAIL_COLOR_HOVER.toLowerCase()).toBe(hex("brand-hover"));
     expect(COLOR.brandDeep).toBe(hex("brand-deep"));
     expect(COLOR.ink).toBe(hex("ink"));
     expect(COLOR.muted).toBe(hex("muted"));

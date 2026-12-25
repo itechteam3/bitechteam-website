@@ -1,9 +1,10 @@
 // Shared building blocks for BiTechTeam's HTML emails: the brand header
-// (#083A57 band, white logo PNG, slogan), the footer, cards, detail rows,
+// (dark brand band, white logo PNG, slogan), the footer, cards, detail rows,
 // bulletproof buttons and the light/dark CSS. Same look as the enquiry emails.
 // Table layout, inline CSS, 600px max, system fonts. Every value that came
 // from a visitor goes through esc() before it reaches the HTML.
 // Colours are BiTechTeam's blue family and greys only: no yellow/amber.
+import { EMAIL_COLOR, EMAIL_COLOR_HOVER } from "../../styles/tokens.js";
 
 export const CONTACT_EMAIL = "bitechteamlimited@gmail.com";
 /** Used until PUBLIC_SITE_URL is set. Switch to https://www.bitechteam.org once the domain moves. */
@@ -19,26 +20,8 @@ export const EMAIL_SOCIALS = [
   { label: "TikTok", icon: "tiktok", href: "https://www.tiktok.com/@bitechteam" },
 ] as const;
 
-/** Email palette (blue family + greys). */
-export const C = {
-  band: "#083A57",
-  brand: "#0C4A6E",
-  brandHover: "#075985",
-  tint: "#E3EAEE",
-  accent: "#9CC7DE",
-  ink: "#111827",
-  label: "#4B5563",
-  line: "#D5DEE4",
-  page: "#EEF2F5",
-  white: "#FFFFFF",
-  greyBg: "#F3F4F6",
-  dPage: "#0B1620",
-  dCard: "#122230",
-  dInk: "#E5E7EB",
-  dLabel: "#9CA3AF",
-  dLine: "#24384A",
-  dBlock: "#0F2D40",
-} as const;
+/** Email palette: the literal mirror in src/styles/tokens.ts (shared with the enquiry emails), plus the hover blue. */
+export const C = { ...EMAIL_COLOR, brandHover: EMAIL_COLOR_HOVER } as const;
 
 export const FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
 
