@@ -2,23 +2,10 @@
 // be tested without MongoDB, Resend or Cloudflare. api/enquiry.ts wires in the
 // real ones. Imports use ".js" so the Vercel Node build (native ESM) resolves them.
 import { COLOR } from "../../styles/tokens.js";
-import {
-  BUDGETS,
-  BUSINESS_CATEGORIES,
-  DURATIONS,
-  ENQUIRY_TYPES,
-  PACKAGES,
-  SERVICES,
-  STAGES,
-  cleanContext,
-  labelOf,
-  normalise,
-  validate,
-  type Enquiry,
-  type FieldError,
-} from "./schema.js";
+import { CONTACT_EMAIL, autoReply, escapeHtml, teamEmail, type Email } from "./email.js";
+import { cleanContext, normalise, validate, type Enquiry, type FieldError } from "./schema.js";
 
-export const CONTACT_EMAIL = "bitechteamlimited@gmail.com";
+export { CONTACT_EMAIL, autoReply, escapeHtml, teamEmail, type Email };
 /** Fastest believable time (ms) between the form loading and being sent. */
 export const MIN_FILL_MS = 3000;
 export const RATE_LIMIT = { max: 5, windowMs: 60 * 60 * 1000 };
@@ -31,9 +18,9 @@ export type Env = {
   ENQUIRY_FROM?: string;
   ENQUIRY_IP_SALT?: string;
   TURNSTILE_SECRET_KEY?: string;
+  /** Absolute base for images and links in emails. Optional; see email.ts DEFAULT_SITE_URL. */
+  PUBLIC_SITE_URL?: string;
 };
-
-export type Email = { from: string; to: string; replyTo: string; subject: string; html: string; text: string };
 
 export type EnquiryRecord = Enquiry & {
   status: "new";
@@ -87,65 +74,6 @@ export class RateLimiter {
     if (this.hits.size > 5000) for (const k of this.hits.keys()) { this.hits.delete(k); if (this.hits.size <= 2500) break; }
     return true;
   }
-}
-
-// ---------------------------------------------------------------------------
-// Email
-
-export const escapeHtml = (s: string) =>
-  s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
-
-/** Header-safe single line (subjects): no line breaks, trimmed length. */
-const oneLine = (s: string, max = 80) => s.replace(/[\r\n\t]+/g, " ").slice(0, max);
-
-function summaryRows(e: Enquiry): [string, string][] {
-  const rows: [string, string][] = [
-    ["Enquiry type", labelOf(ENQUIRY_TYPES, e.type)],
-    ["Name", e.name],
-    ["Email", e.email],
-    ["Phone / WhatsApp", e.phone],
-    ["Business category", e.category && labelOf(BUSINESS_CATEGORIES, e.category)],
-    ["Service", e.service && labelOf(SERVICES, e.service)],
-    ["Package", e.package && labelOf(PACKAGES, e.package)],
-    ["Business stage", e.stage && labelOf(STAGES, e.stage)],
-    ["Business idea", e.idea],
-    ["Budget", e.budget && labelOf(BUDGETS, e.budget)],
-    ["Project duration", e.duration && labelOf(DURATIONS, e.duration)],
-    ["Project description", e.message],
-  ];
-  return rows.filter(([, v]) => v);
-}
-
-const htmlTable = (rows: [string, string][]) =>
-  `<table cellpadding="6" style="border-collapse:collapse;font:14px/1.5 Arial,sans-serif;color:${COLOR.ink}">${rows
-    .map(([k, v]) => `<tr><th align="left" valign="top" style="color:${COLOR.muted};white-space:nowrap">${escapeHtml(k)}</th><td style="white-space:pre-wrap">${escapeHtml(v)}</td></tr>`)
-    .join("")}</table>`;
-
-const textTable = (rows: [string, string][]) => rows.map(([k, v]) => `${k}: ${v}`).join("\n");
-
-export function teamEmail(e: Enquiry, env: Env, sourcePage: string): Email {
-  const rows = summaryRows(e);
-  return {
-    from: env.ENQUIRY_FROM!,
-    to: env.ENQUIRY_TO || CONTACT_EMAIL,
-    replyTo: e.email,
-    subject: oneLine(`New enquiry (${labelOf(ENQUIRY_TYPES, e.type)}): ${e.name}`),
-    html: `<p style="font:14px/1.5 Arial,sans-serif">A new enquiry came in from the website${sourcePage ? ` (${escapeHtml(sourcePage)})` : ""}. Reply to this email to answer ${escapeHtml(e.name)} directly.</p>${htmlTable(rows)}`,
-    text: `A new enquiry came in from the website${sourcePage ? ` (${sourcePage})` : ""}. Reply to this email to answer ${e.name} directly.\n\n${textTable(rows)}`,
-  };
-}
-
-export function autoReply(e: Enquiry, env: Env): Email {
-  const rows = summaryRows(e).filter(([k]) => k !== "Email");
-  const first = e.name.split(" ")[0];
-  return {
-    from: env.ENQUIRY_FROM!,
-    to: e.email,
-    replyTo: CONTACT_EMAIL,
-    subject: "We received your enquiry | BiTechTeam",
-    html: `<div style="font:14px/1.5 Arial,sans-serif;color:${COLOR.ink}"><p>Hi ${escapeHtml(first)},</p><p>Thanks for contacting BiTechTeam. The BiTechTeam team has received your enquiry and will reply to this email address. If you need to add anything, just reply to this email.</p><p>Here is a copy of what you sent:</p>${htmlTable(rows)}<p>The BiTechTeam team</p></div>`,
-    text: `Hi ${first},\n\nThanks for contacting BiTechTeam. The BiTechTeam team has received your enquiry and will reply to this email address. If you need to add anything, just reply to this email.\n\nHere is a copy of what you sent:\n\n${textTable(rows)}\n\nThe BiTechTeam team`,
-  };
 }
 
 // ---------------------------------------------------------------------------
@@ -214,7 +142,7 @@ export async function handleEnquiry(req: Request, deps: Deps): Promise<Result> {
 
   if (env.RESEND_API_KEY && env.ENQUIRY_FROM) {
     try {
-      await deps.sendEmail(teamEmail(enquiry, env, sourcePage));
+      await deps.sendEmail(teamEmail(enquiry, env, sourcePage, deps.now()));
       emails.team = true;
     } catch (err) {
       deps.log(`enquiry: team email failed (${errName(err)})`);

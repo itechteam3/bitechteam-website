@@ -201,7 +201,7 @@ describe("emails", () => {
     expect(escapeHtml(`<a href="x">'&'</a>`)).toBe("&lt;a href=&quot;x&quot;&gt;&#39;&amp;&#39;&lt;/a&gt;");
     for (const e of [teamEmail(evil, fullEnv, "/packages"), autoReply(evil, fullEnv)]) {
       expect(e.html).not.toContain("<script>");
-      expect(e.html).not.toContain("<img");
+      expect(e.html).not.toContain("<img src=x");
       expect(e.html).toContain("&lt;script&gt;");
     }
   });
