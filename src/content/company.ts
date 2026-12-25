@@ -65,7 +65,6 @@ export const TEAM: TeamMember[] = [
   { name: "Victor Chisom", role: "Head of Content Creation & Social Media Influencer", photo: "victor-chisom" },
   { name: "Glory Alozie", role: "Head of Quality Assurance Engineering / Business Development & Management", photo: "glory-alozie" },
   { name: "Faith Elijah", role: "Head of Mobile App Development", photo: "faith-elijah" },
-  { name: "Temilade Adeniran Oluwatoyin", role: "Legal Officer & Business Strategist", photo: "temilade-adeniran-oluwatoyin" },
 ];
 
 export const aboutPage = {
