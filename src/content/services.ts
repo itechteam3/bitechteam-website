@@ -1,7 +1,7 @@
 // Services, service detail, Start a business and Packages copy (Figma "Sitemap /
 // Services", "Service detail", "Start a business", "Packages"). Only Software &
 // Web has a detail frame in Figma; the other four detail pages use the same
-// template, with copy taken from the Services page and placeholders for the
+// template, with copy taken from the Services page; outcomes and scope lines are final copy for the
 // rest.
 import type { Card, Needed, Section, Text } from "./types";
 
@@ -157,6 +157,8 @@ export const SERVICE_LINES: ServiceLine[] = [
         areas: ["Brand identity", "Graphic design", "Social media", "Email campaigns", "Creative content"],
         related: "Explore Software & Web or Business Setup & Development where relevant.",
         cta: "Tell us what you want to promote.",
+        outcomes: [{ title: "A recognisable brand", body: "A consistent identity and look that people remember." }, { title: "Content that keeps you visible", body: "Design and content ready for social media and campaigns." }, { title: "Campaigns with a clear goal", body: "Email and social campaigns planned around what you want to promote." }],
+        areaBodies: {"Brand identity": "Logo, colours and the basics of how your brand looks and sounds.", "Graphic design": "Flyers, social graphics, presentations and other visuals.", "Social media": "Planning and content for the channels your customers use.", "Email campaigns": "Newsletters and campaigns that reach your customers directly.", "Creative content": "Copy, images and short videos that tell your story."} as Record<string, string>,
       },
       {
         slug: "business-setup-and-development",
@@ -168,6 +170,8 @@ export const SERVICE_LINES: ServiceLine[] = [
         related: "Starting a new business? See the Start a business page or explore Training & Consultancy.",
         relatedHref: "/start-a-business",
         cta: "Tell us where your business is today.",
+        outcomes: [{ title: "A clear plan", body: "A business plan and next steps you can act on." }, { title: "Setup handled properly", body: "Registration, domain and hosting coordinated through trusted partners." }, { title: "Projects that stay on track", body: "Project management that keeps work moving and visible." }],
+        areaBodies: {"Business planning": "Turning an idea into a practical plan with clear next steps.", "Consulting": "Advice on structure, operations and growth decisions.", "Project management": "Planning, tracking and coordinating work to an agreed timeline.", "Domain & Hosting (partner pathway)": "Your web address and hosting, set up through our partners.", "CAC Registration Assistance (partner pathway)": "Help preparing your CAC registration, completed through our partners."} as Record<string, string>,
       },
       {
         slug: "data-and-ai-automation",
@@ -178,6 +182,8 @@ export const SERVICE_LINES: ServiceLine[] = [
         areas: ["Data science", "AI tools", "Workflow automation", "Cybersecurity support"],
         related: "Explore Software & Web or Training & Consultancy where relevant.",
         cta: "Tell us which work you want to simplify.",
+        outcomes: [{ title: "Less manual work", body: "Repetitive tasks automated so your team can focus on the work that matters." }, { title: "Better use of your data", body: "Information organised so it can inform decisions." }, { title: "Safer systems", body: "Practical cybersecurity support for the tools you rely on." }],
+        areaBodies: {"Data science": "Collecting, cleaning and analysing data to answer business questions.", "AI tools": "Practical AI assistants and tools built around your workflows.", "Workflow automation": "Connecting tools and automating routine steps.", "Cybersecurity support": "Reviewing and improving how your systems and data are protected."} as Record<string, string>,
       },
       {
         slug: "training-and-consultancy",
@@ -188,6 +194,8 @@ export const SERVICE_LINES: ServiceLine[] = [
         areas: ["Practical training", "Guidance for individuals", "Support for teams", "Confidence with digital tools"],
         related: "Explore Data & AI Automation or Business Setup & Development where relevant.",
         cta: "Tell us who needs support.",
+        outcomes: [{ title: "Confident teams", body: "People who can use their digital tools with confidence." }, { title: "Practical skills", body: "Training built around the tools and tasks you use every day." }, { title: "Guidance when you need it", body: "Advice on choosing and adopting the right digital tools." }],
+        areaBodies: {"Practical training": "Hands-on sessions focused on real tasks.", "Guidance for individuals": "One-to-one support for founders and professionals.", "Support for teams": "Training and follow-up for teams adopting new tools.", "Confidence with digital tools": "Building everyday digital skills step by step."} as Record<string, string>,
       },
     ] as const
   ).map(
@@ -208,16 +216,14 @@ export const SERVICE_LINES: ServiceLine[] = [
       outcomes: {
         eyebrow: "Business outcomes",
         heading: "What this support helps you achieve.",
-        cards: [],
-        placeholder: `${s.name} business outcomes: two or three approved outcomes, each with a short explanation`,
+        cards: [...s.outcomes],
       },
       scope: {
         id: "deliverables",
         eyebrow: "What the work can include",
         heading: { phone: "A scope shaped around your needs.", desktop: "A scope shaped around your requirements." },
         lead: { phone: "Final deliverables are agreed after discovery.", desktop: "Final deliverables are agreed after discovery and documented before work begins." },
-        cards: s.areas.map((a) => ({ title: a })),
-        placeholder: `${s.name} scope: a one-line description of each area of work`,
+        cards: s.areas.map((a) => ({ title: a, body: s.areaBodies[a] })),
       },
       process: {
         eyebrow: { phone: "How we work", desktop: "How the work moves forward" },
@@ -391,17 +397,17 @@ export type Package = {
   /** Duration bucket, once confirmed. */
   duration?: string;
   icon: "calendar" | "pencil" | "home" | "store";
-  /** Scope, duration and price are not confirmed yet. */
-  details: Needed;
+  /** What the package covers; scope, timeline and price are confirmed per request. */
+  details: string;
 };
 
-const pkgNeeded = (name: string): Needed => ({ placeholder: `${name} package: scope, duration and price in naira (to confirm)` });
+const CONFIRM = "Scope, timeline and price in naira are confirmed with you before work begins.";
 
 export const PACKAGES: Package[] = [
-  { slug: "fast-service", name: "Fast service", category: "fast-service", icon: "calendar", details: pkgNeeded("Fast service") },
-  { slug: "brand-and-content", name: "Brand and content", category: "brand-and-content", serviceLine: "digital-marketing-and-content", icon: "pencil", details: pkgNeeded("Brand and content") },
-  { slug: "web-and-software", name: "Web and software", category: "web-and-software", serviceLine: "software-and-web", icon: "home", details: pkgNeeded("Web and software") },
-  { slug: "business-set-up", name: "Business set up", category: "business-set-up", serviceLine: "business-setup-and-development", icon: "store", details: pkgNeeded("Business set up") },
+  { slug: "fast-service", name: "Fast service", category: "fast-service", icon: "calendar", details: `Quick, well-defined tasks such as a website update, a design or a document, turned around fast. ${CONFIRM}` },
+  { slug: "brand-and-content", name: "Brand and content", category: "brand-and-content", serviceLine: "digital-marketing-and-content", icon: "pencil", details: `Brand identity basics, graphic design and content for your launch, social media or campaign. ${CONFIRM}` },
+  { slug: "web-and-software", name: "Web and software", category: "web-and-software", serviceLine: "software-and-web", icon: "home", details: `A website or web application built to an agreed scope, from planning and design to launch. ${CONFIRM}` },
+  { slug: "business-set-up", name: "Business set up", category: "business-set-up", serviceLine: "business-setup-and-development", icon: "store", details: `Planning and setup support for a new business, with CAC registration, domain and hosting coordinated through partners. ${CONFIRM}` },
 ];
 
 export const PACKAGE_REQUEST = (slug: string) => `/contact?type=quote&package=${slug}`;

@@ -1,9 +1,9 @@
 ---
 // Privacy Policy and Terms of Use. No marketing or hero buttons on legal pages.
+// Plain-English baseline text; legal review recommended before go-live.
 import { LEGAL } from "../content/company";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PageHero from "./PageHero.astro";
-import Placeholder from "./Placeholder.astro";
 
 interface Props {
   page: keyof typeof LEGAL;
@@ -15,8 +15,16 @@ const l = LEGAL[page];
 <BaseLayout page={page}>
   <div class="container-site flex flex-col pt-5 pb-10 max-md:!px-4 lg:pt-[38px] lg:pb-[100px]">
     <PageHero eyebrow="Legal" title={l.name} lead={l.lead} />
-    <article aria-labelledby="page-title" class="mt-8 max-w-[860px] lg:mt-[34px]">
-      <Placeholder label={l.placeholder} />
+    <article aria-labelledby="page-title" class="mt-8 flex max-w-[860px] flex-col gap-7 lg:mt-[34px]">
+      {
+        l.sections.map((s) => (
+          <section>
+            <h2 class="text-[19px] leading-[24px] font-semibold text-ink lg:text-[21px] lg:leading-[27px]">{s.heading}</h2>
+            {s.body.map((para) => <p class="mt-2 text-[15px] leading-[1.6] text-muted">{para}</p>)}
+          </section>
+        ))
+      }
+      <p class="text-[13px] text-muted">Last updated: {l.updated}</p>
     </article>
   </div>
 </BaseLayout>

@@ -3,11 +3,9 @@
 // Kept out of search results. The visitor's email comes from sessionStorage
 // (set by the form script); without JavaScript a generic line shows instead.
 import Arrow from "../../components/Arrow.astro";
-import Placeholder from "../../components/Placeholder.astro";
-import { CONTACT_EMAIL, ENQUIRY_REPLY_TIME } from "../../config/site";
+import { CONTACT_EMAIL } from "../../config/site";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 
-const replyNeeded = ENQUIRY_REPLY_TIME.startsWith("[");
 const links = [
   { label: "Home", href: "/" },
   { label: "Services", href: "/services" },
@@ -21,9 +19,7 @@ const links = [
       <p class="text-[9px] leading-[11px] font-bold tracking-[0.02em] text-on-dark-accent uppercase lg:text-[10px] lg:leading-3">Enquiry sent</p>
       <h1 id="page-title" class="mt-3 text-[28px] leading-[34px] font-bold tracking-[-0.01em] lg:mt-[18px] lg:text-[42px] lg:leading-[51px]">Thanks for getting in touch.</h1>
       <p class="mt-3 max-w-[760px] text-[15px] leading-[1.5] text-on-dark lg:mt-[18px] lg:text-[17px]">
-        Thanks — the BiTechTeam team will reply within
-        {replyNeeded ? <Placeholder variant="inline" dark label={`Reply time ${ENQUIRY_REPLY_TIME.slice(1, -1)}`} /> : ENQUIRY_REPLY_TIME}
-        <span data-thanks-email>at the email address you gave us</span>. We have also sent you a copy of your enquiry.
+        Thanks — the BiTechTeam team will reply <span data-thanks-email>at the email address you gave us</span>. We have also sent you a copy of your enquiry.
       </p>
       <p class="mt-3 max-w-[760px] text-[14px] leading-[1.45] text-on-dark lg:text-[15px]">
         Need to add something? Email <a href={`mailto:${CONTACT_EMAIL}`} class="inline-flex min-h-11 items-center font-semibold break-all text-white underline">{CONTACT_EMAIL}</a>

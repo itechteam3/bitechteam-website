@@ -9,7 +9,6 @@ import EndCta from "../../components/EndCta.astro";
 import InfoCard from "../../components/InfoCard.astro";
 import PageHero from "../../components/PageHero.astro";
 import PageSection from "../../components/PageSection.astro";
-import Placeholder from "../../components/Placeholder.astro";
 import { ENQUIRY_SERVICE, SERVICE_LINES, type ServiceLine } from "../../content/services";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { breadcrumbs } from "../../lib/seo/jsonld";
@@ -43,12 +42,10 @@ const cols = (n: number) => (n >= 4 ? 4 : n === 2 ? 2 : 3) as 2 | 3 | 4;
     <div class="mt-8 flex flex-col lg:mt-[34px]">
       <PageSection id="outcomes" tint {...s.outcomes}>
         {s.outcomes.cards.length > 0 && <CardGrid cards={s.outcomes.cards} cols={cols(s.outcomes.cards.length)} />}
-        {s.outcomes.placeholder && <Placeholder label={s.outcomes.placeholder} />}
       </PageSection>
 
       <PageSection {...s.scope} id="deliverables">
         <CardGrid cards={s.scope.cards} cols={cols(s.scope.cards.length)} />
-        {s.scope.placeholder && <Placeholder label={s.scope.placeholder} />}
       </PageSection>
 
       <PageSection id="process" tint {...s.process}>

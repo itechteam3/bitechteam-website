@@ -7,7 +7,6 @@ import Icon from "../../components/Icon.astro";
 import InfoCard from "../../components/InfoCard.astro";
 import PageHero from "../../components/PageHero.astro";
 import PageSection from "../../components/PageSection.astro";
-import Placeholder from "../../components/Placeholder.astro";
 import { LOCATION, CAC_LINE, CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_TEL, ENQUIRY_LABEL, WHATSAPP_URL } from "../../config/site";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { BUDGETS, BUSINESS_CATEGORIES, DURATIONS, ENQUIRY_TYPES, LIMITS, SERVICES } from "../../lib/enquiry/schema";
@@ -59,10 +58,9 @@ const btn = "inline-flex h-11 items-center justify-center rounded-lg px-5 text-[
             </InfoCard>
           </li>
           <li class="flex">
-            <InfoCard size="md" class="w-full" card={{ title: "Location and hours" }}>
+            <InfoCard size="md" class="w-full" card={{ title: "Location" }}>
               <Icon slot="icon" name="store" />
               <p class="text-[14px] font-semibold text-ink lg:text-[13px]">{LOCATION}</p>
-              <Placeholder label="Business hours (confirm)" class="!p-3 !text-[13px]" />
             </InfoCard>
           </li>
         </ul>

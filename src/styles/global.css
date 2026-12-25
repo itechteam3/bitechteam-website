@@ -61,12 +61,8 @@
   --color-line: #e5e7eb; /* gray-200 */
   --color-line-strong: #d1d5db; /* gray-300: hovered fields, radio rings */
 
-  /* Status (unchanged) */
-  --color-amber: #b45309; /* placeholder marker */
-  --color-amber-soft: #fffbeb;
-  --color-amber-line: #f59e0b;
+  /* Status: success only (form errors use Tailwind red) */
   --color-success: #15803d;
-  --color-warning: #d97706;
 
   /* Device mockups (BiManage phone and laptop drawn in CSS) */
   --color-device-frame: #1f2937; /* gray-800 */

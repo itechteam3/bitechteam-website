@@ -55,10 +55,21 @@ describe("colours live in one place", () => {
     expect(hex("brand-darkest")).toBe("#062c42");
     expect(hex("brand-tint")).toBe("#e3eaee");
     expect(hex("on-brand-accent")).toBe("#9cc7de");
-    for (const t of ["navy", "night", "panel", "sky", "sky-ink"]) expect(raw[t], t).toBeUndefined();
-    const old = ["246bfd", "145ce8", "0444c2", "1769e8", "337afa", "054deb", "9ec7ff", "38bdf8", "4dadf5", "9fc0ff", "10203f", "101b2b", "10243d", "0a59f5", "348dff", "0757da", "031a50"];
+    for (const t of ["navy", "night", "panel", "sky", "sky-ink", "amber", "amber-soft", "amber-line", "warning"]) expect(raw[t], t).toBeUndefined();
+    const old = ["246bfd", "145ce8", "0444c2", "1769e8", "337afa", "054deb", "9ec7ff", "38bdf8", "4dadf5", "9fc0ff", "10203f", "101b2b", "10243d", "0a59f5", "348dff", "0757da", "031a50", "b45309", "fffbeb", "f59e0b", "d97706", "fde68a", "fef3c7", "facc15", "eab308"];
     const everything = [...files("src"), ...files("api")].map((f) => readFileSync(f, "utf8").toLowerCase()).join("\n") + readFileSync("public/site.webmanifest", "utf8").toLowerCase();
     for (const o of old) expect(everything.includes("#" + o), o).toBe(false);
+  });
+});
+
+describe("no amber or yellow", () => {
+  it("no amber/yellow tokens, Tailwind classes or placeholder boxes anywhere", () => {
+    expect(themeBlock).not.toMatch(/amber|yellow|warning/i);
+    for (const f of [...files("src")].filter((f) => !f.endsWith(".test.ts"))) {
+      const src = readFileSync(f, "utf8");
+      expect(src.match(/\b(bg|text|border|ring|fill|stroke|from|to|via|outline|decoration|shadow)-(amber|yellow|orange)-?/g), f).toBeNull();
+      expect(src.match(/<Placeholder\b|data-placeholder/g), f).toBeNull();
+    }
   });
 });
 
@@ -87,7 +98,6 @@ describe("contrast (WCAG AA)", () => {
     ["on-brand-accent", "brand-deep", 4.5],
     ["on-brand-accent", "brand-darkest", 4.5],
     ["on-brand-accent", "brand", 4.5],
-    ["amber", "amber-soft", 4.5],
     ["success", "white", 4.5],
     // Large text, icons and UI edges.
     ["brand", "white", 3], // focus ring on white

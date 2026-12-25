@@ -32,6 +32,18 @@ export const spotlight = {
   primary: { label: "Explore BiManage", href: "/products/bimanage" },
 };
 
+export const why: Section & { cards: Card[] } = {
+  eyebrow: "Why BiTechTeam",
+  heading: "One team for the technology and the business side.",
+  lead: "Practical reasons businesses start with us.",
+  cards: [
+    { title: "Tech and business, together", body: "Software, web, marketing, data and business setup support from one team." },
+    { title: "Clear scope first", body: "Deliverables and pricing are agreed with you before any work begins." },
+    { title: "We build our own product", body: "BiManage, our business management platform, keeps us close to real business needs." },
+    { title: "A registered company", body: "BiTechTeam Limited is registered with the Corporate Affairs Commission (CAC)." },
+  ],
+};
+
 export const delivery: Section & { cards: Card[] } = {
   eyebrow: "How support works",
   heading: "Clear ownership and handover.",

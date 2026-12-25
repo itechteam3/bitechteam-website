@@ -1,11 +1,10 @@
 ---
-// About (Figma "Sitemap / About"). Story, mission and most company facts are
-// placeholders until approved. The team is from the current site (see CONTENT-SOURCES.md).
+// About (Figma "Sitemap / About"). Story, mission, vision and values are final copy;
+// The team is from the current site (see CONTENT-SOURCES.md).
 import CardGrid from "../components/CardGrid.astro";
 import InfoCard from "../components/InfoCard.astro";
 import PageHero from "../components/PageHero.astro";
 import PageSection from "../components/PageSection.astro";
-import Placeholder from "../components/Placeholder.astro";
 import ReadyCta from "../components/ReadyCta.astro";
 import { ABOUT_FACT_LINE, LOCATION, CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_TEL, FOUNDED_YEAR, LEGAL_NAME } from "../config/site";
 import { TEAM, aboutPage as p } from "../content/company";
@@ -18,15 +17,16 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
     <div class="mt-8 flex flex-col gap-8 lg:mt-[34px] lg:gap-[34px]">
       <PageSection id="story" size="plain" heading={p.story.heading}>
-        <Placeholder label={p.story.story} />
-        <ul class="grid gap-[10px] md:grid-cols-2 lg:gap-[14px]">
-          <li class="flex">
-            <InfoCard size="pkg" class="w-full" card={{ title: p.story.mission.title }}>
-              <Placeholder label={p.story.mission.placeholder} variant="inline" class="self-start" />
-            </InfoCard>
-          </li>
+        <p class="max-w-[900px] text-[15px] leading-[1.6] text-muted">{p.story.story}</p>
+        <ul class="grid gap-[10px] md:grid-cols-3 lg:gap-[14px]">
+          <li class="flex"><InfoCard size="pkg" class="w-full" card={p.story.mission} /></li>
+          <li class="flex"><InfoCard size="pkg" class="w-full" card={p.story.vision} /></li>
           <li class="flex"><InfoCard size="pkg" class="w-full" card={p.story.how} /></li>
         </ul>
+      </PageSection>
+
+      <PageSection id="values" size="plain" heading={p.values.heading}>
+        <CardGrid cards={p.values.cards} cols={4} />
       </PageSection>
 
       <PageSection id="facts" size="plain" heading={p.facts.heading} lead={p.facts.lead}>
@@ -53,16 +53,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
               <dt class="font-medium text-ink uppercase">Phone</dt>
               <dd><a href={CONTACT_PHONE_TEL} class="inline-flex min-h-11 items-center text-primary underline underline-offset-2 lg:min-h-0">{CONTACT_PHONE}</a></dd>
             </div>
-            {
-              p.facts.labels.map((l) => (
-                <div class="flex gap-2">
-                  <dt class="font-medium text-ink uppercase">{l}</dt>
-                  <dd class="text-muted">·&nbsp;to confirm</dd>
-                </div>
-              ))
-            }
           </dl>
-          <Placeholder label={p.facts.placeholder} class="mt-3 !p-3 !text-[13px]" />
         </div>
       </PageSection>
 
@@ -99,7 +90,6 @@ import BaseLayout from "../layouts/BaseLayout.astro";
             ))
           }
         </ul>
-        <Placeholder label={p.team.linkedin} class="!p-3 !text-[13px]" />
       </PageSection>
 
       <ReadyCta />

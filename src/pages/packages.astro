@@ -6,7 +6,6 @@ import Icon from "../components/Icon.astro";
 import InfoCard from "../components/InfoCard.astro";
 import PageHero from "../components/PageHero.astro";
 import PageSection from "../components/PageSection.astro";
-import Placeholder from "../components/Placeholder.astro";
 import ReadyCta from "../components/ReadyCta.astro";
 import { PACKAGE_FILTERS, PACKAGE_REQUEST, PACKAGES, packagesPage as p } from "../content/services";
 import BaseLayout from "../layouts/BaseLayout.astro";
@@ -50,7 +49,7 @@ const filters = [
               <li class="flex" data-category={pkg.category} data-service={pkg.serviceLine ?? ""} data-duration={pkg.duration ?? ""}>
                 <InfoCard size="pkg" class="w-full" card={{ title: pkg.name }}>
                   <Icon slot="icon" name={pkg.icon} />
-                  <Placeholder label={pkg.details.placeholder} class="!p-3 !text-[13px]" />
+                  <p class="text-[14px] leading-[1.45] text-muted lg:text-[13px]">{pkg.details}</p>
                   <a
                     href={PACKAGE_REQUEST(pkg.slug)}
                     class="flex h-11 w-[212px] items-center rounded-lg bg-primary px-4 text-[12px] leading-[15px] font-semibold text-white hover:bg-primary-dark lg:h-9 lg:w-[222px] lg:text-[11px]"

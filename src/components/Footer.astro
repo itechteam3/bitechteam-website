@@ -15,6 +15,7 @@ const legal = FOOTER.resources;
     <div data-stagger-items class="grid grid-cols-[190px_150px_235px_150px_1fr] xl:grid-cols-[256px_220px_295px_245px_1fr]">
       <div class="pr-6">
         <a href="/" class="inline-block rounded-md" aria-label="BiTechTeam home"><Logo variant="footer" /></a>
+        <Tagline dark class="mt-4 max-w-[220px] text-[13px] leading-[1.45]" />
 <ul class="mt-6 flex gap-2" aria-label="BiTechTeam on social media">
           {
             SOCIAL_LINKS.map((l) => (
@@ -62,7 +63,7 @@ const legal = FOOTER.resources;
   <!-- Phone and tablet (below 1024px) -->
   <div class="container-site pt-[35px] pb-[30px] lg:hidden">
     <a href="/" class="inline-flex min-h-11 items-center rounded-md" aria-label="BiTechTeam home"><Logo variant="footer-phone" /></a>
-    <Tagline dark class="mt-4 !p-3 !text-[13px]" />
+    <Tagline dark class="mt-4 text-[13px] leading-[1.45]" />
     <div data-stagger-items class="mt-8 grid grid-cols-2 gap-x-4 gap-y-6 md:grid-cols-3">
       <nav aria-labelledby="fp-services">
         <h2 id="fp-services" class="text-[13px] leading-4 font-semibold">Services</h2>
