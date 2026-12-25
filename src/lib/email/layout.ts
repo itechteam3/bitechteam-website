@@ -62,7 +62,7 @@ export function button(href: string, text: string, kind: "primary" | "secondary"
 
 /** A row of buttons that stack full-width on phones. */
 export const buttonRow = (buttons: string[]) =>
-  `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin-top:20px;"><tr>${buttons.map((b, i) => `<td class="btn-cell" style="padding:0 ${i < buttons.length - 1 ? 10 : 0}px 0 0;">${b}</td>`).join("")}</tr></table>`;
+  `<table role="presentation" class="btn-row" cellpadding="0" cellspacing="0" border="0" style="margin-top:20px;"><tr>${buttons.map((b, i) => `<td class="btn-cell" style="padding:0 ${i < buttons.length - 1 ? 10 : 0}px 0 0;">${b}</td>`).join("")}</tr></table>`;
 
 export const card = (inner: string, extraStyle = "") =>
   `<tr><td style="padding:0 16px 16px 16px;" class="px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="card" style="background-color:${C.white};border:1px solid ${C.line};border-radius:10px;${extraStyle}"><tr><td style="padding:24px;" class="card-pad">${inner}</td></tr></table></td></tr>`;
@@ -133,6 +133,7 @@ a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important
   .stack{display:block!important;width:100%!important;box-sizing:border-box;}
   .row-l{padding:10px 0 0 0!important;}
   .row-v{padding:2px 0 10px 0!important;border-top:0!important;}
+  .btn-row{width:100%!important;}
   .btn-cell{display:block!important;width:100%!important;padding:0 0 10px 0!important;}
   .btn-cell a{display:block!important;text-align:center!important;}
   .title{font-size:20px!important;line-height:27px!important;}

@@ -103,7 +103,7 @@ const L = REVIEW_LIMITS;
           <div class="flex flex-col gap-2">
             <label for="r-photo" class={label}>Photo or logo</label>
             <div class="flex flex-wrap items-center gap-4">
-              <img data-photo-preview alt="" width="80" height="80" hidden class="size-20 rounded-full border border-line object-cover" />
+              <img data-photo-preview alt="Preview of your photo or logo" width="80" height="80" hidden class="size-20 rounded-full border border-line object-cover" />
               <input id="r-photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp" class="photo-input max-w-full text-[13px] text-ink" aria-describedby="hint-photo err-photo" />
               <button type="button" data-photo-remove hidden class="inline-flex h-11 items-center rounded-lg border border-line px-4 text-[13px] font-semibold text-ink hover:bg-primary-soft">Remove photo</button>
             </div>
