@@ -5,7 +5,7 @@
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { COLOR } from "./tokens";
+import { COLOR, EMAIL_COLOR } from "./tokens";
 
 const globalCss = readFileSync("src/styles/global.css", "utf8");
 const themeBlock = globalCss.slice(globalCss.indexOf("@theme {"), globalCss.indexOf("@layer base"));
@@ -47,6 +47,12 @@ describe("colours live in one place", () => {
     expect(COLOR.brandDeep).toBe(hex("brand-deep"));
     expect(COLOR.ink).toBe(hex("ink"));
     expect(COLOR.muted).toBe(hex("muted"));
+    expect(EMAIL_COLOR.brand.toLowerCase()).toBe(hex("brand"));
+    expect(EMAIL_COLOR.band.toLowerCase()).toBe(hex("brand-deep"));
+    expect(EMAIL_COLOR.tint.toLowerCase()).toBe(hex("brand-tint"));
+    expect(EMAIL_COLOR.accent.toLowerCase()).toBe(hex("on-brand-accent"));
+    expect(EMAIL_COLOR.ink.toLowerCase()).toBe(hex("ink"));
+    expect(EMAIL_COLOR.label.toLowerCase()).toBe(hex("muted"));
   });
   it("uses the bitechteam.org brand family; the Figma blues and the separate navy are gone", () => {
     expect(hex("brand")).toBe("#0c4a6e");

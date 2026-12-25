@@ -14,6 +14,7 @@ import {
   labelOf,
   type Enquiry,
 } from "./schema.js";
+import { EMAIL_COLOR } from "../../styles/tokens.js";
 
 export const CONTACT_EMAIL = "bitechteamlimited@gmail.com";
 /** Used until PUBLIC_SITE_URL is set. Switch to https://www.bitechteam.org once the domain moves. */
@@ -31,26 +32,8 @@ export const EMAIL_SOCIALS = [
   { label: "TikTok", icon: "tiktok", href: "https://www.tiktok.com/@bitechteam" },
 ] as const;
 
-/** Email palette (blue family + greys). Kept here so the emails stand alone. */
-export const C = {
-  band: "#083A57",
-  brand: "#0C4A6E",
-  tint: "#E3EAEE",
-  accent: "#9CC7DE",
-  ink: "#111827",
-  label: "#4B5563",
-  line: "#D5DEE4",
-  page: "#EEF2F5",
-  white: "#FFFFFF",
-  greyBg: "#F3F4F6",
-  // dark mode
-  dPage: "#0B1620",
-  dCard: "#122230",
-  dInk: "#E5E7EB",
-  dLabel: "#9CA3AF",
-  dLine: "#24384A",
-  dBlock: "#0F2D40",
-} as const;
+/** Email palette (blue family + greys), from the literal colour mirror. */
+const C = EMAIL_COLOR;
 
 const FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
 
@@ -207,7 +190,7 @@ const DARK_CSS = `
 body,table,td,a{-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%;}
 img{-ms-interpolation-mode:bicubic;}
 a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important;}
-@media only screen and (max-width:620px){
+@media only screen and (max-width:480px){
   .wrap{width:100%!important;}
   .px{padding-left:8px!important;padding-right:8px!important;}
   .card-pad{padding:18px!important;}
@@ -325,7 +308,7 @@ ${buttons}`,
 
   const body = [
     titleCard,
-    card(`${h2(`From ${e.name}`)}${detailRows(rows)}`),
+    card(`${h2("Contact details")}${detailRows(rows)}`),
     card(`${h2("Project description")}${quoteBlock(escBr(e.message))}
 <p class="t-label" style="margin:14px 0 0 0;font-family:${FONT};font-size:13px;line-height:19px;color:${C.label};">Replying to this email goes straight to ${esc(e.email)}.</p>`),
   ].join("\n");
