@@ -62,10 +62,10 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       </PageSection>
 
       <PageSection id="team" size="plain" heading={p.team.heading} lead={p.team.lead}>
-        <ul class="grid gap-[10px] md:grid-cols-2 lg:grid-cols-3 lg:gap-[14px]">
+        <ul class="grid gap-[10px] md:grid-cols-4 lg:grid-cols-6 lg:gap-[14px]">
           {
             TEAM.map((m) => (
-              <li class="flex">
+              <li class="flex md:col-span-2 md:max-lg:[&:last-child:nth-child(odd)]:col-start-2 lg:[&:nth-child(3n+1):nth-last-child(2)]:col-start-2 lg:[&:nth-child(3n+1):last-child]:col-start-3">
                 <div class="flex w-full items-center gap-4 rounded-card border border-line bg-white p-4 lg:flex-col lg:items-start lg:gap-3 lg:p-[18px]">
                   {/* Every photo sits in the same soft circle, so the two circle cut-outs match the square photos. */}
                   <span class="block size-[88px] shrink-0 overflow-hidden rounded-full bg-primary-soft ring-1 ring-line lg:size-[120px]">

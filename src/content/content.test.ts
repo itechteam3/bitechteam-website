@@ -113,14 +113,13 @@ describe("company pages", () => {
     expect(company.TEMPLATES).toHaveLength(14);
   });
 
-  it("shows the six team members from the current site, each with both photo sizes and nothing else", () => {
+  it("shows the five team members, each with both photo sizes and nothing else", () => {
     expect(company.TEAM.map((m) => m.name)).toEqual([
       "Samuel Inyima",
       "Elijah Ayanlere",
       "Victor Chisom",
       "Glory Alozie",
       "Faith Elijah",
-      "Temilade Adeniran Oluwatoyin",
     ]);
     expect(company.TEAM.map((m) => m.role).slice(0, 2)).toEqual(["Founder / CEO", "Technical Co-founder / CTO"]);
     const expected = company.TEAM.flatMap((m) => [`${m.photo}.webp`, `${m.photo}@2x.webp`]).sort();
