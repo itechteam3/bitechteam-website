@@ -38,32 +38,37 @@ function init() {
   document.addEventListener("visibilitychange", () => root.classList.toggle("tab-hidden", document.hidden));
   if (!("IntersectionObserver" in window)) return;
 
-  // Header shrink: a 1px sentinel 24px down the page.
-  const sentinel = document.createElement("div");
-  sentinel.setAttribute("aria-hidden", "true");
-  sentinel.style.cssText = "position:absolute;top:24px;left:0;width:1px;height:1px;pointer-events:none";
-  document.body.prepend(sentinel);
-  new IntersectionObserver(([e]) => root.classList.toggle("is-scrolled", !e.isIntersecting)).observe(sentinel);
-
-  if (reduce.matches) return;
+  // Header shrink: a 1px sentinel 24px down the page (added after all
+  // layout reads below, so it never forces an extra layout).
+  const watchScroll = () => {
+    const sentinel = document.createElement("div");
+    sentinel.setAttribute("aria-hidden", "true");
+    sentinel.style.cssText = "position:absolute;top:24px;left:0;width:1px;height:1px;pointer-events:none";
+    document.body.prepend(sentinel);
+    new IntersectionObserver(([e]) => root.classList.toggle("is-scrolled", !e.isIntersecting)).observe(sentinel);
+  };
+  if (reduce.matches) return watchScroll();
 
   // Reveal every "leaf" section in main (sections that hold no other section),
   // except ones that animate themselves (data-no-reveal, e.g. the home hero).
   const sections = [...document.querySelectorAll<HTMLElement>("main section, body > footer")].filter(
     (s) => !s.querySelector("section") && !s.closest("[data-no-reveal]"),
   );
-  for (const s of sections) {
-    // Already on screen when the script runs: leave it as it is (no flicker).
-    if (s.getBoundingClientRect().top < innerHeight * 0.92) s.classList.add("is-visible");
+  // Read every position first, then write (one layout, no thrashing).
+  // Already on screen when the script runs: leave it as it is (no flicker).
+  const onScreen = sections.map((s) => s.getBoundingClientRect().top < innerHeight * 0.92);
+  sections.forEach((s, i) => {
+    if (onScreen[i]) s.classList.add("is-visible");
     s.setAttribute("data-reveal", "");
     s.querySelectorAll<HTMLElement>(":is(ul, ol).grid, [data-stagger-items]").forEach((list) =>
       [...list.children].forEach((li, i) => (li as HTMLElement).style.setProperty("--i", String(Math.min(i, MOTION.maxStagger)))),
     );
-  }
+  });
   const counters = [...document.querySelectorAll<HTMLElement>("[data-count]")];
   // Start counters at 0 straight away so the final number does not flash first.
   for (const c of counters) c.textContent = formatCount(0, { decimals: Number(c.dataset.decimals ?? 0), prefix: c.dataset.prefix ?? "", suffix: c.dataset.suffix ?? "" });
   root.classList.add("motion-js");
+  watchScroll();
 
   const once = new IntersectionObserver(
     (entries) => {
