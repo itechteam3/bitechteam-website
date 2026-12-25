@@ -41,3 +41,24 @@ describe("taglines", () => {
     expect(footer).not.toMatch(/Tagline|SITE_TAGLINE/);
   });
 });
+
+import * as simpleIcons from "simple-icons";
+import linkedin from "./linkedin-path.json";
+
+describe("social icons are the official Simple Icons paths", () => {
+  const expected: Record<string, string> = {
+    X: simpleIcons.siX.path,
+    Instagram: simpleIcons.siInstagram.path,
+    Facebook: simpleIcons.siFacebook.path,
+    TikTok: simpleIcons.siTiktok.path,
+    LinkedIn: linkedin.path,
+  };
+  for (const [label, path] of Object.entries(expected)) {
+    it(`${label} matches`, () => {
+      expect(SOCIAL_LINKS.find((l) => l.label === label)?.icon.d).toBe(path);
+    });
+  }
+  it("LinkedIn comes from simple-icons 13.21.0", () => {
+    expect(linkedin.source).toBe("simple-icons@13.21.0");
+  });
+});
