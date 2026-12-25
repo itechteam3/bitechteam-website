@@ -51,7 +51,8 @@ const heroGradient =
 
       <div data-stagger class="relative flex flex-col font-display px-6 pt-10 md:px-12 lg:min-h-[740px] lg:px-10 lg:pt-[81px] lg:pb-9 xl:min-h-[800px] xl:px-16">
         <p class="text-[10px] leading-4 font-medium tracking-[0.08em] uppercase lg:text-[11px] lg:leading-[18px] lg:tracking-[1.8px]">{hero.eyebrow}</p>
-        <p class="hero-typing mt-5 text-[18px] leading-[26px] font-semibold lg:mt-6 lg:text-[22px] lg:leading-[30px]" aria-label={`We build ${TYPING_WORDS.slice(0, -1).join(", ")} and ${TYPING_WORDS.at(-1)}.`}>
+        <p class="hero-typing mt-5 text-[18px] leading-[26px] font-semibold lg:mt-6 lg:text-[22px] lg:leading-[30px]">
+          <span class="sr-only">{`We build ${TYPING_WORDS.slice(0, -1).join(", ")} and ${TYPING_WORDS.at(-1)}.`}</span>
           <span aria-hidden="true">We build <span class="typing-slot" data-typing={JSON.stringify(TYPING_WORDS)}>{TYPING_WORDS.map((w, i) => <span class:list={["typing-reserve", i === 0 && "is-first"]}>{w}</span>)}<span class="typing-live"></span><span class="typing-caret"></span></span></span>
         </p>
         <h1 id="hero-title" class="mt-7 max-w-[620px] text-[28px] leading-[34px] font-semibold tracking-[-0.03em] md:text-[36px] md:leading-[44px] lg:mt-[34px] lg:max-w-[500px] lg:text-[36px] lg:leading-[48px] lg:tracking-[-0.02em] xl:max-w-[620px] xl:text-[40px] xl:leading-[52px]">

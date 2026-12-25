@@ -4,7 +4,7 @@
 // hover. Everything writes transform / translate / opacity only.
 // - Scroll progress bar under the header (scaleX).
 // - Rotating "We build …" word with a typing caret (home hero); the full
-//   sentence is in the line's aria-label and the width is reserved in CSS.
+//   sentence is in a visually hidden span and the width is reserved in CSS.
 // - Cards tilt toward the cursor (max 6deg), dark sections get a soft
 //   spotlight that follows the cursor, buttons lean slightly toward it.
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;

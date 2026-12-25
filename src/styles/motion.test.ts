@@ -89,7 +89,7 @@ describe("tech layer", () => {
     const outside = outsideNoPreference(css);
     expect(outside).not.toMatch(/animation\s*:/);
     expect(outside).toMatch(/\.scroll-progress \{[^}]*display: none/);
-    expect(outside).toMatch(/\.circuit-pulses path \{[^}]*opacity: 0/);
+    expect(outside).toMatch(/\.circuit-pulse::before \{[^}]*opacity: 0/);
   });
   it("the canvas network only runs on capable desktops", () => {
     const src = readFileSync(new URL("../scripts/hero-network.ts", import.meta.url), "utf8");
