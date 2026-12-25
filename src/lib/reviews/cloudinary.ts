@@ -21,7 +21,7 @@ export const deliveryUrl = (secureUrl: string) => secureUrl.replace("/image/uplo
 export async function uploadToCloudinary(bytes: Uint8Array, type: string, env: Cfg, fetchFn: typeof fetch = fetch, now = Date.now()): Promise<Photo> {
   const params = { folder: FOLDER, timestamp: Math.floor(now / 1000), transformation: INCOMING };
   const form = new FormData();
-  form.append("file", new Blob([bytes], { type }), `review.${type.split("/")[1]}`);
+  form.append("file", new Blob([bytes as Uint8Array<ArrayBuffer>], { type }), `review.${type.split("/")[1]}`);
   for (const [k, v] of Object.entries(params)) form.append(k, String(v));
   form.append("api_key", env.CLOUDINARY_API_KEY!);
   form.append("signature", signParams(params, env.CLOUDINARY_API_SECRET!));

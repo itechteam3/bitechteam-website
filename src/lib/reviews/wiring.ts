@@ -42,7 +42,7 @@ const asRecord = (d: Record<string, unknown> | null) => (d ? ({ ...d, _id: Strin
 export const deps: Deps = {
   env,
   now: () => Date.now(),
-  insertReview: async (r) => String((await (await reviews()).insertOne({ ...r })).insertedId),
+  insertReview: async (r) => String((await (await reviews()).insertOne((({ _id, ...rest }) => rest)(r))).insertedId),
   findReview: async (id) => asRecord(await (await reviews()).findOne({ _id: new ObjectId(id) })),
   moderate: async (id, action, jti, at) => {
     const to = action === "approve" ? "approved" : "declined";
