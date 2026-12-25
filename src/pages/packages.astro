@@ -31,7 +31,7 @@ const filters = [
                 <span class="sr-only">{f.label}</span>
                 <select
                   data-filter={f.key}
-                  class="h-11 w-[104px] cursor-pointer appearance-none rounded-[18px] border border-[#D8E4FA] bg-primary-soft pr-6 pl-[9px] text-[12px] leading-4 font-medium text-primary md:w-[160px] lg:h-8 lg:rounded-[20px] lg:pl-[14px] lg:text-[11px]"
+                  class="h-11 w-[104px] cursor-pointer appearance-none rounded-[18px] border border-line bg-primary-soft pr-6 pl-[9px] text-[12px] leading-4 font-medium text-primary md:w-[160px] lg:h-8 lg:rounded-[20px] lg:pl-[14px] lg:text-[11px]"
                 >
                   <option value="">{f.label}</option>
                   {f.options.map((o) => <option value={o.value}>{o.label}</option>)}

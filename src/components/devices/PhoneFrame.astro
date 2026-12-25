@@ -43,21 +43,21 @@ const animate = screens.length > 1;
     height: 100%;
     padding: 3.2cqw;
     border-radius: 14cqw;
-    background: linear-gradient(160deg, #1f2a3d, #070d18 60%);
+    background: linear-gradient(160deg, var(--color-device-frame), var(--color-device-black) 60%);
     box-shadow:
-      0 0 0 0.6cqw #3a475c inset,
-      0 24px 48px -18px rgba(3, 18, 52, 0.55);
+      0 0 0 0.6cqw var(--color-device-edge) inset,
+      0 24px 48px -18px color-mix(in srgb, var(--color-brand-darkest) 55%, transparent);
   }
   .phone-screen {
     position: relative;
     height: 100%;
     overflow: hidden;
     border-radius: 11cqw;
-    background: #00456c;
+    background: var(--color-brand);
   }
   .phone-status {
     height: 9cqw;
-    background: #00456c;
+    background: var(--color-brand);
   }
   .phone-notch {
     position: absolute;
@@ -67,13 +67,13 @@ const animate = screens.length > 1;
     height: 6cqw;
     margin-left: -15cqw;
     border-radius: 999px;
-    background: #070d18;
+    background: var(--color-device-black);
   }
   .phone-viewport {
     position: absolute;
     inset: 9cqw 0 0;
     overflow: hidden;
-    background: #fff;
+    background: white;
   }
   .phone-track {
     /* Stacked screenshots: 190.2cqw tall each in a 180.2cqw viewport. */

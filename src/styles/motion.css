@@ -41,7 +41,7 @@
   inset: 0;
   z-index: -1;
   border-radius: inherit;
-  box-shadow: 0 10px 28px -10px rgba(16, 36, 61, 0.28);
+  box-shadow: 0 10px 28px -10px color-mix(in srgb, var(--color-brand-darkest) 28%, transparent);
   opacity: 0;
   pointer-events: none;
 }
@@ -98,7 +98,7 @@
   bottom: var(--sweep-bottom, 8px);
   height: 2px;
   border-radius: 2px;
-  background: currentColor;
+  background: var(--sweep-color, var(--color-on-brand-accent));
   transform: scaleX(0);
   pointer-events: none;
 }
@@ -162,7 +162,7 @@
   inset: 0;
   z-index: -1;
   border-radius: inherit;
-  box-shadow: 0 10px 30px -6px color-mix(in srgb, var(--color-primary) 70%, transparent);
+  box-shadow: 0 10px 30px -6px var(--glow, color-mix(in srgb, white 40%, transparent));
   opacity: 0;
   pointer-events: none;
 }

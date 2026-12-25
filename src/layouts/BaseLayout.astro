@@ -4,6 +4,7 @@ import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
 import { SEO, SITE_LANG, SITE_NAME, SITE_URL, canonical, type ShareImage, DEFAULT_SHARE_IMAGE } from "../config/site";
 import { serialize, type JsonLd } from "../lib/seo/jsonld";
+import { COLOR } from "../styles/tokens";
 
 interface Props {
   /** Key into SEO in src/config/site.ts, e.g. "/products". */
@@ -49,7 +50,7 @@ const googleVerification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION as st
     <meta name="twitter:image:alt" content={image.alt} />
     {googleVerification && <meta name="google-site-verification" content={googleVerification} />}
     {jsonLd.map((d) => <script type="application/ld+json" is:inline set:html={serialize(d)} />)}
-    <meta name="theme-color" content="#10203F" />
+    <meta name="theme-color" content={COLOR.brandDeep} />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />

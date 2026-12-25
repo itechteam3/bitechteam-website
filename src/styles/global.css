@@ -13,53 +13,75 @@
 @import "@fontsource/poppins/latin-600.css";
 @import "./motion.css";
 
-/* Design tokens from the Figma file "BiTechTeam Website Redesign" (Dec 2026).
-   Near-duplicate greys, inks, tints and borders are merged into one each. */
+/* ALL site colours live here (the only file with colour values; a test fails
+   on any hex/rgb literal elsewhere, apart from src/styles/tokens.ts, which
+   mirrors the few values that must be literal in emails and <meta>).
+
+   Brand colours follow the LIVE bitechteam.org (Tailwind CDN classes there),
+   not the Figma file: one brand blue #0C4A6E (sky-900, used 770x on the live
+   site), hover #075985 (sky-800), light section tint #E3EAEE; greys are the
+   Tailwind gray scale. Dark areas use the same blue family (no separate
+   navy). Contrast of every text/background pair used is checked by
+   src/styles/colors.test.ts. */
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-display: "Poppins", "Inter", ui-sans-serif, system-ui, sans-serif;
 
-  /* Brand blues */
-  --color-primary: #246bfd;
-  --color-primary-dark: #145ce8;
-  --color-primary-soft: #eaf1ff;
-  --color-primary-deep: #0444c2; /* text on white buttons over blue */
+  /* The brand family */
+  --color-brand: #0c4a6e; /* buttons, links, accents, icons, focus rings */
+  --color-brand-hover: #075985; /* hover / pressed */
+  --color-brand-deep: #083a57; /* main dark surface: header, phone menu, dark sections */
+  --color-brand-darkest: #062c42; /* footer, dark panels that must stand apart from brand-deep */
+  --color-brand-tint: #e3eaee; /* subtle backgrounds, chips, soft buttons */
+  --color-on-brand-accent: #9cc7de; /* small text, links, icons on dark surfaces only */
+  --color-on-dark-soft: #cfe0ea; /* secondary body text on dark surfaces */
+  --color-divider-dark: #1a5a7e; /* hairlines on dark surfaces */
 
-  /* Dark surfaces */
-  --color-navy: #10203f; /* phone header, mobile menu */
-  --color-night: #101b2b; /* desktop header */
-  --color-header: #101b2b; /* sticky header bar */
-  --color-drift-a: #348dff; /* hero background drift highlights */
-  --color-drift-b: #031a50;
-  --color-panel: #10243d; /* dark cards and sections */
-  --color-divider-dark: #1d2c3f;
+  /* Role names used by the components (all point at the family above) */
+  --color-primary: var(--color-brand);
+  --color-primary-dark: var(--color-brand-hover);
+  --color-primary-soft: var(--color-brand-tint);
+  --color-primary-deep: var(--color-brand);
+  --color-header: var(--color-brand-deep);
+  --color-on-dark: var(--color-on-dark-soft);
+  --color-on-dark-accent: var(--color-on-brand-accent);
+  --color-drift-a: var(--color-brand); /* hero background drift: brand -> deep -> darkest */
+  --color-drift-b: var(--color-brand-darkest);
 
-  /* Text */
-  --color-ink: #0f1f38;
-  --color-muted: #5c6b80;
-  --color-subtle: #8593a3;
-  --color-on-dark: #d6e2f8;
-  --color-on-dark-accent: #9fc0ff;
+  /* Text (Tailwind gray scale, as on the live site) */
+  --color-ink: #111827; /* gray-900 */
+  --color-ink-soft: #374151; /* gray-700: form labels */
+  --color-muted: #4b5563; /* gray-600: secondary text (also on the tint) */
+  --color-subtle: #6b7280; /* gray-500: input placeholders on white */
 
   /* Light surfaces and lines */
-  --color-tint: #f2f6fc;
-  --color-tint-strong: #eaf1fb;
-  --color-line: #e0e8f2;
+  --color-tint: var(--color-brand-tint);
+  --color-tint-strong: #d3dee5; /* progress track on white */
+  --color-surface: #f9fafb; /* gray-50: form fields */
+  --color-line: #e5e7eb; /* gray-200 */
+  --color-line-strong: #d1d5db; /* gray-300: hovered fields, radio rings */
 
-  /* Footer */
-  --color-sky: #38bdf8;
-  --color-sky-ink: #062b70;
-
-  /* Placeholder marker */
-  --color-amber: #b45309;
+  /* Status (unchanged) */
+  --color-amber: #b45309; /* placeholder marker */
   --color-amber-soft: #fffbeb;
   --color-amber-line: #f59e0b;
+  --color-success: #15803d;
+  --color-warning: #d97706;
+
+  /* Device mockups (BiManage phone and laptop drawn in CSS) */
+  --color-device-frame: #1f2937; /* gray-800 */
+  --color-device-black: #030712; /* gray-950 */
+  --color-device-edge: #4b5563; /* gray-600 */
+  --color-device-screen: #f9fafb;
+  --color-device-base-top: #e5e7eb;
+  --color-device-base-mid: #9ca3af;
+  --color-device-base-bottom: #6b7280;
 
   --radius-card: 12px;
   --radius-panel: 14px;
   --radius-hero: 28px;
 
-  --shadow-card: 0 1px 4px rgba(0, 51, 89, 0.05);
+  --shadow-card: 0 1px 4px color-mix(in srgb, var(--color-brand-darkest) 5%, transparent);
 }
 
 @layer base {
@@ -96,6 +118,13 @@
 @layer components {
   .container-site {
     @apply mx-auto w-full max-w-[1440px] px-6 md:px-10 xl:px-16;
+  }
+  /* Buttons on dark (brand-deep / brand-darkest) surfaces. */
+  .btn-on-dark {
+    @apply bg-white text-brand hover:bg-brand-tint;
+  }
+  .btn-ghost-dark {
+    @apply border border-on-brand-accent bg-transparent text-white hover:bg-white/10;
   }
   .eyebrow {
     @apply text-[10px] leading-3 font-bold tracking-[0.02em] text-primary-dark uppercase;

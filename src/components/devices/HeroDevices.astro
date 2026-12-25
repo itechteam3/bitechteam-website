@@ -17,13 +17,13 @@ const bars = [34, 46, 38, 58, 50, 66, 60, 78, 72, 92];
 <div class:list={["hero-art", `hero-art--${variant}`, className]} data-loop>
   <svg class="hero-orbits" viewBox="0 0 804 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none">
     <g class="device-orbit" style="transform-origin: 430px 370px; transform-box: view-box;">
-      <circle cx="430" cy="370" r="300" stroke="rgba(255,255,255,0.55)" stroke-width="1.2"></circle>
-      <circle cx="218" cy="158" r="6" fill="#7DD3FC"></circle>
+      <circle cx="430" cy="370" r="300" stroke="white" stroke-opacity="0.55" stroke-width="1.2"></circle>
+      <circle cx="218" cy="158" r="6" fill="var(--color-on-brand-accent)"></circle>
     </g>
     <g class="device-orbit device-orbit--reverse" style="transform-origin: 400px 420px; transform-box: view-box;">
-      <ellipse cx="400" cy="420" rx="340" ry="120" transform="rotate(-18 400 420)" stroke="rgba(255,255,255,0.5)" stroke-width="1.2"></ellipse>
+      <ellipse cx="400" cy="420" rx="340" ry="120" transform="rotate(-18 400 420)" stroke="white" stroke-opacity="0.5" stroke-width="1.2"></ellipse>
     </g>
-    <circle cx="430" cy="370" r="245" stroke="rgba(255,255,255,0.22)" stroke-width="1"></circle>
+    <circle cx="430" cy="370" r="245" stroke="white" stroke-opacity="0.22" stroke-width="1"></circle>
   </svg>
 
   <div class="hero-phone device-float">
@@ -114,16 +114,16 @@ const bars = [34, 46, 38, 58, 50, 66, 60, 78, 72, 92];
     margin: 0;
   }
   .hero-card--glass {
-    color: #fff;
-    background: rgba(120, 170, 255, 0.32);
-    border: 1px solid rgba(255, 255, 255, 0.45);
+    color: white;
+    background: color-mix(in srgb, var(--color-brand-darkest) 45%, transparent);
+    border: 1px solid color-mix(in srgb, white 45%, transparent);
     -webkit-backdrop-filter: blur(6px);
     backdrop-filter: blur(6px);
   }
   .hero-card--white {
-    color: #10243d;
-    background: #fff;
-    box-shadow: 0 18px 40px -18px rgba(3, 18, 52, 0.45);
+    color: var(--color-ink);
+    background: white;
+    box-shadow: 0 18px 40px -18px color-mix(in srgb, var(--color-brand-darkest) 45%, transparent);
   }
   .hero-art--desktop .hero-card--glass {
     left: 17%;
@@ -172,20 +172,20 @@ const bars = [34, 46, 38, 58, 50, 66, 60, 78, 72, 92];
     font-weight: 600;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: #5c6b80;
+    color: var(--color-muted);
   }
   .hero-card-value {
     margin-top: 0.35em !important;
     font-size: 1.9em;
     font-weight: 700;
     line-height: 1.15;
-    color: #0c3a66;
+    color: var(--color-brand);
   }
   .hero-card-up {
     margin-top: 0.3em !important;
     font-size: 0.8em;
     font-weight: 600;
-    color: #15803d;
+    color: var(--color-success);
   }
   .hero-bars {
     display: flex;
@@ -197,15 +197,15 @@ const bars = [34, 46, 38, 58, 50, 66, 60, 78, 72, 92];
   .hero-bars span {
     flex: 1;
     border-radius: 0.2em 0.2em 0 0;
-    background: #93c5fd;
+    background: var(--color-on-brand-accent);
   }
   .hero-bars span.is-strong {
-    background: #1d4ed8;
+    background: var(--color-brand);
   }
   .hero-card-foot {
     margin-top: 0.6em !important;
     font-size: 0.7em;
-    color: #5c6b80;
+    color: var(--color-muted);
   }
   .hero-activity {
     margin-top: 0.6em;
@@ -225,7 +225,7 @@ const bars = [34, 46, 38, 58, 50, 66, 60, 78, 72, 92];
     border-radius: 50%;
     flex: none;
   }
-  .dot--blue { background: #246bfd; }
-  .dot--green { background: #16a34a; }
-  .dot--amber { background: #d97706; }
+  .dot--blue { background: var(--color-brand); }
+  .dot--green { background: var(--color-success); }
+  .dot--amber { background: var(--color-warning); }
 </style>

@@ -16,7 +16,9 @@ import { organization } from "../lib/seo/jsonld";
 import { CLIENT_LOGOS, TESTIMONIALS } from "../content/social-proof";
 
 const projects = permittedProjects();
-const heroGradient = "bg-[linear-gradient(80.8deg,#348DFF_20.5%,#0757DA_53.8%,#031A50_96.2%)] lg:bg-[linear-gradient(52.6deg,#348DFF_20.5%,#0757DA_53.8%,#031A50_96.2%)]";
+// Brand family only: brand -> deep -> darkest.
+const heroGradient =
+  "bg-[linear-gradient(80.8deg,var(--color-brand)_20.5%,var(--color-brand-deep)_53.8%,var(--color-brand-darkest)_96.2%)] lg:bg-[linear-gradient(52.6deg,var(--color-brand)_20.5%,var(--color-brand-deep)_53.8%,var(--color-brand-darkest)_96.2%)]";
 ---
 
 <BaseLayout page="/" jsonLd={[organization()]}>
@@ -32,7 +34,7 @@ const heroGradient = "bg-[linear-gradient(80.8deg,#348DFF_20.5%,#0757DA_53.8%,#0
         viewBox="0 0 1282 212"
         class="pointer-events-none absolute bottom-[23px] left-[44px] w-[min(330px,calc(100%-44px))] opacity-[0.12] select-none md:w-[500px] lg:bottom-0 lg:left-[126px] lg:w-[min(1282px,calc(100%-126px))] lg:opacity-[0.085]"
       >
-        <text x="0" y="212" fill="#fff" font-family="Poppins, Inter, sans-serif" font-weight="600" font-size="194" letter-spacing="-10">BITECHTEAM</text>
+        <text x="0" y="212" fill="white" font-family="Poppins, Inter, sans-serif" font-weight="600" font-size="194" letter-spacing="-10">BITECHTEAM</text>
       </svg>
 
       <!-- Desktop art (behind the text column on narrower desktops) -->
@@ -82,14 +84,14 @@ const heroGradient = "bg-[linear-gradient(80.8deg,#348DFF_20.5%,#0757DA_53.8%,#0
     </section>
 
     <!-- BiManage spotlight -->
-    <section aria-labelledby="spotlight-title" class="on-dark bg-panel py-6 lg:py-8">
+    <section aria-labelledby="spotlight-title" class="on-dark bg-brand-darkest py-6 lg:py-8">
       <div class="container-site flex flex-col gap-[30px] lg:flex-row lg:items-start lg:justify-between lg:gap-10">
         <div class="lg:max-w-[660px] lg:pt-5">
           <p class="eyebrow !text-on-dark-accent"><T v={spotlight.eyebrow} /></p>
           <h2 id="spotlight-title" class="mt-4 text-[25px] leading-[30px] font-bold text-white lg:mt-7 lg:text-[34px] lg:leading-[41px]">{spotlight.heading}</h2>
           <p class="mt-3 text-[15px] leading-[1.5] text-on-dark lg:mt-[18px]"><T v={spotlight.body} /></p>
           <div class="mt-6 flex flex-wrap items-center gap-x-[26px] gap-y-2 lg:mt-[56px]">
-            <a href={spotlight.primary.href} class="inline-flex h-11 items-center gap-2 rounded-md bg-primary px-[14px] text-[12px] lg:w-[180px] leading-[15px] font-semibold text-white hover:bg-primary-dark">
+            <a href={spotlight.primary.href} class="btn-on-dark inline-flex h-11 items-center gap-2 rounded-md px-[14px] text-[12px] lg:w-[180px] leading-[15px] font-semibold">
               {spotlight.primary.label} <Arrow />
             </a>
             <a href={ENQUIRY_HREF} class="inline-flex h-11 items-center gap-2 rounded-md text-[12px] leading-[15px] font-semibold text-white hover:underline">
@@ -131,10 +133,10 @@ const heroGradient = "bg-[linear-gradient(80.8deg,#348DFF_20.5%,#0757DA_53.8%,#0
     <!-- Team teaser -->
     <section aria-labelledby="team-title" class="bg-tint py-4 lg:rounded-card lg:pt-7 lg:pb-5">
       <div class="container-site">
-        <p class="text-[10px] leading-3 font-semibold text-[#0A59F5] uppercase"><T v={team.eyebrow} /></p>
-        <h2 id="team-title" class="mt-2 text-[18px] leading-[22px] font-semibold text-[#122945] lg:mt-3 lg:text-[22px] lg:leading-[27px]"><T v={team.heading} /></h2>
-        <p class="mt-[6px] max-w-[880px] text-[15px] leading-[1.5] text-[#59697D] lg:mt-[10px] lg:text-[14px]"><T v={team.body} /></p>
-        <a href={team.link.href} class="mt-1 inline-flex h-11 items-center gap-2 text-[13px] leading-4 font-semibold text-[#0A59F5] hover:underline lg:text-[12px]">
+        <p class="text-[10px] leading-3 font-semibold text-primary uppercase"><T v={team.eyebrow} /></p>
+        <h2 id="team-title" class="mt-2 text-[18px] leading-[22px] font-semibold text-ink lg:mt-3 lg:text-[22px] lg:leading-[27px]"><T v={team.heading} /></h2>
+        <p class="mt-[6px] max-w-[880px] text-[15px] leading-[1.5] text-muted lg:mt-[10px] lg:text-[14px]"><T v={team.body} /></p>
+        <a href={team.link.href} class="mt-1 inline-flex h-11 items-center gap-2 text-[13px] leading-4 font-semibold text-primary hover:underline lg:text-[12px]">
           {team.link.label} <Arrow />
         </a>
       </div>

@@ -35,8 +35,8 @@ const { screens = DESKTOP_SCREENS, sizes = "(min-width: 1024px) 400px, 92vw", cl
     margin: 0 auto;
     padding: 2.6cqw 2.6cqw 3cqw;
     border-radius: 2.6cqw 2.6cqw 0 0;
-    background: linear-gradient(180deg, #1f2a3d, #0b1220);
-    box-shadow: 0 0 0 0.35cqw #3a475c inset;
+    background: linear-gradient(180deg, var(--color-device-frame), var(--color-device-black));
+    box-shadow: 0 0 0 0.35cqw var(--color-device-edge) inset;
   }
   .laptop-cam {
     position: absolute;
@@ -46,14 +46,14 @@ const { screens = DESKTOP_SCREENS, sizes = "(min-width: 1024px) 400px, 92vw", cl
     height: 0.9cqw;
     margin-left: -0.45cqw;
     border-radius: 50%;
-    background: #3a475c;
+    background: var(--color-device-edge);
   }
   .laptop-screen {
     position: relative;
     aspect-ratio: 16 / 10;
     overflow: hidden;
     border-radius: 0.6cqw;
-    background: #f4f7fb;
+    background: var(--color-device-screen);
   }
   .screen-zoom {
     position: absolute;
@@ -70,8 +70,8 @@ const { screens = DESKTOP_SCREENS, sizes = "(min-width: 1024px) 400px, 92vw", cl
     position: relative;
     height: 3.4cqw;
     border-radius: 0 0 3cqw 3cqw;
-    background: linear-gradient(180deg, #e3e9f2 0%, #b7c3d4 70%, #8d9bb0 100%);
-    box-shadow: 0 18px 30px -16px rgba(3, 18, 52, 0.5);
+    background: linear-gradient(180deg, var(--color-device-base-top) 0%, var(--color-device-base-mid) 70%, var(--color-device-base-bottom) 100%);
+    box-shadow: 0 18px 30px -16px color-mix(in srgb, var(--color-brand-darkest) 50%, transparent);
   }
   .laptop-base span {
     position: absolute;
@@ -81,6 +81,6 @@ const { screens = DESKTOP_SCREENS, sizes = "(min-width: 1024px) 400px, 92vw", cl
     height: 1.4cqw;
     margin-left: -8cqw;
     border-radius: 0 0 1.4cqw 1.4cqw;
-    background: #9eabbf;
+    background: var(--color-device-base-mid);
   }
 </style>
