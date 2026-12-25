@@ -81,6 +81,11 @@ export const MAIN_NAV: NavLink[] = [
 const blog = (links: (NavLink & { blog?: boolean; work?: boolean; reviews?: boolean })[]): NavLink[] =>
   links.filter((l) => (!l.blog || BLOG_ENABLED) && (!l.work || WORK_ENABLED) && (!l.reviews || REVIEWS_ENABLED)).map(({ label, href }) => ({ label, href }));
 
+/**
+ * Footer link columns. Each href appears in ONE column only (a test checks):
+ * Careers and Blog live in Explore; Contact is the footer's contact column
+ * ("Talk to us" button, email, phone), so it isn't repeated in Explore.
+ */
 export const FOOTER = {
   explore: blog([
     { label: "Products", href: "/products" },
@@ -91,7 +96,6 @@ export const FOOTER = {
     { label: "Reviews", href: "/reviews", reviews: true },
     { label: "Blog", href: "/blog", blog: true },
     { label: "Careers", href: "/careers" },
-    { label: "Contact", href: "/contact" },
   ]),
   services: [
     { label: "Software & Web", href: "/services/software-and-web" },
@@ -103,8 +107,6 @@ export const FOOTER = {
   resources: blog([
     { label: "FAQ", href: "/faq" },
     { label: "Leave a review", href: "/review" },
-    { label: "Blog", href: "/blog", blog: true },
-    { label: "Careers", href: "/careers" },
     { label: "Privacy Policy", href: "/privacy" },
     { label: "Terms of Use", href: "/terms" },
   ]),
