@@ -6,7 +6,6 @@ No page shows a placeholder. Never fill these with invented clients, quotes, num
 
 - Selected Work: approved projects with client permission (`PROJECTS` in `src/content/work.ts`). The Home block, /work, the Work links and each service page's "Related work" stay hidden until a project has `permission: true`; old-site URLs that pointed at /work redirect to /services meanwhile (switch them back in `vercel.json` and `src/config/old-urls.json`).
 - Testimonials and client logos: real, approved ones only (`src/content/social-proof.ts`); the marquee renders once the lists have items.
-- Other social accounts: add when created (only Instagram exists today; `SOCIAL_LINKS` in `src/config/site.ts`).
 - Blog posts: the blog stays hidden until at least 3 posts are published (`src/content/blog.ts`).
 - Privacy Policy and Terms of Use: plain-English baseline (last updated 25 December 2026); legal review recommended before go-live.
 - Enquiry budget ranges and project durations: confirm the options (`BUDGETS`, `DURATIONS` in `src/lib/enquiry/schema.ts`).

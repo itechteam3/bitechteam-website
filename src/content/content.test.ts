@@ -130,7 +130,13 @@ describe("company pages", () => {
 
   it("shows one contact email and only real social accounts", () => {
     expect(site.CONTACT_EMAIL).toBe("bitechteamlimited@gmail.com");
-    expect(site.SOCIAL_LINKS.map((l) => l.href)).toEqual(["https://www.instagram.com/itechte4m/"]);
+    expect(site.SOCIAL_LINKS.map((l) => [l.label, l.href])).toEqual([
+      ["LinkedIn", "https://www.linkedin.com/company/bitechteam-limited/"],
+      ["X", "https://x.com/bitechteam_"],
+      ["Instagram", "https://www.instagram.com/bitechteam"],
+      ["Facebook", "https://www.facebook.com/bitechteam"],
+      ["TikTok", "https://www.tiktok.com/@bitechteam"],
+    ]);
     for (const s of all) for (const m of s.match(/[\w.+-]+@[\w-]+\.[\w.]+/g) ?? []) expect(m.replace(/\.$/, "")).toBe(site.CONTACT_EMAIL);
   });
 

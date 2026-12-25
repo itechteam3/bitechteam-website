@@ -892,10 +892,11 @@ html.typing-on .typing-live::after {
   .social-icon {
     transition:
       transform var(--motion-fast) var(--ease-out),
+      color var(--motion-base) var(--ease-out),
       background-color var(--motion-base) var(--ease-out);
   }
   .social-icon:hover {
-    transform: scale(1.08);
+    transform: translateY(-3px);
   }
 
   /* ---- Contact ---- */

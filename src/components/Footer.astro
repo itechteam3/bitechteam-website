@@ -1,7 +1,7 @@
 ---
-import { LOCATION, CAC_LINE, CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_TEL, ENQUIRY_HREF, ENQUIRY_LABEL, FOOTER, SITE_NAME, SOCIAL_LINKS, WHATSAPP_URL } from "../config/site";
+import { LOCATION, CAC_LINE, CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_TEL, ENQUIRY_HREF, ENQUIRY_LABEL, FOOTER, SITE_NAME, BRAND_SLOGAN, WHATSAPP_URL } from "../config/site";
 import Logo from "./Logo.astro";
-import Tagline from "./Tagline.astro";
+import SocialLinks from "./SocialLinks.astro";
 
 const year = new Date().getFullYear();
 const copyright = `© ${year} ${SITE_NAME}. All rights reserved.`;
@@ -15,18 +15,8 @@ const legal = FOOTER.resources;
     <div data-stagger-items class="grid grid-cols-[190px_150px_235px_150px_1fr] xl:grid-cols-[256px_220px_295px_245px_1fr]">
       <div class="pr-6">
         <a href="/" class="inline-block rounded-md" aria-label="BiTechTeam home"><Logo variant="footer" /></a>
-        <Tagline dark class="mt-4 max-w-[220px] text-[13px] leading-[1.45]" />
-<ul class="mt-6 flex gap-2" aria-label="BiTechTeam on social media">
-          {
-            SOCIAL_LINKS.map((l) => (
-              <li>
-                <a href={l.href} rel="me noopener" target="_blank" aria-label={`${SITE_NAME} on ${l.label} (${l.handle}, opens in a new tab)`} class="social-icon flex size-11 items-center justify-center rounded-full bg-white/15 hover:bg-white/25">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4.2"></circle><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"></circle></svg>
-                </a>
-              </li>
-            ))
-          }
-        </ul>
+        <p class="mt-4 max-w-[220px] font-display text-[13px] leading-[1.45] text-on-dark">{BRAND_SLOGAN}</p>
+<SocialLinks tone="dark" class="mt-6" />
       </div>
       <nav aria-labelledby="f-explore">
         <h2 id="f-explore" class="font-display text-[13px] leading-5 font-semibold">EXPLORE</h2>
@@ -63,7 +53,7 @@ const legal = FOOTER.resources;
   <!-- Phone and tablet (below 1024px) -->
   <div class="container-site pt-[35px] pb-[30px] lg:hidden">
     <a href="/" class="inline-flex min-h-11 items-center rounded-md" aria-label="BiTechTeam home"><Logo variant="footer-phone" /></a>
-    <Tagline dark class="mt-4 text-[13px] leading-[1.45]" />
+    <p class="mt-4 font-display text-[13px] leading-[1.45] text-on-dark">{BRAND_SLOGAN}</p>
     <div data-stagger-items class="mt-8 grid grid-cols-2 gap-x-4 gap-y-6 md:grid-cols-3">
       <nav aria-labelledby="fp-services">
         <h2 id="fp-services" class="text-[13px] leading-4 font-semibold">Services</h2>
@@ -94,17 +84,7 @@ const legal = FOOTER.resources;
       <p class="flex min-h-11 items-center text-[14px] leading-[18px] text-on-dark">{LOCATION}</p>
       <a href={WHATSAPP_URL} target="_blank" rel="noopener" aria-label="Chat on WhatsApp (opens in a new tab)" class="flex min-h-11 items-center text-[14px] leading-[18px] text-on-dark-accent underline underline-offset-4">Chat on WhatsApp</a>
     </div>
-<ul class="mt-6 flex gap-2" aria-label="BiTechTeam on social media">
-      {
-        SOCIAL_LINKS.map((l) => (
-          <li>
-            <a href={l.href} rel="me noopener" target="_blank" aria-label={`${SITE_NAME} on ${l.label} (${l.handle}, opens in a new tab)`} class="social-icon flex size-11 items-center justify-center rounded-full bg-white/15 hover:bg-white/25">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4.2"></circle><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"></circle></svg>
-            </a>
-          </li>
-        ))
-      }
-    </ul>
+<SocialLinks tone="dark" class="mt-6" />
     <hr class="mt-6 border-divider-dark" />
     <p class="mt-[18px] text-[12px] leading-4">{copyright}</p>
     <p class="mt-2 text-[12px] leading-4">{CAC_LINE}</p>

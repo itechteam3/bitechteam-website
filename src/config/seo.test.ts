@@ -64,7 +64,13 @@ describe("structured data", () => {
       address: { "@type": "PostalAddress", addressRegion: "Lagos", addressCountry: "NG" },
       foundingDate: "2023-06",
       identifier: { "@type": "PropertyValue", propertyID: "CAC RC number", value: "9131260" },
-      sameAs: ["https://www.instagram.com/itechte4m/"],
+      sameAs: [
+        "https://www.linkedin.com/company/bitechteam-limited/",
+        "https://x.com/bitechteam_",
+        "https://www.instagram.com/bitechteam",
+        "https://www.facebook.com/bitechteam",
+        "https://www.tiktok.com/@bitechteam",
+      ],
     });
     expect(existsSync("public/icon-512.png")).toBe(true);
   });

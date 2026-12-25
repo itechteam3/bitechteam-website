@@ -1,0 +1,44 @@
+---
+// Social icons (src/content/social.ts), each a 44px link opening in a new tab.
+// dark: light-accent icons turning white on hover; light: brand blue turning to the
+// hover blue. Hover lift + colour transition live in motion.css (.social-icon).
+import { SITE_NAME } from "../config/site";
+import { SOCIAL_LINKS } from "../content/social";
+
+interface Props {
+  tone?: "dark" | "light";
+  class?: string;
+}
+const { tone = "dark", class: className } = Astro.props;
+---
+
+<ul class:list={["flex flex-wrap gap-2", className]} aria-label={`${SITE_NAME} on social media`}>
+  {
+    SOCIAL_LINKS.map((l) => (
+      <li>
+        <a
+          href={l.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`${SITE_NAME} on ${l.label} (opens in a new tab)`}
+          class:list={[
+            "social-icon flex size-11 items-center justify-center rounded-full",
+            tone === "dark" ? "bg-white/10 text-on-dark-accent hover:bg-white/20 hover:text-white" : "bg-brand-tint text-brand hover:text-brand-hover",
+          ]}
+        >
+          {l.icon.kind === "fill" ? (
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d={l.icon.d} />
+            </svg>
+          ) : (
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="5" />
+              <circle cx="12" cy="12" r="4.2" />
+              <circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none" />
+            </svg>
+          )}
+        </a>
+      </li>
+    ))
+  }
+</ul>

@@ -6,8 +6,12 @@ export const SITE_URL = "https://www.bitechteam.org";
 export const SITE_NAME = "BiTechTeam";
 export const SITE_LANG = "en-NG";
 
+/** The brand slogan (part of the logo artwork; also the slogan line in the footer). */
+export const BRAND_SLOGAN = "Driven by Innovation. Built for Growth.";
+
 /**
- * The ONE company one-liner (hero and footer). Alternatives offered in PR #7:
+ * The hero description line (home hero). Not repeated as the footer slogan.
+ * Alternatives offered in PR #7:
  * "Software, brands and business setup, built for growth." and
  * "From first idea to a growing, digital business."
  */
@@ -42,11 +46,8 @@ export const yearsOperating = (now = new Date()) => now.getFullYear() - FOUNDED_
 /** The contact email shown on the site (the same inbox enquiries go to). */
 export const CONTACT_EMAIL = "bitechteamlimited@gmail.com";
 
-/**
- * Social accounts shown in the footer. Only Instagram exists today (from the
- * current site's footer); add others here when they are created.
- */
-export const SOCIAL_LINKS = [{ label: "Instagram", handle: "@itechte4m", href: "https://www.instagram.com/itechte4m/" }] as const;
+/** Social accounts, in display order: one list in src/content/social.ts. */
+export { SOCIAL_LINKS } from "../content/social";
 
 /** Every enquiry button uses this label and goes to the contact page. */
 export const ENQUIRY_LABEL = "Talk to us";
