@@ -19,19 +19,13 @@ export const showcase = {
   body: "Dashboard, inventory and reports in one place. Screens use the BiManage demo workspace.",
 };
 
-export const proof: Section & Needed = {
-  eyebrow: "Product proof",
-  heading: "Evidence led product details",
-  placeholder: "BiManage product proof: approved evidence of current capabilities (screenshots, figures or customer quotes the product owner has approved)",
-};
-
-export const audience: Section & { items: Needed[] } = {
+export const audience: Section & { items: Card[] } = {
   eyebrow: "Audience",
   heading: "Who BiManage is for",
   items: [
-    { placeholder: "Audience group 1: approved user profile, their key need and the BiManage workflow that supports it" },
-    { placeholder: "Audience group 2: approved role, need and task from the product brief" },
-    { placeholder: "Audience group 3: approved audience and the job they need done" },
+    { title: "Shops and retailers", body: "Keep stock, sales and customers in one place, and sell online through your BiManage store." },
+    { title: "Wholesalers and distributors", body: "Handle bulk orders, invoices and payments across your selling channels." },
+    { title: "Growing teams", body: "Give staff their own access and keep projects, support and records organised." },
   ],
 };
 

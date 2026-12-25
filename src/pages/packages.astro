@@ -6,7 +6,6 @@ import Icon from "../components/Icon.astro";
 import InfoCard from "../components/InfoCard.astro";
 import PageHero from "../components/PageHero.astro";
 import PageSection from "../components/PageSection.astro";
-import Placeholder from "../components/Placeholder.astro";
 import ReadyCta from "../components/ReadyCta.astro";
 import { PACKAGE_FILTERS, PACKAGE_REQUEST, PACKAGES, packagesPage as p } from "../content/services";
 import BaseLayout from "../layouts/BaseLayout.astro";
@@ -31,7 +30,7 @@ const filters = [
                 <span class="sr-only">{f.label}</span>
                 <select
                   data-filter={f.key}
-                  class="h-11 w-[104px] cursor-pointer appearance-none rounded-[18px] border border-[#D8E4FA] bg-primary-soft pr-6 pl-[9px] text-[12px] leading-4 font-medium text-primary md:w-[160px] lg:h-8 lg:rounded-[20px] lg:pl-[14px] lg:text-[11px]"
+                  class="h-11 w-[104px] cursor-pointer appearance-none rounded-[18px] border border-line bg-primary-soft pr-6 pl-[9px] text-[12px] leading-4 font-medium text-primary md:w-[160px] lg:h-8 lg:rounded-[20px] lg:pl-[14px] lg:text-[11px]"
                 >
                   <option value="">{f.label}</option>
                   {f.options.map((o) => <option value={o.value}>{o.label}</option>)}
@@ -50,7 +49,7 @@ const filters = [
               <li class="flex" data-category={pkg.category} data-service={pkg.serviceLine ?? ""} data-duration={pkg.duration ?? ""}>
                 <InfoCard size="pkg" class="w-full" card={{ title: pkg.name }}>
                   <Icon slot="icon" name={pkg.icon} />
-                  <Placeholder label={pkg.details.placeholder} class="!p-3 !text-[13px]" />
+                  <p class="text-[14px] leading-[1.45] text-muted lg:text-[13px]">{pkg.details}</p>
                   <a
                     href={PACKAGE_REQUEST(pkg.slug)}
                     class="flex h-11 w-[212px] items-center rounded-lg bg-primary px-4 text-[12px] leading-[15px] font-semibold text-white hover:bg-primary-dark lg:h-9 lg:w-[222px] lg:text-[11px]"

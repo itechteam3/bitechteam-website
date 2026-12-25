@@ -1,18 +1,32 @@
 ---
 // Renders copy that may differ between the phone and desktop designs.
 // The phone wording shows below 1024px, the desktop wording from 1024px.
+// `words` wraps each word in an inline-block span so headings can reveal word
+// by word (motion.css); the text and its spaces stay as they are, so screen
+// readers read the sentence normally and nothing shifts.
 import type { Text } from "../content/types";
 
 interface Props {
   v: Text;
   /** Keep line breaks written into the desktop copy ("\n"). */
   breaks?: boolean;
+  words?: boolean;
 }
-const { v, breaks = false } = Astro.props;
+const { v, breaks = false, words = false } = Astro.props;
+const split = (s: string) => s.split(/(\s+)/).map((part, i) => ({ part, word: i % 2 === 0 && part !== "", i: Math.floor(i / 2) }));
 ---
 
 {
-  typeof v === "string" ? (
+  words ? (
+    typeof v === "string" || v.phone === v.desktop ? (
+      split(typeof v === "string" ? v : v.phone).map((t) => (t.word ? <span class="word" style={`--w:${Math.min(t.i, 12)}`}>{t.part}</span> : t.part))
+    ) : (
+      <Fragment>
+        <span class="lg:hidden">{split(v.phone).map((t) => (t.word ? <span class="word" style={`--w:${Math.min(t.i, 12)}`}>{t.part}</span> : t.part))}</span>
+        <span class="hidden lg:inline">{split(v.desktop).map((t) => (t.word ? <span class="word" style={`--w:${Math.min(t.i, 12)}`}>{t.part}</span> : t.part))}</span>
+      </Fragment>
+    )
+  ) : typeof v === "string" ? (
     <Fragment>{v}</Fragment>
   ) : v.phone === v.desktop ? (
     <Fragment>{v.phone}</Fragment>

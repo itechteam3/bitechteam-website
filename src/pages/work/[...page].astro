@@ -1,0 +1,31 @@
+---
+// Selected Work, served at /work. Built only while workVisible() is true (at
+// least one project with client permission, src/content/work.ts); otherwise
+// no page is generated and /work is the 404 page. The website templates stay
+// hidden (not case-study evidence); their data is kept in company.ts.
+import PageHero from "../../components/PageHero.astro";
+import ProjectCard from "../../components/ProjectCard.astro";
+import ReadyCta from "../../components/ReadyCta.astro";
+import { WORK_SECTION, permittedProjects, workVisible } from "../../content/work";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+export function getStaticPaths() {
+  return workVisible() ? [{ params: { page: undefined } }] : [];
+}
+
+const projects = permittedProjects();
+---
+
+<BaseLayout page="/work">
+  <div class="container-site flex flex-col pt-5 pb-8 max-md:!px-4 lg:pt-[38px] lg:pb-[70px]">
+    <PageHero eyebrow={WORK_SECTION.eyebrow} title={WORK_SECTION.heading} lead={WORK_SECTION.lead} />
+    <div class="mt-8 flex flex-col gap-8 lg:mt-[34px] lg:gap-[34px]">
+      <section aria-label="Projects">
+        <ul class="grid gap-[10px] md:grid-cols-2 lg:grid-cols-3 lg:gap-[14px]">
+          {projects.map((p) => <li class="flex"><ProjectCard project={p} class="w-full" /></li>)}
+        </ul>
+      </section>
+      <ReadyCta />
+    </div>
+  </div>
+</BaseLayout>
