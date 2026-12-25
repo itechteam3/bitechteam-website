@@ -32,7 +32,8 @@ const files = (dir: string): string[] =>
     const p = join(dir, n);
     return statSync(p).isDirectory() ? files(p) : /\.(astro|ts|css|mjs)$/.test(n) ? [p.replace(/\\/g, "/")] : [];
   });
-const ALLOWED = ["src/styles/global.css", "src/styles/tokens.ts"];
+// Emails can't use CSS variables: their palette (same values) lives in src/lib/email/layout.ts.
+const ALLOWED = ["src/styles/global.css", "src/styles/tokens.ts", "src/lib/email/layout.ts"];
 const LITERAL = /(?<!&)#[0-9a-f]{3,8}(?![0-9a-z_-])|\brgba?\(|\bhsla?\(/gi;
 
 describe("colours live in one place", () => {

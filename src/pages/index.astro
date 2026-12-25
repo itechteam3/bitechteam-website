@@ -15,12 +15,16 @@ import { WORK_SECTION, permittedProjects } from "../content/work";
 import ProjectCard from "../components/ProjectCard.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { organization } from "../lib/seo/jsonld";
-import { CLIENT_LOGOS, TESTIMONIALS } from "../content/social-proof";
+import { CLIENT_LOGOS } from "../content/social-proof";
+import ReviewCard from "../components/ReviewCard.astro";
+import { PUBLISHED_REVIEWS, ratingSummary } from "../lib/reviews/published";
+import { REVIEWS_ENABLED } from "../config/site";
 
 const projects = permittedProjects();
 // Brand family only: brand -> deep -> darkest.
 const heroGradient =
   "bg-[linear-gradient(80.8deg,var(--color-brand)_20.5%,var(--color-brand-deep)_53.8%,var(--color-brand-darkest)_96.2%)] lg:bg-[linear-gradient(52.6deg,var(--color-brand)_20.5%,var(--color-brand-deep)_53.8%,var(--color-brand-darkest)_96.2%)]";
+const homeSummary = ratingSummary(PUBLISHED_REVIEWS);
 ---
 
 <BaseLayout page="/" jsonLd={[organization()]}>
@@ -185,12 +189,38 @@ const heroGradient =
       </div>
     </section>
 
-    <!-- Testimonials and client logos: render only once real, approved ones exist (none yet). -->
+    <!-- Client reviews: only approved reviews with consent (read at build); hidden while there are none. -->
     {
-      (TESTIMONIALS.length > 0 || CLIENT_LOGOS.length > 0) && (
-        <section aria-label="What clients say" class="bg-white py-[30px] lg:py-12">
-          <div class="container-site flex flex-col gap-6">
-            <Marquee label="Client testimonials" items={TESTIMONIALS} />
+      REVIEWS_ENABLED && (
+        <section aria-labelledby="reviews-title" class="bg-white py-[30px] lg:py-12">
+          <div class="container-site flex flex-col gap-4 lg:gap-6">
+            <div class="flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
+              <div>
+                <p class="eyebrow">Reviews</p>
+                <h2 id="reviews-title" class="mt-2 text-[23px] leading-[28px] font-bold text-ink lg:text-[30px] lg:leading-[36px]">What clients say</h2>
+                {homeSummary && <p class="mt-2 text-[14px] text-muted">{`Rated ${homeSummary.average.toFixed(1)} out of 5 from ${homeSummary.count} reviews`}</p>}
+              </div>
+              <a href="/reviews" class="inline-flex min-h-11 items-center gap-2 self-start text-[13px] font-semibold text-primary-dark underline md:self-auto">Read all reviews <Arrow /></a>
+            </div>
+            <section aria-label="Client reviews" class="marquee" data-loop style="--marquee-duration:60s">
+              <ul class="marquee-track">
+                {[0, 1].map((copy) =>
+                  PUBLISHED_REVIEWS.slice(0, 12).map((r) => (
+                    <li class:list={[copy === 1 && "marquee-copy"]} aria-hidden={copy === 1 ? "true" : undefined} inert={copy === 1 ? true : undefined}>
+                      <ReviewCard review={r} compact />
+                    </li>
+                  )),
+                )}
+              </ul>
+            </section>
+          </div>
+        </section>
+      )
+    }
+    {
+      CLIENT_LOGOS.length > 0 && (
+        <section aria-label="Clients we have worked with" class="bg-white py-[30px] lg:py-12">
+          <div class="container-site">
             <Marquee label="Clients we have worked with" items={CLIENT_LOGOS} duration={30} />
           </div>
         </section>

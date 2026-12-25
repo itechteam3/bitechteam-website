@@ -6,7 +6,7 @@ import { experimental_AstroContainer as AstroContainer } from "astro/container";
 import { describe, expect, it } from "vitest";
 import CountUp from "../components/CountUp.astro";
 import Marquee from "../components/Marquee.astro";
-import { CLIENT_LOGOS, TESTIMONIALS } from "../content/social-proof";
+import { CLIENT_LOGOS } from "../content/social-proof";
 import { MOTION, formatCount } from "../lib/motion";
 
 // Read from disk: Vitest stubs CSS imports.
@@ -110,14 +110,13 @@ describe("tech layer", () => {
 describe("Marquee", () => {
   it("renders nothing without real items (none are supplied yet)", async () => {
     const container = await AstroContainer.create();
-    expect(TESTIMONIALS).toEqual([]);
     expect(CLIENT_LOGOS).toEqual([]);
     expect((await container.renderToString(Marquee, { props: { label: "x", items: [] } })).trim()).toBe("");
   });
 
   it("renders a labelled list plus a hidden, inert loop copy", async () => {
     const container = await AstroContainer.create();
-    const html = await container.renderToString(Marquee, { props: { label: "Testimonials", items: [{ kind: "quote", quote: "Q", name: "N" }] } });
+    const html = await container.renderToString(Marquee, { props: { label: "Testimonials", items: [{ kind: "text", text: "Q" }] } });
     expect(html).toContain('aria-label="Testimonials"');
     expect(html).toContain("data-loop");
     expect(html.match(/<li/g)?.length).toBe(2);

@@ -1,6 +1,7 @@
 // Site-wide settings. Content for each page lives in src/content/*.ts.
 import { blogVisible } from "../content/blog";
 import { workVisible } from "../content/work";
+import { REVIEWS_ENABLED as REVIEWS_ON } from "../lib/reviews/published";
 
 export const SITE_URL = "https://www.bitechteam.org";
 export const SITE_NAME = "BiTechTeam";
@@ -63,6 +64,9 @@ export const BLOG_ENABLED = blogVisible();
 /** Selected Work shows (page, Home block, links) only with at least one permitted project. */
 export const WORK_ENABLED = workVisible();
 
+/** Reviews (page, nav/footer link, Home strip) show only with at least one approved, consented review (read at build). */
+export const REVIEWS_ENABLED = REVIEWS_ON;
+
 export type NavLink = { label: string; href: string };
 
 export const MAIN_NAV: NavLink[] = [
@@ -70,11 +74,12 @@ export const MAIN_NAV: NavLink[] = [
   { label: "Services", href: "/services" },
   ...(WORK_ENABLED ? [{ label: "Work", href: "/work" }] : []),
   { label: "About", href: "/about" },
+  ...(REVIEWS_ENABLED ? [{ label: "Reviews", href: "/reviews" }] : []),
   { label: "Contact", href: "/contact" },
 ];
 
-const blog = (links: (NavLink & { blog?: boolean; work?: boolean })[]): NavLink[] =>
-  links.filter((l) => (!l.blog || BLOG_ENABLED) && (!l.work || WORK_ENABLED)).map(({ label, href }) => ({ label, href }));
+const blog = (links: (NavLink & { blog?: boolean; work?: boolean; reviews?: boolean })[]): NavLink[] =>
+  links.filter((l) => (!l.blog || BLOG_ENABLED) && (!l.work || WORK_ENABLED) && (!l.reviews || REVIEWS_ENABLED)).map(({ label, href }) => ({ label, href }));
 
 export const FOOTER = {
   explore: blog([
@@ -83,6 +88,7 @@ export const FOOTER = {
     { label: "Packages", href: "/packages" },
     { label: "Work", href: "/work", work: true },
     { label: "About", href: "/about" },
+    { label: "Reviews", href: "/reviews", reviews: true },
     { label: "Blog", href: "/blog", blog: true },
     { label: "Careers", href: "/careers" },
     { label: "Contact", href: "/contact" },
@@ -96,6 +102,7 @@ export const FOOTER = {
   ] as NavLink[],
   resources: blog([
     { label: "FAQ", href: "/faq" },
+    { label: "Leave a review", href: "/review" },
     { label: "Blog", href: "/blog", blog: true },
     { label: "Careers", href: "/careers" },
     { label: "Privacy Policy", href: "/privacy" },
@@ -200,6 +207,18 @@ export const SEO: Record<string, PageSeo> = {
   "/contact/thanks": {
     title: "Thanks for your enquiry | BiTechTeam",
     description: "Your enquiry has been sent to the BiTechTeam team.",
+  },
+  "/review": {
+    title: "Leave a review | BiTechTeam",
+    description: "Worked with BiTechTeam? Tell others how it went. Reviews appear on the website once the team has approved them.",
+  },
+  "/review/thanks": {
+    title: "Thanks for your review | BiTechTeam",
+    description: "Your review has been sent to the BiTechTeam team and will appear once approved.",
+  },
+  "/reviews": {
+    title: "Client reviews | BiTechTeam",
+    description: "What clients say about working with BiTechTeam on software, marketing, business setup, data and training.",
   },
   "/404": {
     title: "Page not found | BiTechTeam",

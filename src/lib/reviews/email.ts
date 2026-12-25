@@ -76,19 +76,19 @@ export function moderationPage(o: { title: string; heading: string; body: string
 :root{color-scheme:light dark}
 *{box-sizing:border-box}
 body{margin:0;font:16px/1.55 ${FONT};color:${C.ink};background:${C.page}}
-header{background:${C.band};color:#fff;padding:18px 16px;text-align:center}
+header{background:${C.band};color:${C.white};padding:18px 16px;text-align:center}
 header p{margin:6px 0 0;color:${C.accent};font-size:13px}
 header strong{font-size:20px;letter-spacing:.2px}
 main{max-width:640px;margin:24px auto;padding:0 16px}
 h1{font-size:24px;line-height:1.25;margin:0 0 16px}
-.card{background:#fff;border:1px solid ${C.line};border-radius:10px;padding:18px;margin:0 0 16px}
+.card{background:${C.white};border:1px solid ${C.line};border-radius:10px;padding:18px;margin:0 0 16px}
 .stars{color:${C.brand};font-size:20px;letter-spacing:2px;margin:0 0 8px}
 blockquote{margin:0 0 10px;padding:12px 14px;background:${C.tint};border-left:4px solid ${C.brand};border-radius:0 6px 6px 0}
 .who{margin:0;color:${C.label}}
 a{color:${C.brand};font-weight:600}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:8px;border:1px solid ${C.brand};background:${C.brand};color:#fff;font:700 16px ${FONT};cursor:pointer}
-.btn:hover{background:#075985}
-.btn-s{background:#fff;color:${C.brand}}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:8px;border:1px solid ${C.brand};background:${C.brand};color:${C.white};font:700 16px ${FONT};cursor:pointer}
+.btn:hover{background:${C.brandHover}}
+.btn-s{background:${C.white};color:${C.brand}}
 .btn-s:hover{background:${C.tint}}
 .btn:focus-visible{outline:3px solid ${C.accent};outline-offset:2px}
 @media (prefers-color-scheme:dark){body{background:${C.dPage};color:${C.dInk}}.card{background:${C.dCard};border-color:${C.dLine}}blockquote{background:${C.dBlock};border-left-color:${C.accent}}.stars,a{color:${C.accent}}.who{color:${C.dLabel}}.btn-s{background:transparent;color:${C.accent};border-color:${C.accent}}}

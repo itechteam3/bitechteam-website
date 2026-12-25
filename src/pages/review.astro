@@ -1,0 +1,198 @@
+---
+// "Leave a review" (not in Figma; built in the Contact form style). Not in the
+// main nav: linked from the footer and from /reviews. Without JavaScript the
+// form posts to /api/review (multipart) and lands on /review/thanks.
+// Nothing is published until the team approves it.
+import PageHero from "../components/PageHero.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { CONSENT_TEXT, REVIEW_LIMITS, REVIEW_SERVICES } from "../lib/reviews/schema";
+
+const turnstileKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY as string | undefined;
+
+const label = "text-[11px] leading-[14px] font-semibold tracking-[0.02em] text-ink-soft uppercase";
+const control =
+  "h-11 w-full rounded-lg border border-line bg-surface px-3 text-[14px] text-ink placeholder:text-subtle hover:border-line-strong aria-invalid:border-red-600 aria-invalid:bg-red-50/40 lg:text-[13px]";
+const area =
+  "w-full rounded-lg border border-line bg-surface px-3 py-2.5 text-[14px] leading-[1.45] text-ink placeholder:text-subtle hover:border-line-strong aria-invalid:border-red-600 aria-invalid:bg-red-50/40 lg:text-[13px]";
+const errorCls = "field-error text-[13px] leading-[1.4] font-medium text-red-700";
+const btn = "inline-flex h-11 items-center justify-center rounded-lg px-5 text-[13px] leading-4 font-semibold disabled:cursor-wait disabled:opacity-70";
+const L = REVIEW_LIMITS;
+---
+
+<BaseLayout page="/review">
+  <div class="container-site flex flex-col pt-5 pb-8 max-md:!px-4 lg:pt-[38px] lg:pb-[70px]">
+    <PageHero eyebrow="Reviews" title="Leave a review" lead="Worked with BiTechTeam? Tell others how it went. Your review appears on the website once the team has approved it." />
+
+    <section id="review" aria-labelledby="review-title" class="mt-8 lg:mt-[34px]">
+      <h2 id="review-title" class="text-[21px] leading-[25px] font-bold tracking-[-0.01em] text-ink lg:text-[24px] lg:leading-[29px]">Your review</h2>
+      <p class="mt-[10px] max-w-[1000px] text-[14px] leading-[1.45] text-muted lg:mt-[14px]">Fields marked * are required. It takes about two minutes.</p>
+
+      <div id="review-done" tabindex="-1" hidden class="on-dark mt-[14px] rounded-card bg-brand-deep p-5 text-white focus:outline-none lg:mt-6 lg:rounded-panel lg:p-8">
+        <p class="text-[10px] leading-3 font-bold tracking-[0.02em] text-on-dark-accent uppercase">Review sent</p>
+        <p class="mt-3 text-[22px] leading-[28px] font-bold lg:text-[28px] lg:leading-[34px]">Thanks — your review will appear once approved.</p>
+        <p data-photo-note hidden class="mt-3 max-w-[760px] text-[14px] leading-[1.45] text-on-dark"></p>
+        <a href="/" class="btn-on-dark mt-6 inline-flex h-11 items-center rounded-lg px-4 text-[13px] font-semibold">Back to the home page</a>
+      </div>
+
+      <form
+        id="review-form"
+        action="/api/review"
+        method="post"
+        enctype="multipart/form-data"
+        class="mt-[14px] rounded-card border border-line bg-white p-4 lg:mt-6 lg:rounded-panel lg:p-6"
+        data-turnstile={turnstileKey ? "on" : undefined}
+      >
+        <div id="review-status" role="alert" tabindex="-1" class="mb-4 hidden rounded-lg border border-red-200 bg-red-50 p-3 text-[14px] leading-[1.45] text-red-800"></div>
+
+        <input type="hidden" name="elapsed" value="" />
+        <div class="sr-only" aria-hidden="true">
+          <label>Leave this field empty <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+        </div>
+
+        <div class="flex flex-col gap-5">
+          <div class="grid gap-4 md:grid-cols-2 md:gap-x-[18px]">
+            <div class="flex flex-col gap-2">
+              <label for="r-name" class={label}>Your name *</label>
+              <input id="r-name" name="name" type="text" required minlength={L.name.min} maxlength={L.name.max} autocomplete="name" placeholder="Your name" class={control} aria-describedby="err-name" />
+              <p id="err-name" class={errorCls} hidden></p>
+            </div>
+            <div class="flex flex-col gap-2">
+              <label for="r-company" class={label}>Company / role</label>
+              <input id="r-company" name="company" type="text" maxlength={L.company.max} autocomplete="organization" placeholder="e.g. Founder, Ada’s Kitchen" class={control} aria-describedby="hint-company err-company" />
+              <p id="hint-company" class="text-[12px] leading-[1.4] text-muted">Optional.</p>
+              <p id="err-company" class={errorCls} hidden></p>
+            </div>
+            <div class="flex flex-col gap-2 md:col-span-2 md:max-w-[calc(50%-9px)]">
+              <label for="r-service" class={label}>Service you used *</label>
+              <select id="r-service" name="service" required class={control} aria-describedby="err-service">
+                <option value="">Choose a service</option>
+                {REVIEW_SERVICES.map((o) => <option value={o.value}>{o.label}</option>)}
+              </select>
+              <p id="err-service" class={errorCls} hidden></p>
+            </div>
+          </div>
+
+          <fieldset class="flex flex-col gap-2" aria-describedby="rating-value err-rating">
+            <legend class={label}>Your rating *</legend>
+            <div class="star-rating flex flex-wrap items-center gap-1 pt-2">
+              {
+                [1, 2, 3, 4, 5].map((n) => (
+                  <>
+                    <input id={`r-rating-${n}`} type="radio" name="rating" value={String(n)} required={n === 1} class="star-input sr-only" />
+                    <label for={`r-rating-${n}`} class="star-label" title={`${n} ${n === 1 ? "star" : "stars"}`}>
+                      <span class="sr-only">{`${n} ${n === 1 ? "star" : "stars"} out of 5`}</span>
+                      <svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 2.8l2.83 5.73 6.32.92-4.57 4.46 1.08 6.3L12 17.24l-5.66 2.97 1.08-6.3-4.57-4.46 6.32-.92z" stroke-width="1.6" stroke-linejoin="round" />
+                      </svg>
+                    </label>
+                  </>
+                ))
+              }
+              <span id="rating-value" class="ml-2 text-[13px] font-semibold text-muted" aria-live="polite">No rating yet</span>
+            </div>
+            <p id="err-rating" class={errorCls} hidden></p>
+          </fieldset>
+
+          <div class="flex flex-col gap-2">
+            <label for="r-text" class={label}>Your review *</label>
+            <textarea id="r-text" name="text" rows="6" required minlength={L.text.min} maxlength={L.text.max} placeholder="What did BiTechTeam help you with, and how did it go?" class={area} aria-describedby="count-text err-text"></textarea>
+            <p id="count-text" class="text-[12px] leading-[1.4] text-muted" aria-live="polite">{`Between ${L.text.min} and ${L.text.max} characters.`}</p>
+            <p id="err-text" class={errorCls} hidden></p>
+          </div>
+
+          <div class="flex flex-col gap-2">
+            <label for="r-photo" class={label}>Photo or logo</label>
+            <div class="flex flex-wrap items-center gap-4">
+              <img data-photo-preview alt="" width="80" height="80" hidden class="size-20 rounded-full border border-line object-cover" />
+              <input id="r-photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp" class="photo-input max-w-full text-[13px] text-ink" aria-describedby="hint-photo err-photo" />
+              <button type="button" data-photo-remove hidden class="inline-flex h-11 items-center rounded-lg border border-line px-4 text-[13px] font-semibold text-ink hover:bg-primary-soft">Remove photo</button>
+            </div>
+            <p id="hint-photo" class="text-[12px] leading-[1.4] text-muted">Optional. JPG, PNG or WebP, up to 3 MB. Shown small next to your review.</p>
+            <p id="err-photo" class={errorCls} hidden></p>
+          </div>
+
+          <div class="flex flex-col gap-2">
+            <label class="flex min-h-11 items-start gap-3 text-[14px] leading-[1.45] text-ink">
+              <input id="r-consent" name="consent" type="checkbox" value="on" required class="mt-0.5 size-5 shrink-0 accent-primary" aria-describedby="err-consent" />
+              <span>{CONSENT_TEXT} *</span>
+            </label>
+            <p class="pl-8 text-[13px] text-muted">
+              Read our <a href="/privacy" class="inline-flex min-h-11 items-center font-semibold text-primary-dark underline">Privacy Policy</a>
+            </p>
+            <p id="err-consent" class={errorCls} hidden></p>
+          </div>
+
+          {
+            turnstileKey && (
+              <div class="flex flex-col gap-2">
+                <div class="cf-turnstile" data-sitekey={turnstileKey} data-theme="light" />
+                <p id="err-turnstile" class={errorCls} hidden />
+              </div>
+            )
+          }
+          <button type="submit" data-submit class:list={[btn, "w-full gap-2 bg-primary text-white hover:bg-primary-dark sm:w-[232px]"]}>Send review</button>
+        </div>
+      </form>
+    </section>
+  </div>
+  {turnstileKey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
+  <script>
+    import "../scripts/review-form.ts";
+  </script>
+</BaseLayout>
+
+<style>
+  .star-label {
+    display: inline-flex;
+    width: 44px;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    cursor: pointer;
+    color: var(--color-subtle);
+  }
+  .star-label svg path {
+    fill: transparent;
+    stroke: currentColor;
+  }
+  .star-label:hover {
+    background: var(--color-primary-soft);
+  }
+  .star-input:focus-visible + .star-label {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 1px;
+  }
+  /* Fill every star up to the checked one (or the hovered one). */
+  .star-rating:has(.star-input:nth-of-type(1):checked) .star-label:nth-of-type(-n + 1),
+  .star-rating:has(.star-input:nth-of-type(2):checked) .star-label:nth-of-type(-n + 2),
+  .star-rating:has(.star-input:nth-of-type(3):checked) .star-label:nth-of-type(-n + 3),
+  .star-rating:has(.star-input:nth-of-type(4):checked) .star-label:nth-of-type(-n + 4),
+  .star-rating:has(.star-input:nth-of-type(5):checked) .star-label:nth-of-type(-n + 5) {
+    color: var(--color-primary);
+  }
+  .star-rating:has(.star-input:checked) .star-label svg path {
+    fill: transparent;
+  }
+  .star-rating:has(.star-input:nth-of-type(1):checked) .star-label:nth-of-type(-n + 1) svg path,
+  .star-rating:has(.star-input:nth-of-type(2):checked) .star-label:nth-of-type(-n + 2) svg path,
+  .star-rating:has(.star-input:nth-of-type(3):checked) .star-label:nth-of-type(-n + 3) svg path,
+  .star-rating:has(.star-input:nth-of-type(4):checked) .star-label:nth-of-type(-n + 4) svg path,
+  .star-rating:has(.star-input:nth-of-type(5):checked) .star-label:nth-of-type(-n + 5) svg path {
+    fill: currentColor;
+  }
+  .star-rating[aria-invalid="true"] .star-label {
+    color: var(--color-red-700);
+  }
+  .photo-input::file-selector-button {
+    height: 44px;
+    margin-right: 12px;
+    padding: 0 16px;
+    border: 1px solid var(--color-line);
+    border-radius: 8px;
+    background: var(--color-white);
+    font-weight: 600;
+    color: var(--color-ink);
+    cursor: pointer;
+  }
+</style>

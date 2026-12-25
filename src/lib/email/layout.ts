@@ -23,6 +23,7 @@ export const EMAIL_SOCIALS = [
 export const C = {
   band: "#083A57",
   brand: "#0C4A6E",
+  brandHover: "#075985",
   tint: "#E3EAEE",
   accent: "#9CC7DE",
   ink: "#111827",
