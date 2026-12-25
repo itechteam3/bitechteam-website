@@ -5,6 +5,11 @@ import Header from "../components/Header.astro";
 import { SEO, SITE_LANG, SITE_NAME, SITE_URL, canonical, type ShareImage, DEFAULT_SHARE_IMAGE } from "../config/site";
 import { serialize, type JsonLd } from "../lib/seo/jsonld";
 import { COLOR } from "../styles/tokens";
+// Preload the Inter weights used above the fold so text does not reflow when
+// the web font swaps in (that reflow was a 0.025 layout shift on /products/bimanage).
+import inter400 from "@fontsource/inter/files/inter-latin-400-normal.woff2?url";
+import inter600 from "@fontsource/inter/files/inter-latin-600-normal.woff2?url";
+import inter700 from "@fontsource/inter/files/inter-latin-700-normal.woff2?url";
 
 interface Props {
   /** Key into SEO in src/config/site.ts, e.g. "/products". */
@@ -51,6 +56,7 @@ const googleVerification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION as st
     {googleVerification && <meta name="google-site-verification" content={googleVerification} />}
     {jsonLd.map((d) => <script type="application/ld+json" is:inline set:html={serialize(d)} />)}
     <meta name="theme-color" content={COLOR.brandDeep} />
+    {[inter400, inter600, inter700].map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
