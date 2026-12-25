@@ -1,0 +1,51 @@
+---
+// Auto-scrolling strip for testimonials or client logos. Renders NOTHING
+// unless real, approved items are passed in (none exist yet; never invent
+// quotes or logos). Motion: scrolls slowly, pauses on hover and while any item
+// has keyboard focus, pauses off-screen / in hidden tabs ([data-loop]). With
+// reduced motion (or no animation support) it is a plain wrapped list.
+// The second copy only exists for the seamless loop and is hidden from
+// assistive tech and the tab order.
+import type { MarqueeItem } from "../content/social-proof";
+
+interface Props {
+  label: string;
+  items: MarqueeItem[];
+  /** Seconds for one full loop. */
+  duration?: number;
+  class?: string;
+}
+const { label, items, duration = 40, class: className } = Astro.props;
+---
+
+{
+  items.length > 0 && (
+    <section aria-label={label} class:list={["marquee", className]} data-loop style={`--marquee-duration:${duration}s`}>
+      <ul class="marquee-track">
+        {[0, 1].map((copy) =>
+          items.map((it) => (
+            <li class:list={[copy === 1 && "marquee-copy"]} aria-hidden={copy === 1 ? "true" : undefined} inert={copy === 1 ? true : undefined}>
+              {it.kind === "quote" ? (
+                <figure class="w-[300px] rounded-card border border-line bg-white p-4">
+                  <blockquote class="text-[14px] leading-[1.5] text-ink">“{it.quote}”</blockquote>
+                  <figcaption class="mt-2 text-[13px] text-muted">
+                    {it.name}
+                    {it.role && `, ${it.role}`}
+                  </figcaption>
+                </figure>
+              ) : it.href ? (
+                <a href={it.href} class="flex h-16 items-center px-4" rel="noopener" target="_blank" aria-label={`${it.alt} (opens in a new tab)`}>
+                  <img src={it.src} alt="" width={it.width} height={it.height} loading="lazy" class="max-h-12 w-auto" />
+                </a>
+              ) : (
+                <span class="flex h-16 items-center px-4">
+                  <img src={it.src} alt={copy === 1 ? "" : it.alt} width={it.width} height={it.height} loading="lazy" class="max-h-12 w-auto" />
+                </span>
+              )}
+            </li>
+          )),
+        )}
+      </ul>
+    </section>
+  )
+}

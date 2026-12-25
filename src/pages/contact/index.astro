@@ -45,7 +45,7 @@ const btn = "inline-flex h-11 items-center justify-center rounded-lg px-5 text-[
               <a href={`mailto:${CONTACT_EMAIL}`} class="inline-flex min-h-11 items-center self-start text-[14px] font-semibold break-all text-primary-dark underline lg:text-[13px]">{CONTACT_EMAIL}</a>
             </InfoCard>
           </li>
-          <li class="flex">
+          <li class="flex" data-loop>
             <InfoCard size="md" class="w-full" card={{ title: "Phone and WhatsApp" }}>
               <Icon slot="icon" name="shield" />
               <a href={CONTACT_PHONE_TEL} class="contact-pulse inline-flex min-h-11 items-center gap-2 self-start rounded-lg text-[14px] font-semibold text-primary-dark underline lg:text-[13px]">
@@ -109,46 +109,46 @@ const btn = "inline-flex h-11 items-center justify-center rounded-lg px-5 text-[
             <div class="grid gap-4 md:grid-cols-2 md:gap-x-[18px]">
               <div class="flex flex-col gap-2">
                 <label for="f-type" class={label}>Enquiry type *</label>
-                <select id="f-type" name="type" required class={control} aria-describedby="err-type">
+                <span class="field-ctl"><select id="f-type" name="type" required class={control} aria-describedby="err-type">
                   {ENQUIRY_TYPES.map((o, i) => <option value={o.value} selected={i === 0}>{o.label}</option>)}
-                </select>
+                </select></span>
                 <p id="err-type" class={errorCls} hidden></p>
               </div>
               <div class="flex flex-col gap-2">
                 <label for="f-name" class={label}>Full name *</label>
-                <input id="f-name" name="name" type="text" required minlength={LIMITS.name.min} maxlength={LIMITS.name.max} autocomplete="name" placeholder="Your name" class={control} aria-describedby="err-name" />
+                <span class="field-ctl"><input id="f-name" name="name" type="text" required minlength={LIMITS.name.min} maxlength={LIMITS.name.max} autocomplete="name" placeholder="Your name" class={control} aria-describedby="err-name" /></span>
                 <p id="err-name" class={errorCls} hidden></p>
               </div>
               <div class="flex flex-col gap-2">
                 <label for="f-email" class={label}>Email address *</label>
-                <input id="f-email" name="email" type="email" required maxlength={LIMITS.email.max} autocomplete="email" inputmode="email" placeholder="you@example.com" class={control} aria-describedby="err-email" />
+                <span class="field-ctl"><input id="f-email" name="email" type="email" required maxlength={LIMITS.email.max} autocomplete="email" inputmode="email" placeholder="you@example.com" class={control} aria-describedby="err-email" /></span>
                 <p id="err-email" class={errorCls} hidden></p>
               </div>
               <div class="flex flex-col gap-2">
                 <label for="f-phone" class={label}>Phone / WhatsApp</label>
-                <input id="f-phone" name="phone" type="tel" maxlength={LIMITS.phone.max} autocomplete="tel" inputmode="tel" placeholder="+234…" class={control} aria-describedby="err-phone" />
+                <span class="field-ctl"><input id="f-phone" name="phone" type="tel" maxlength={LIMITS.phone.max} autocomplete="tel" inputmode="tel" placeholder="+234…" class={control} aria-describedby="err-phone" /></span>
                 <p id="err-phone" class={errorCls} hidden></p>
               </div>
               <div class="flex flex-col gap-2">
                 <label for="f-category" class={label}>Business category · Start a business</label>
-                <select id="f-category" name="category" class={control} aria-describedby="hint-category err-category">
+                <span class="field-ctl"><select id="f-category" name="category" class={control} aria-describedby="hint-category err-category">
                   <option value="">Choose a category</option>
                   {BUSINESS_CATEGORIES.map((o) => <option value={o.value}>{o.label}</option>)}
-                </select>
+                </select></span>
                 <p id="hint-category" class="text-[12px] leading-[1.4] text-muted">Required when you are starting a business.</p>
                 <p id="err-category" class={errorCls} hidden></p>
               </div>
               <div class="flex flex-col gap-2">
                 <label for="f-service" class={label}>Service of interest</label>
-                <select id="f-service" name="service" class={control} aria-describedby="err-service">
+                <span class="field-ctl"><select id="f-service" name="service" class={control} aria-describedby="err-service">
                   <option value="">Choose a service</option>
                   {SERVICES.map((o) => <option value={o.value}>{o.label}</option>)}
-                </select>
+                </select></span>
                 <p id="err-service" class={errorCls} hidden></p>
               </div>
               <div class="flex flex-col gap-2 md:col-span-2">
                 <label for="f-idea" class={label}>Business idea (optional)</label>
-                <textarea id="f-idea" name="idea" rows="2" maxlength={LIMITS.idea.max} placeholder="Describe the business idea or recommendation you have in mind…" class={area} aria-describedby="err-idea"></textarea>
+                <span class="field-ctl"><textarea id="f-idea" name="idea" rows="2" maxlength={LIMITS.idea.max} placeholder="Describe the business idea or recommendation you have in mind…" class={area} aria-describedby="err-idea"></textarea></span>
                 <p id="err-idea" class={errorCls} hidden></p>
               </div>
               <fieldset class="flex min-w-0 flex-col gap-2" aria-describedby="err-budget">
@@ -167,10 +167,10 @@ const btn = "inline-flex h-11 items-center justify-center rounded-lg px-5 text-[
               </fieldset>
               <div class="flex flex-col gap-2">
                 <label for="f-duration" class={label}>Project duration</label>
-                <select id="f-duration" name="duration" class={control} aria-describedby="err-duration">
+                <span class="field-ctl"><select id="f-duration" name="duration" class={control} aria-describedby="err-duration">
                   <option value="">Choose a duration</option>
                   {DURATIONS.map((o) => <option value={o.value}>{o.label}</option>)}
-                </select>
+                </select></span>
                 <p id="err-duration" class={errorCls} hidden></p>
               </div>
             </div>
@@ -187,7 +187,7 @@ const btn = "inline-flex h-11 items-center justify-center rounded-lg px-5 text-[
             </div>
             <div class="flex flex-col gap-2">
               <label for="f-message" class={label}>Project description *</label>
-              <textarea
+              <span class="field-ctl"><textarea
                 id="f-message"
                 name="message"
                 rows="6"
@@ -196,7 +196,7 @@ const btn = "inline-flex h-11 items-center justify-center rounded-lg px-5 text-[
                 maxlength={LIMITS.message.max}
                 placeholder="What are you building or planning? Goals, timing and anything we should know…"
                 class={area}
-                aria-describedby="err-message"></textarea>
+                aria-describedby="err-message"></textarea></span>
               <p id="err-message" class={errorCls} hidden></p>
             </div>
             <div class="flex flex-col gap-2">
@@ -219,7 +219,7 @@ const btn = "inline-flex h-11 items-center justify-center rounded-lg px-5 text-[
             }
             <div class="flex flex-col-reverse gap-3 sm:flex-row">
               <button type="button" data-back data-js-only class:list={[btn, "hidden w-full border border-[#D6E1F5] bg-white text-ink hover:bg-primary-soft sm:w-[160px]"]}>Back</button>
-              <button type="submit" data-submit class:list={[btn, "w-full bg-primary text-white hover:bg-primary-dark sm:w-[232px]"]}>Send enquiry</button>
+              <button type="submit" data-submit class:list={[btn, "gap-2 w-full bg-primary text-white hover:bg-primary-dark sm:w-[232px]"]}>Send enquiry</button>
             </div>
           </fieldset>
         </form>

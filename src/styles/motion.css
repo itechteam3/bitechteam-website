@@ -11,7 +11,9 @@
      everything is simply shown in its final state (a test checks this).
    - Scroll reveals only hide content when the motion script is running
      (html.motion-js), so without JavaScript nothing is ever hidden.
-   - Ambient loops (float, orbit, screen slide) pause when off-screen
+   - Paint-only colour transitions (color, background-color, border-color)
+     are allowed for hovers; they never move layout.
+   - Ambient loops (float, orbit, screen slide, hero drift, contact pulse) pause when off-screen
      ([data-loop].is-paused) and when the tab is hidden (html.tab-hidden). */
 
 :root {
@@ -47,6 +49,156 @@
 /* Laptop slides: only the first screenshot shows when nothing animates. */
 .device-slides > :not(:first-child) {
   opacity: 0;
+}
+
+/* ---- Static states (no motion needed; correct with reduced motion too) ---- */
+
+/* Sticky header: the bar background and the row are separate layers so the
+   bar can "shrink" with transforms only (the header box never changes height,
+   so nothing below it moves). The translucent blurred layer shows through
+   when the solid layer fades out on scroll. */
+.site-header {
+  pointer-events: none;
+}
+.site-header :is(a, button),
+.site-header #mobile-menu {
+  pointer-events: auto;
+}
+.bar-bg {
+  position: absolute;
+  inset: 0;
+  transform-origin: top;
+  background: color-mix(in srgb, var(--color-header) 80%, transparent);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  backdrop-filter: blur(12px) saturate(140%);
+}
+.bar-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--color-header);
+  border-bottom: 2px solid var(--color-divider-dark);
+}
+.bar-row {
+  position: relative;
+  transform-origin: center top;
+}
+
+/* Underline that grows from the centre (hover) and stays on the active link. */
+.nav-link,
+.link-sweep {
+  position: relative;
+}
+.nav-link::after,
+.link-sweep::after {
+  content: "";
+  position: absolute;
+  left: var(--sweep-inset, 12px);
+  right: var(--sweep-inset, 12px);
+  bottom: var(--sweep-bottom, 8px);
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transform: scaleX(0);
+  pointer-events: none;
+}
+.link-sweep {
+  --sweep-inset: 0px;
+  --sweep-bottom: 0px;
+}
+.link-sweep::after {
+  height: 1px;
+}
+.nav-link:hover::after,
+.nav-link[aria-current="page"]::after,
+.link-sweep:hover::after,
+.link-sweep:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* Contact fields: a 2px line under the focused field. */
+.field-ctl {
+  position: relative;
+  display: block;
+}
+.field-ctl::after {
+  content: "";
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--color-primary);
+  transform: scaleX(0);
+  pointer-events: none;
+}
+.field-ctl:focus-within::after {
+  transform: scaleX(1);
+}
+
+/* Call / WhatsApp: a soft ring that pulses a few times (animation below). */
+.contact-pulse {
+  position: relative;
+}
+.contact-pulse::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 12px;
+  box-shadow: 0 0 0 2px var(--color-primary);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Glow behind hero buttons: a shadow on a pseudo-element, only its opacity changes. */
+.btn-glow {
+  position: relative;
+  isolation: isolate;
+}
+.btn-glow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  box-shadow: 0 10px 30px -6px color-mix(in srgb, var(--color-primary) 70%, transparent);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Slow background drift behind heroes: an oversized layer that only moves. */
+.hero-drift {
+  position: absolute;
+  inset: -30%;
+  pointer-events: none;
+  background:
+    radial-gradient(closest-side at 30% 35%, var(--drift-a, transparent), transparent),
+    radial-gradient(closest-side at 72% 65%, var(--drift-b, transparent), transparent);
+}
+
+.hero-drift--home {
+  --drift-a: color-mix(in srgb, var(--color-drift-a) 55%, transparent);
+  --drift-b: color-mix(in srgb, var(--color-drift-b) 60%, transparent);
+}
+.hero-drift--page {
+  --drift-a: color-mix(in srgb, var(--color-drift-a) 35%, transparent);
+  --drift-b: color-mix(in srgb, var(--color-drift-b) 45%, transparent);
+}
+
+/* Image zoom frames: the image scales inside a clipped box. */
+.zoom-frame {
+  overflow: hidden;
+}
+
+/* Marquee: a plain wrapped list unless motion is allowed. */
+.marquee-track {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.marquee-copy {
+  display: none;
 }
 
 @keyframes motion-rise {
@@ -132,6 +284,61 @@
   100% {
     opacity: 0;
     transform: none;
+  }
+}
+
+@keyframes motion-drift {
+  0% {
+    transform: translate3d(-4%, -3%, 0) rotate(0deg);
+  }
+  100% {
+    transform: translate3d(4%, 3%, 0) rotate(8deg);
+  }
+}
+@keyframes motion-pulse {
+  0% {
+    opacity: 0.6;
+    transform: scale(0.96);
+  }
+  70%,
+  100% {
+    opacity: 0;
+    transform: scale(1.14);
+  }
+}
+@keyframes motion-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes motion-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes motion-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+@keyframes motion-menu-out {
+  to {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+@keyframes motion-marquee {
+  to {
+    transform: translateX(-50%);
   }
 }
 
@@ -254,11 +461,161 @@
     animation-delay: calc(900ms + var(--i, 0) * 180ms);
   }
 
+
+  /* ---- Header ---- */
+  .logo-in {
+    animation: motion-fade-in 400ms var(--ease-out) both;
+  }
+  .bar-bg,
+  .bar-row {
+    transition: transform var(--motion-slow) var(--ease-out);
+  }
+  .bar-bg::before {
+    transition: opacity var(--motion-slow) var(--ease-out);
+  }
+  html.is-scrolled:not(.menu-open) .bar-bg::before {
+    opacity: 0;
+  }
+  /* Desktop 104 -> 76px, phone 72 -> 60px. */
+  html.is-scrolled:not(.menu-open) .bar--desktop .bar-bg {
+    transform: scaleY(0.731);
+  }
+  html.is-scrolled:not(.menu-open) .bar--desktop .bar-row {
+    transform: translateY(-12px) scale(0.86);
+  }
+  html.is-scrolled:not(.menu-open) .bar--phone .bar-bg {
+    transform: scaleY(0.834);
+  }
+  html.is-scrolled:not(.menu-open) .bar--phone .bar-row {
+    transform: translateY(-5px) scale(0.88);
+  }
+  .nav-link::after,
+  .link-sweep::after,
+  .field-ctl::after {
+    transition: transform var(--motion-base) var(--ease-out);
+  }
+  /* Phone menu opens and closes with a short fade/slide; links follow one by one. */
+  #mobile-menu.is-open {
+    animation: motion-menu-in var(--motion-base) var(--ease-out) both;
+  }
+  #mobile-menu.is-open li {
+    animation: motion-rise var(--motion-slow) var(--ease-out) both;
+    animation-delay: calc(var(--i, 0) * var(--motion-stagger) + 40ms);
+  }
+  #mobile-menu.is-closing {
+    animation: motion-menu-out var(--motion-fast) var(--ease-in) both;
+  }
+
+  /* ---- Hero ---- */
+  .btn-glow {
+    transition: transform var(--motion-base) var(--ease-out);
+  }
+  .btn-glow::after {
+    transition: opacity var(--motion-base) var(--ease-out);
+  }
+  .btn-glow:hover {
+    transform: translateY(-2px);
+  }
+  .btn-glow:hover::after,
+  .btn-glow:focus-visible::after {
+    opacity: 1;
+  }
+  .btn-glow:active {
+    transform: translateY(0);
+  }
+  .hero-drift {
+    animation: motion-drift 22s var(--ease-in-out) infinite alternate;
+  }
+
+  /* ---- Sections ---- */
+  /* Icons pop in (from 90%) as their section appears. */
+  html.motion-js [data-reveal] .icon-pop {
+    transition:
+      opacity var(--motion-slow) var(--ease-out),
+      transform var(--motion-slow) var(--ease-out);
+    transition-delay: calc(var(--i, 0) * var(--motion-stagger) + 160ms);
+  }
+  html.motion-js [data-reveal]:not(.is-visible) .icon-pop {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  /* Any marked group (footer columns, link lists) staggers like card grids. */
+  html.motion-js [data-reveal] [data-stagger-items] > * {
+    transition:
+      opacity var(--motion-reveal) var(--ease-out),
+      transform var(--motion-reveal) var(--ease-out);
+    transition-delay: calc(var(--i, 0) * var(--motion-stagger) + 60ms);
+  }
+  html.motion-js [data-reveal]:not(.is-visible) [data-stagger-items] > * {
+    opacity: 0;
+    transform: translateY(var(--motion-distance));
+  }
+
+  /* Image zoom on hover (pointer devices only). */
+  .zoom-img,
+  .screen-zoom {
+    transition: transform var(--motion-reveal) var(--ease-out);
+  }
+  @media (hover: hover) {
+    .lift:hover .zoom-img,
+    .laptop:hover .screen-zoom {
+      transform: scale(1.04);
+    }
+  }
+
+  /* Footer social icons. */
+  .social-icon {
+    transition:
+      transform var(--motion-fast) var(--ease-out),
+      background-color var(--motion-base) var(--ease-out);
+  }
+  .social-icon:hover {
+    transform: scale(1.08);
+  }
+
+  /* ---- Contact ---- */
+  .field-ctl > :is(input, select, textarea) {
+    transition: border-color var(--motion-base) var(--ease-out);
+  }
+  .contact-pulse::before {
+    animation: motion-pulse 3s var(--ease-out) 1s 3 both;
+  }
+  .contact-pulse--late::before {
+    animation-delay: 1.5s;
+  }
+  .btn-spinner {
+    animation: motion-spin 700ms linear infinite;
+  }
+  .btn-check {
+    animation: motion-pop var(--motion-slow) var(--ease-out) both;
+  }
+
+  /* ---- Marquee (testimonials / client logos, only when real ones exist) ---- */
+  .marquee {
+    overflow: hidden;
+    mask-image: linear-gradient(90deg, transparent, black 6%, black 94%, transparent);
+  }
+  .marquee-track {
+    flex-wrap: nowrap;
+    width: max-content;
+    animation: motion-marquee var(--marquee-duration, 40s) linear infinite;
+  }
+  .marquee-copy {
+    display: contents;
+  }
+  .marquee:is(:hover, :focus-within) .marquee-track {
+    animation-play-state: paused;
+  }
+
   /* Pause ambient loops off-screen and while the tab is hidden. */
   [data-loop].is-paused,
   [data-loop].is-paused *,
+  [data-loop].is-paused::before,
+  [data-loop].is-paused *::before,
   html.tab-hidden [data-loop],
-  html.tab-hidden [data-loop] * {
+  html.tab-hidden [data-loop] *,
+  html.tab-hidden [data-loop]::before,
+  html.tab-hidden [data-loop] *::before {
     animation-play-state: paused !important;
   }
 }

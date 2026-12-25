@@ -12,14 +12,14 @@ const legal = FOOTER.resources;
 <footer class="on-dark bg-[linear-gradient(180deg,#9EC7FF_0%,#337AFA_22%,#054DEB_100%)] text-white">
   <!-- Desktop (1024px and up) -->
   <div class="container-site hidden pt-[78px] pb-[29px] lg:block">
-    <div class="grid grid-cols-[190px_150px_235px_150px_1fr] xl:grid-cols-[256px_220px_295px_245px_1fr]">
+    <div data-stagger-items class="grid grid-cols-[190px_150px_235px_150px_1fr] xl:grid-cols-[256px_220px_295px_245px_1fr]">
       <div class="pr-6">
         <a href="/" class="inline-block rounded-md" aria-label="BiTechTeam home"><Logo variant="footer" /></a>
 <ul class="mt-6 flex gap-2" aria-label="BiTechTeam on social media">
           {
             SOCIAL_LINKS.map((l) => (
               <li>
-                <a href={l.href} rel="me noopener" target="_blank" aria-label={`${SITE_NAME} on ${l.label} (${l.handle}, opens in a new tab)`} class="flex size-11 items-center justify-center rounded-full bg-white/15 hover:bg-white/25">
+                <a href={l.href} rel="me noopener" target="_blank" aria-label={`${SITE_NAME} on ${l.label} (${l.handle}, opens in a new tab)`} class="social-icon flex size-11 items-center justify-center rounded-full bg-white/15 hover:bg-white/25">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4.2"></circle><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"></circle></svg>
                 </a>
               </li>
@@ -30,28 +30,28 @@ const legal = FOOTER.resources;
       <nav aria-labelledby="f-explore">
         <h2 id="f-explore" class="font-display text-[13px] leading-5 font-semibold">EXPLORE</h2>
         <ul class="mt-[10px]">
-          {company.map((l) => <li><a class="text-[13px] leading-[21px] hover:underline" href={l.href}>{l.label}</a></li>)}
+          {company.map((l) => <li><a class="link-sweep text-[13px] leading-[21px]" href={l.href}>{l.label}</a></li>)}
         </ul>
       </nav>
       <nav aria-labelledby="f-services">
         <h2 id="f-services" class="font-display text-[13px] leading-5 font-semibold">WHAT WE DO</h2>
         <ul class="mt-[10px]">
-          {FOOTER.services.map((l) => <li><a class="text-[13px] leading-[21px] hover:underline" href={l.href}>{l.label}</a></li>)}
+          {FOOTER.services.map((l) => <li><a class="link-sweep text-[13px] leading-[21px]" href={l.href}>{l.label}</a></li>)}
         </ul>
       </nav>
       <nav aria-labelledby="f-resources">
         <h2 id="f-resources" class="font-display text-[13px] leading-5 font-semibold">RESOURCES</h2>
         <ul class="mt-[10px]">
-          {legal.map((l) => <li><a class="text-[13px] leading-[21px] hover:underline" href={l.href}>{l.label}</a></li>)}
+          {legal.map((l) => <li><a class="link-sweep text-[13px] leading-[21px]" href={l.href}>{l.label}</a></li>)}
         </ul>
       </nav>
       <div class="flex flex-col">
         <h2 class="font-display text-[13px] leading-5 font-semibold">{FOOTER.contactHeading}</h2>
         <p class="mt-[10px] max-w-[290px] text-[13px] leading-[21px]">{FOOTER.contactCopy}</p>
         <a href={ENQUIRY_HREF} class="mt-1 text-[13px] leading-[21px] font-semibold underline underline-offset-4">{ENQUIRY_LABEL} →</a>
-        <a href={`mailto:${CONTACT_EMAIL}`} class="mt-1 text-[13px] leading-[21px] hover:underline">{CONTACT_EMAIL}</a>
-        <a href={CONTACT_PHONE_TEL} class="mt-1 text-[13px] leading-[21px] hover:underline">{CONTACT_PHONE}</a>
-        <a href={WHATSAPP_URL} target="_blank" rel="noopener" aria-label="Chat on WhatsApp (opens in a new tab)" class="mt-1 text-[13px] leading-[21px] hover:underline">Chat on WhatsApp</a>
+        <a href={`mailto:${CONTACT_EMAIL}`} class="link-sweep mt-1 self-start text-[13px] leading-[21px]">{CONTACT_EMAIL}</a>
+        <a href={CONTACT_PHONE_TEL} class="link-sweep mt-1 self-start text-[13px] leading-[21px]">{CONTACT_PHONE}</a>
+        <a href={WHATSAPP_URL} target="_blank" rel="noopener" aria-label="Chat on WhatsApp (opens in a new tab)" class="link-sweep mt-1 self-start text-[13px] leading-[21px]">Chat on WhatsApp</a>
         <p class="mt-auto pt-10 text-[11px] leading-[19px]">{copyright}</p>
         <p class="text-[11px] leading-[19px]">{CAC_LINE}</p>
       </div>
@@ -62,7 +62,7 @@ const legal = FOOTER.resources;
   <div class="container-site pt-[35px] pb-[30px] lg:hidden">
     <a href="/" class="inline-flex min-h-11 items-center rounded-md" aria-label="BiTechTeam home"><Logo variant="footer-phone" /></a>
     <Tagline dark class="mt-4 !p-3 !text-[13px]" />
-    <div class="mt-8 grid grid-cols-2 gap-x-4 gap-y-6 md:grid-cols-3">
+    <div data-stagger-items class="mt-8 grid grid-cols-2 gap-x-4 gap-y-6 md:grid-cols-3">
       <nav aria-labelledby="fp-services">
         <h2 id="fp-services" class="text-[13px] leading-4 font-semibold">Services</h2>
         <ul class="mt-1">
@@ -95,7 +95,7 @@ const legal = FOOTER.resources;
       {
         SOCIAL_LINKS.map((l) => (
           <li>
-            <a href={l.href} rel="me noopener" target="_blank" aria-label={`${SITE_NAME} on ${l.label} (${l.handle}, opens in a new tab)`} class="flex size-11 items-center justify-center rounded-full bg-white/15 hover:bg-white/25">
+            <a href={l.href} rel="me noopener" target="_blank" aria-label={`${SITE_NAME} on ${l.label} (${l.handle}, opens in a new tab)`} class="social-icon flex size-11 items-center justify-center rounded-full bg-white/15 hover:bg-white/25">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4.2"></circle><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"></circle></svg>
             </a>
           </li>

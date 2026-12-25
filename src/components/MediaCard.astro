@@ -27,7 +27,9 @@ const Tag = href ? "a" : "div";
 >
   {
     image ? (
-      <img src={image.src} alt={image.alt} width={image.width} height={image.height} loading="lazy" class:list={["w-full rounded-[9px] object-cover", mediaHeight === "lg" ? "h-[132px]" : "h-[116px] lg:h-[88px]"]} />
+      <span class="zoom-frame block rounded-[9px]">
+        <img src={image.src} alt={image.alt} width={image.width} height={image.height} loading="lazy" class:list={["zoom-img w-full object-cover", mediaHeight === "lg" ? "h-[132px]" : "h-[116px] lg:h-[88px]"]} />
+      </span>
     ) : (
       <div aria-hidden="true" class:list={["flex items-center rounded-[9px] bg-primary-soft px-[10px]", mediaHeight === "lg" ? "h-[132px]" : "h-[116px] lg:h-[88px]"]}>
         <span class="text-[9px] leading-[11px] font-semibold text-primary uppercase">{media}</span>

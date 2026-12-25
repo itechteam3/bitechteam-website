@@ -3,6 +3,7 @@ import Arrow from "../components/Arrow.astro";
 import HeroDevices from "../components/devices/HeroDevices.astro";
 import LaptopFrame from "../components/devices/LaptopFrame.astro";
 import InfoCard from "../components/InfoCard.astro";
+import Marquee from "../components/Marquee.astro";
 import Placeholder from "../components/Placeholder.astro";
 import SectionIntro from "../components/SectionIntro.astro";
 import T from "../components/T.astro";
@@ -11,6 +12,7 @@ import { ENQUIRY_HREF, ENQUIRY_LABEL } from "../config/site";
 import { delivery, finalCta, hero, process, services, spotlight, team, work } from "../content/home";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { organization } from "../lib/seo/jsonld";
+import { CLIENT_LOGOS, TESTIMONIALS } from "../content/social-proof";
 
 const heroGradient = "bg-[linear-gradient(80.8deg,#348DFF_20.5%,#0757DA_53.8%,#031A50_96.2%)] lg:bg-[linear-gradient(52.6deg,#348DFF_20.5%,#0757DA_53.8%,#031A50_96.2%)]";
 ---
@@ -19,6 +21,8 @@ const heroGradient = "bg-[linear-gradient(80.8deg,#348DFF_20.5%,#0757DA_53.8%,#0
   <!-- Hero -->
   <section aria-labelledby="hero-title" data-no-reveal class="bg-tint px-2 pt-[9px] pb-2 lg:p-4">
     <div class:list={["on-dark relative overflow-hidden rounded-hero text-white", heroGradient]}>
+      <!-- Slow background drift (transform only; paused off-screen and with reduced motion). -->
+      <div class="hero-drift hero-drift--home" aria-hidden="true" data-loop></div>
       <!-- Large faint wordmark -->
       <!-- Drawn as SVG cut at the baseline, so it never adds scrollable overflow. -->
       <svg
@@ -44,7 +48,7 @@ const heroGradient = "bg-[linear-gradient(80.8deg,#348DFF_20.5%,#0757DA_53.8%,#0
         <div class="mt-5 flex flex-col items-stretch gap-2 md:max-w-[420px] lg:mt-9 lg:max-w-none lg:flex-row lg:items-center lg:gap-8">
           <a
             href={ENQUIRY_HREF}
-            class="flex h-[52px] items-center justify-center rounded-2xl bg-white text-[15px] leading-[22px] font-semibold text-primary-deep hover:bg-primary-soft lg:h-14 lg:w-[206px] lg:rounded-lg lg:text-[13px]"
+            class="btn-glow flex h-[52px] items-center justify-center rounded-2xl bg-white text-[15px] leading-[22px] font-semibold text-primary-deep hover:bg-primary-soft lg:h-14 lg:w-[206px] lg:rounded-lg lg:text-[13px]"
             >{ENQUIRY_LABEL}</a
           >
           <a href={hero.secondary.href} class="flex h-11 items-center justify-center gap-[22px] rounded-md text-[13px] leading-[22px] font-medium underline-offset-4 hover:underline lg:justify-start lg:text-[14px]">
@@ -138,6 +142,18 @@ const heroGradient = "bg-[linear-gradient(80.8deg,#348DFF_20.5%,#0757DA_53.8%,#0
         </ol>
       </div>
     </section>
+
+    <!-- Testimonials and client logos: render only once real, approved ones exist (none yet). -->
+    {
+      (TESTIMONIALS.length > 0 || CLIENT_LOGOS.length > 0) && (
+        <section aria-label="What clients say" class="bg-white py-[30px] lg:py-12">
+          <div class="container-site flex flex-col gap-6">
+            <Marquee label="Client testimonials" items={TESTIMONIALS} />
+            <Marquee label="Clients we have worked with" items={CLIENT_LOGOS} duration={30} />
+          </div>
+        </section>
+      )
+    }
 
     <!-- Final call to action -->
     <section aria-labelledby="cta-title" class="bg-white py-[30px] lg:bg-tint lg:pt-12 lg:pb-[39px]">

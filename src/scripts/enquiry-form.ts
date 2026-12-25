@@ -6,6 +6,13 @@ import { applyPrefill, prefillFrom } from "../lib/enquiry/prefill";
 import { PACKAGES, STAGES, STEP_1, labelOf, normalise, validate, type FieldError } from "../lib/enquiry/schema";
 
 const CONTACT_EMAIL = "bitechteamlimited@gmail.com";
+// Submit button states: a spinner while sending, a check when sent (motion.css
+// spins/pops them only without reduced motion).
+const SPINNER =
+  '<svg class="btn-spinner" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-opacity=".3" stroke-width="3"></circle><path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" stroke-width="3" stroke-linecap="round"></path></svg>';
+const CHECK =
+  '<svg class="btn-check" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>';
+const reduceMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 export const THANKS_EMAIL_KEY = "bt-enquiry-email";
 
 function init(form: HTMLFormElement) {
@@ -113,7 +120,8 @@ function init(form: HTMLFormElement) {
     if (errors.length) return showErrors(errors);
 
     submit.disabled = true;
-    submit.textContent = "Sending…";
+    submit.setAttribute("aria-busy", "true");
+    submit.innerHTML = `${SPINNER}<span>Sending…</span>`;
     try {
       const res = await fetch(form.action, { method: "POST", headers: { "content-type": "application/json", accept: "application/json" }, body: JSON.stringify(body) });
       const json = (await res.json().catch(() => ({}))) as { ok?: boolean; message?: string; errors?: FieldError[] };
@@ -121,7 +129,9 @@ function init(form: HTMLFormElement) {
         try {
           sessionStorage.setItem(THANKS_EMAIL_KEY, String(body.email ?? ""));
         } catch {}
-        location.assign("/contact/thanks");
+        submit.innerHTML = `${CHECK}<span>Sent</span>`;
+        submit.removeAttribute("aria-busy");
+        setTimeout(() => location.assign("/contact/thanks"), reduceMotion() ? 0 : 450);
         return;
       }
       if (res.status === 400 && json.errors?.length) showErrors(json.errors);
@@ -135,6 +145,7 @@ function init(form: HTMLFormElement) {
       status.focus?.();
     }
     submit.disabled = false;
+    submit.removeAttribute("aria-busy");
     submit.textContent = submitLabel;
   });
 }

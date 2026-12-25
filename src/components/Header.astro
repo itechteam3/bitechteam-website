@@ -6,10 +6,16 @@ const path = Astro.url.pathname.replace(/\/$/, "") || "/";
 const isCurrent = (href: string) => path === href || path.startsWith(href + "/");
 ---
 
-<header class="on-dark relative z-40">
+<!--
+  Sticky header. The bar keeps a fixed height (104px desktop, 72px phone); on
+  scroll (html.is-scrolled, src/scripts/motion.ts) the background layer and
+  the row shrink with transforms only, so the page below never moves.
+-->
+<header class="site-header on-dark sticky top-0 z-40">
   <!-- Desktop (1024px and up) -->
-  <div class="hidden h-[104px] border-b-2 border-divider-dark bg-night lg:block">
-    <div class="container-site grid h-full grid-cols-[1fr_auto_1fr] items-center">
+  <div class="bar--desktop relative hidden h-[104px] lg:block">
+    <div class="bar-bg" aria-hidden="true"></div>
+    <div class="bar-row container-site grid h-full grid-cols-[1fr_auto_1fr] items-center">
       <a href="/" class="justify-self-start rounded-md" aria-label="BiTechTeam home">
         <Logo variant="header" />
       </a>
@@ -21,7 +27,7 @@ const isCurrent = (href: string) => path === href || path.startsWith(href + "/")
                 <a
                   href={l.href}
                   aria-current={isCurrent(l.href) ? "page" : undefined}
-                  class="inline-flex h-11 items-center rounded-md px-3 text-[14px] leading-[17px] font-medium text-white underline-offset-8 hover:underline aria-[current=page]:underline"
+                  class="nav-link inline-flex h-11 items-center rounded-md px-3 text-[14px] leading-[17px] font-medium text-white"
                 >
                   {l.label}
                 </a>
@@ -32,7 +38,7 @@ const isCurrent = (href: string) => path === href || path.startsWith(href + "/")
       </nav>
       <a
         href={ENQUIRY_HREF}
-        class="inline-flex h-12 w-[142px] items-center justify-center justify-self-end rounded-lg bg-primary text-[15px] leading-[18px] font-semibold text-white hover:bg-primary-dark"
+        class="btn-glow inline-flex h-12 w-[142px] items-center justify-center justify-self-end rounded-lg bg-primary text-[15px] leading-[18px] font-semibold text-white hover:bg-primary-dark"
       >
         {ENQUIRY_LABEL}
       </a>
@@ -40,39 +46,42 @@ const isCurrent = (href: string) => path === href || path.startsWith(href + "/")
   </div>
 
   <!-- Phone and tablet (below 1024px) -->
-  <div class="bg-navy lg:hidden">
-    <div class="flex h-[72px] items-center justify-between pr-4 pl-4">
-      <a href="/" class="rounded-xl" aria-label="BiTechTeam home">
-        <Logo variant="tile" />
-      </a>
-      <button
-        type="button"
-        id="menu-button"
-        class="flex size-11 items-center justify-center rounded-lg text-white"
-        aria-expanded="false"
-        aria-controls="mobile-menu"
-        aria-label="Open menu"
-      >
-        <svg data-icon="open" width="18" height="12" viewBox="0 0 18 12" fill="none" aria-hidden="true">
-          <path d="M1 1h16M1 6h16M1 11h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
-        </svg>
-        <svg data-icon="close" class="hidden" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
-          <path d="M1 1l10 10M11 1L1 11" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path>
-        </svg>
-      </button>
+  <div class="lg:hidden">
+    <div class="bar--phone relative h-[72px]">
+      <div class="bar-bg" aria-hidden="true"></div>
+      <div class="bar-row flex h-full items-center justify-between pr-4 pl-4">
+        <a href="/" class="rounded-xl" aria-label="BiTechTeam home">
+          <Logo variant="tile" />
+        </a>
+        <button
+          type="button"
+          id="menu-button"
+          class="flex size-11 items-center justify-center rounded-lg text-white"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Open menu"
+        >
+          <svg data-icon="open" width="18" height="12" viewBox="0 0 18 12" fill="none" aria-hidden="true">
+            <path d="M1 1h16M1 6h16M1 11h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+          </svg>
+          <svg data-icon="close" class="hidden" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+            <path d="M1 1l10 10M11 1L1 11" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path>
+          </svg>
+        </button>
+      </div>
     </div>
-    <div id="mobile-menu" hidden class="fixed inset-x-0 top-[72px] bottom-0 overflow-y-auto bg-navy">
+    <div id="mobile-menu" hidden class="fixed inset-x-0 top-[72px] bottom-0 overflow-y-auto bg-header">
       <nav aria-label="Main" class="px-7 pt-5 pb-8">
         <ul class="flex flex-col gap-3">
           {
-            MAIN_NAV.map((l) => (
-              <li>
+            MAIN_NAV.map((l, i) => (
+              <li style={`--i:${i}`}>
                 <a
                   href={l.href}
                   aria-current={isCurrent(l.href) ? "page" : undefined}
-                  class="flex h-12 items-start rounded-md pt-0 text-[17px] leading-[21px] font-medium text-white aria-[current=page]:underline aria-[current=page]:underline-offset-8"
+                  class="nav-link flex h-12 items-start rounded-md pt-0 text-[17px] leading-[21px] font-medium text-white [--sweep-bottom:18px] [--sweep-inset:0px]"
                 >
-                  {l.label}
+                  <span>{l.label}</span>
                 </a>
               </li>
             ))
@@ -94,24 +103,44 @@ const isCurrent = (href: string) => path === href || path.startsWith(href + "/")
     const btn = document.getElementById("menu-button");
     const menu = document.getElementById("mobile-menu");
     if (!btn || !menu) return;
+    const root = document.documentElement;
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)");
     const icons = { open: btn.querySelector('[data-icon="open"]'), close: btn.querySelector('[data-icon="close"]') };
+    const finishClose = () => {
+      menu.classList.remove("is-closing");
+      menu.hidden = true;
+    };
     const set = (open, focusBack) => {
-      menu.hidden = !open;
       btn.setAttribute("aria-expanded", String(open));
       btn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
       icons.open.classList.toggle("hidden", open);
       icons.close.classList.toggle("hidden", !open);
-      document.documentElement.style.overflow = open ? "hidden" : "";
-      if (open) menu.querySelector("a")?.focus();
-      else if (focusBack) btn.focus();
+      root.classList.toggle("menu-open", open);
+      root.style.overflow = open ? "hidden" : "";
+      if (open) {
+        menu.classList.remove("is-closing");
+        menu.hidden = false;
+        menu.classList.add("is-open");
+        menu.querySelector("a")?.focus();
+      } else {
+        menu.classList.remove("is-open");
+        // Fade out (150ms) unless motion is reduced; focus returns at once.
+        if (reduce.matches || menu.hidden) finishClose();
+        else {
+          menu.classList.add("is-closing");
+          menu.addEventListener("animationend", finishClose, { once: true });
+          setTimeout(() => menu.classList.contains("is-closing") && finishClose(), 300);
+        }
+        if (focusBack) btn.focus();
+      }
     };
-    btn.addEventListener("click", () => set(menu.hidden, false));
+    btn.addEventListener("click", () => set(btn.getAttribute("aria-expanded") !== "true", false));
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && !menu.hidden) set(false, true);
+      if (e.key === "Escape" && btn.getAttribute("aria-expanded") === "true") set(false, true);
     });
     // Keep keyboard focus inside the open menu (button + menu links).
     document.addEventListener("focusin", (e) => {
-      if (!menu.hidden && e.target instanceof Node && !menu.contains(e.target) && e.target !== btn) btn.focus();
+      if (btn.getAttribute("aria-expanded") === "true" && e.target instanceof Node && !menu.contains(e.target) && e.target !== btn) btn.focus();
     });
     // Close when switching to the desktop layout.
     matchMedia("(min-width: 1024px)").addEventListener("change", (m) => m.matches && set(false, false));

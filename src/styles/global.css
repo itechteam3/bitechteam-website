@@ -28,6 +28,9 @@
   /* Dark surfaces */
   --color-navy: #10203f; /* phone header, mobile menu */
   --color-night: #101b2b; /* desktop header */
+  --color-header: #101b2b; /* sticky header bar */
+  --color-drift-a: #348dff; /* hero background drift highlights */
+  --color-drift-b: #031a50;
   --color-panel: #10243d; /* dark cards and sections */
   --color-divider-dark: #1d2c3f;
 
@@ -62,11 +65,10 @@
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
-    scroll-behavior: smooth;
   }
-  @media (prefers-reduced-motion: reduce) {
+  @media (prefers-reduced-motion: no-preference) {
     html {
-      scroll-behavior: auto;
+      scroll-behavior: smooth;
     }
   }
   body {
@@ -97,5 +99,16 @@
   }
   .eyebrow {
     @apply text-[10px] leading-3 font-bold tracking-[0.02em] text-primary-dark uppercase;
+  }
+}
+
+/* Anchor targets stop below the sticky header (72px phone, 104px desktop).
+   Unlayered so it wins over scroll-mt-* utilities. */
+[id] {
+  scroll-margin-top: 84px;
+}
+@media (min-width: 1024px) {
+  [id] {
+    scroll-margin-top: 116px;
   }
 }

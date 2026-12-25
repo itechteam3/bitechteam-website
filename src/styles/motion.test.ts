@@ -5,6 +5,8 @@ import { readFileSync } from "node:fs";
 import { experimental_AstroContainer as AstroContainer } from "astro/container";
 import { describe, expect, it } from "vitest";
 import CountUp from "../components/CountUp.astro";
+import Marquee from "../components/Marquee.astro";
+import { CLIENT_LOGOS, TESTIMONIALS } from "../content/social-proof";
 import { MOTION, formatCount } from "../lib/motion";
 
 // Read from disk: Vitest stubs CSS imports.
@@ -44,10 +46,25 @@ describe("motion.css", () => {
     expect(outside).not.toMatch(/data-reveal|data-stagger|motion-js/);
   });
 
-  it("animates only transform and opacity", () => {
+  it("only shrinks the header, opens the menu and pulses inside no-preference", () => {
+    expect(outside).not.toMatch(/is-scrolled|is-open|is-closing/);
+    expect(css).toMatch(/html\.is-scrolled:not\(\.menu-open\) \.bar--desktop \.bar-bg/);
+  });
+
+  it("smooth scrolling is only on without reduced motion", () => {
+    const global = readFileSync(new URL("./global.css", import.meta.url), "utf8");
+    const smooth = global.indexOf("scroll-behavior: smooth");
+    expect(smooth).toBeGreaterThan(-1);
+    expect(global.lastIndexOf(MARKER, smooth)).toBeGreaterThan(-1);
+    expect(global).toMatch(/scroll-margin-top/);
+  });
+
+  it("animates only transform and opacity (plus paint-only colour transitions on hover/focus)", () => {
     const transitions = [...css.matchAll(/transition\s*:\s*([^;]+);/g)].map((m) => m[1]);
     expect(transitions.length).toBeGreaterThan(0);
-    for (const t of transitions) for (const part of t.split(",")) expect(part.trim().split(/\s+/)[0], t).toMatch(/^(transform|opacity)$/);
+    for (const t of transitions) for (const part of t.split(",")) expect(part.trim().split(/\s+/)[0], t).toMatch(/^(transform|opacity|color|background-color|border-color)$/);
+    // No layout properties ever transition or animate.
+    expect(css).not.toMatch(/transition[^;]*(width|height|top|left|right|bottom|margin|padding)/);
     const frames = [...css.matchAll(/@keyframes[^{]+\{([\s\S]*?)\n\}/g)].map((m) => m[1]);
     expect(frames.length).toBeGreaterThan(0);
     for (const f of frames) for (const prop of f.matchAll(/([a-z-]+)\s*:/g)) expect(prop[1]).toMatch(/^(transform|opacity)$/);
@@ -63,6 +80,24 @@ describe("motion.css", () => {
     expect(token("motion-distance")).toBe(`${MOTION.distance}px`);
     expect(token("ease-out")).toBe(MOTION.easeOut);
     expect(token("ease-in")).toBe(MOTION.easeIn);
+  });
+});
+
+describe("Marquee", () => {
+  it("renders nothing without real items (none are supplied yet)", async () => {
+    const container = await AstroContainer.create();
+    expect(TESTIMONIALS).toEqual([]);
+    expect(CLIENT_LOGOS).toEqual([]);
+    expect((await container.renderToString(Marquee, { props: { label: "x", items: [] } })).trim()).toBe("");
+  });
+
+  it("renders a labelled list plus a hidden, inert loop copy", async () => {
+    const container = await AstroContainer.create();
+    const html = await container.renderToString(Marquee, { props: { label: "Testimonials", items: [{ kind: "quote", quote: "Q", name: "N" }] } });
+    expect(html).toContain('aria-label="Testimonials"');
+    expect(html).toContain("data-loop");
+    expect(html.match(/<li/g)?.length).toBe(2);
+    expect(html).toMatch(/<li[^>]*marquee-copy[^>]*aria-hidden="true"[^>]*inert/);
   });
 });
 

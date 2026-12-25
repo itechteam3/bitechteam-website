@@ -5,6 +5,10 @@
 //   reduced motion the real number is shown.
 // - Ambient loops ([data-loop]) pause when off-screen; html.tab-hidden pauses
 //   everything while the tab is hidden.
+// - Header: html.is-scrolled once the page is scrolled past 24px (a sentinel
+//   watched by IntersectionObserver, no scroll handler); the CSS shrinks the
+//   bar with transforms.
+// - Footer columns and [data-stagger-items] groups fade in one after another.
 // With prefers-reduced-motion: reduce none of this runs (CSS keeps all
 // animation behind prefers-reduced-motion: no-preference as well).
 import { MOTION, easeOutCubic, formatCount } from "../lib/motion";
@@ -32,18 +36,27 @@ function countUp(el: HTMLElement) {
 function init() {
   const root = document.documentElement;
   document.addEventListener("visibilitychange", () => root.classList.toggle("tab-hidden", document.hidden));
-  if (reduce.matches || !("IntersectionObserver" in window)) return;
+  if (!("IntersectionObserver" in window)) return;
+
+  // Header shrink: a 1px sentinel 24px down the page.
+  const sentinel = document.createElement("div");
+  sentinel.setAttribute("aria-hidden", "true");
+  sentinel.style.cssText = "position:absolute;top:24px;left:0;width:1px;height:1px;pointer-events:none";
+  document.body.prepend(sentinel);
+  new IntersectionObserver(([e]) => root.classList.toggle("is-scrolled", !e.isIntersecting)).observe(sentinel);
+
+  if (reduce.matches) return;
 
   // Reveal every "leaf" section in main (sections that hold no other section),
   // except ones that animate themselves (data-no-reveal, e.g. the home hero).
-  const sections = [...document.querySelectorAll<HTMLElement>("main section")].filter(
+  const sections = [...document.querySelectorAll<HTMLElement>("main section, body > footer")].filter(
     (s) => !s.querySelector("section") && !s.closest("[data-no-reveal]"),
   );
   for (const s of sections) {
     // Already on screen when the script runs: leave it as it is (no flicker).
     if (s.getBoundingClientRect().top < innerHeight * 0.92) s.classList.add("is-visible");
     s.setAttribute("data-reveal", "");
-    s.querySelectorAll<HTMLElement>(":is(ul, ol).grid").forEach((list) =>
+    s.querySelectorAll<HTMLElement>(":is(ul, ol).grid, [data-stagger-items]").forEach((list) =>
       [...list.children].forEach((li, i) => (li as HTMLElement).style.setProperty("--i", String(Math.min(i, MOTION.maxStagger)))),
     );
   }
