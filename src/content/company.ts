@@ -117,8 +117,8 @@ export const aboutPage = {
   facts: {
     heading: "Company facts",
     lead: "The registered details of the company.",
-    labels: ["Legal company name", "Founding year", "Location", "CAC number"],
-    placeholder: "Company facts: registered company name, founding year, location and address (city and country), office hours, phone or WhatsApp number, and CAC number if applicable (confirm from company records; do not infer)",
+    labels: ["Location"],
+    placeholder: "Company facts: location and address (city and country) and office hours (confirm from company records; do not infer)",
   },
   bring: {
     heading: "What we bring",

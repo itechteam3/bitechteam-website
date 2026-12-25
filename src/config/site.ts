@@ -17,6 +17,25 @@ export const SITE_TAGLINE = "[Company one-liner: Samuel to choose]";
 /** Live BiManage product. "Visit BiManage" goes here. */
 export const BIMANAGE_URL = "https://bimanage-frontend.vercel.app";
 
+/** Company phone: tap-to-call and WhatsApp (shown on /contact and in the footer). */
+export const CONTACT_PHONE = "+234 916 447 1594";
+export const CONTACT_PHONE_TEL = "tel:+2349164471594";
+export const WHATSAPP_URL = "https://wa.me/2349164471594";
+
+/** Registered company facts (CAC). Never publish the certificate or names/IDs from it. */
+export const LEGAL_NAME = "BiTechTeam Limited";
+export const CAC_RC = "9131260";
+/** Founded June 2023; registered with the CAC on 29 December 2025. */
+export const FOUNDED_YEAR = 2023;
+export const FOUNDING_DATE = "2023-06";
+export const CAC_REGISTERED = "29 December 2025";
+/** Footer and Contact wording. */
+export const CAC_LINE = `${LEGAL_NAME} · Registered with the Corporate Affairs Commission (CAC), RC ${CAC_RC}`;
+/** About wording. */
+export const ABOUT_FACT_LINE = `Founded in ${FOUNDED_YEAR} · Registered with the Corporate Affairs Commission (CAC) on ${CAC_REGISTERED}, RC ${CAC_RC}`;
+/** Whole years operating, counted from the founding year at build time (never hard-coded). */
+export const yearsOperating = (now = new Date()) => now.getFullYear() - FOUNDED_YEAR;
+
 /** The contact email shown on the site (the same inbox enquiries go to). */
 export const CONTACT_EMAIL = "bitechteamlimited@gmail.com";
 

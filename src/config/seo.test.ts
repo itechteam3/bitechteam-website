@@ -59,6 +59,10 @@ describe("structured data", () => {
       url: `${SITE_URL}/`,
       logo: `${SITE_URL}/icon-512.png`,
       email: CONTACT_EMAIL,
+      telephone: "+2349164471594",
+      legalName: "BiTechTeam Limited",
+      foundingDate: "2023-06",
+      identifier: { "@type": "PropertyValue", propertyID: "CAC RC number", value: "9131260" },
       sameAs: ["https://www.instagram.com/itechte4m/"],
     });
     expect(existsSync("public/icon-512.png")).toBe(true);
