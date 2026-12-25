@@ -38,12 +38,12 @@
     },
     {
       "source": "/testimonials.html",
-      "destination": "/work",
+      "destination": "/services",
       "statusCode": 301
     },
     {
       "source": "/testimonials",
-      "destination": "/work",
+      "destination": "/services",
       "statusCode": 301
     },
     {
@@ -273,12 +273,12 @@
     },
     {
       "source": "/digital_products.html",
-      "destination": "/work",
+      "destination": "/services",
       "statusCode": 301
     },
     {
       "source": "/digital_products",
-      "destination": "/work",
+      "destination": "/services",
       "statusCode": 301
     },
     {

@@ -6,65 +6,43 @@ Every item below renders on the site as a dashed amber "Content needed" box unti
 approved content is supplied. Never fill these with invented clients, quotes, numbers,
 names or facts.
 
-## On-page placeholders (55)
+## On-page placeholders (33)
 
 | # | Page(s) | What is needed |
 |---|---------|----------------|
-| 1 | `/` | Case study 01: approved project name, short summary and verified outcome (with client permission) |
-| 2 | `/` | Case study 02: approved project name, short summary and verified outcome (with client permission) |
-| 3 | `/`, `/404`, `/about`, `/careers`, `/contact`, `/contact/thanks`, `/faq`, `/packages`, `/privacy`, `/products`, `/products/bimanage`, `/services`, `/services/business-setup-and-development`, `/services/data-and-ai-automation`, `/services/digital-marketing-and-content`, `/services/software-and-web`, `/services/training-and-consultancy`, `/start-a-business`, `/terms`, `/work` | Company one-liner: Samuel to choose |
-| 4 | `/` | Website templates: approved template previews and live links |
-| 5 | `/about` | Company facts: location and address (city and country) and office hours (confirm from company records; do not infer) |
-| 6 | `/about` | Our mission: the approved mission statement |
-| 7 | `/about` | Our story: the company approved origin story |
-| 8 | `/about` | Team LinkedIn profiles: the LinkedIn URL each team member wants shown (optional) |
-| 9 | `/contact` | Office address and business hours (confirm) |
-| 10 | `/contact/thanks` | Reply time e.g. 1 working day: team to confirm |
-| 11 | `/faq` | Business set up FAQ 9: question and approved answer |
-| 12 | `/faq` | General FAQ 7: question and approved answer |
-| 13 | `/faq` | Services FAQ 8: question and approved answer |
-| 14 | `/packages` | Brand and content package: scope, duration and price in naira (to confirm) |
-| 15 | `/packages` | Business set up package: scope, duration and price in naira (to confirm) |
-| 16 | `/packages` | Fast service package: scope, duration and price in naira (to confirm) |
-| 17 | `/packages` | Web and software package: scope, duration and price in naira (to confirm) |
-| 18 | `/privacy` | Privacy Policy: legal text needed (legal approval required). The design plans sections on the data collected, how it is used, retention and deletion, and a privacy contact. |
-| 19 | `/products/bimanage` | Audience group 1: approved user profile, their key need and the BiManage workflow that supports it |
-| 20 | `/products/bimanage` | Audience group 2: approved role, need and task from the product brief |
-| 21 | `/products/bimanage` | Audience group 3: approved audience and the job they need done |
-| 22 | `/products/bimanage` | BiManage product proof: approved evidence of current capabilities (screenshots, figures or customer quotes the product owner has approved) |
-| 23 | `/services/business-setup-and-development` | Business Setup & Development business outcomes: two or three approved outcomes, each with a short explanation |
-| 24 | `/services/business-setup-and-development` | Business Setup & Development case study: approved project name, summary and verified outcome (client permission required) |
-| 25 | `/services/business-setup-and-development` | Business Setup & Development scope: a one-line description of each area of work |
-| 26 | `/services/data-and-ai-automation` | Data & AI Automation business outcomes: two or three approved outcomes, each with a short explanation |
-| 27 | `/services/data-and-ai-automation` | Data & AI Automation case study: approved project name, summary and verified outcome (client permission required) |
-| 28 | `/services/data-and-ai-automation` | Data & AI Automation scope: a one-line description of each area of work |
-| 29 | `/services/digital-marketing-and-content` | Digital Marketing & Content business outcomes: two or three approved outcomes, each with a short explanation |
-| 30 | `/services/digital-marketing-and-content` | Digital Marketing & Content case study: approved project name, summary and verified outcome (client permission required) |
-| 31 | `/services/digital-marketing-and-content` | Digital Marketing & Content scope: a one-line description of each area of work |
-| 32 | `/services/software-and-web` | Software & Web case study: approved project name, summary and verified outcome (client permission required) |
-| 33 | `/services/training-and-consultancy` | Training & Consultancy business outcomes: two or three approved outcomes, each with a short explanation |
-| 34 | `/services/training-and-consultancy` | Training & Consultancy case study: approved project name, summary and verified outcome (client permission required) |
-| 35 | `/services/training-and-consultancy` | Training & Consultancy scope: a one-line description of each area of work |
-| 36 | `/terms` | Terms of Use: legal text needed (legal approval required). The design plans sections on website use, services and quotes, intellectual property, and liability and contact. |
-| 37 | `/work` | Academy Site: demo link needed (on a BiTechTeam company domain) and an approved preview image |
-| 38 | `/work` | BITEME Restaurant: demo link needed (on a BiTechTeam company domain) and an approved preview image |
-| 39 | `/work` | Bizler Multipurpose Business: demo link needed (on a BiTechTeam company domain) and an approved preview image |
-| 40 | `/work` | Brand and content: approved project examples |
-| 41 | `/work` | Case study 1 (client permission required): client name or anonymised label, the problem, what we did, the verified result and an approved project image |
-| 42 | `/work` | Case study 2 (client permission required): client name or anonymised label, the problem, what we did, the verified result and an approved project image |
-| 43 | `/work` | Crypto website template: demo link needed (on a BiTechTeam company domain) and an approved preview image |
-| 44 | `/work` | Data and AI: approved project examples |
-| 45 | `/work` | Galio Mega Shop: demo link needed (on a BiTechTeam company domain) and an approved preview image |
-| 46 | `/work` | Kuntosala Gym: demo link needed (on a BiTechTeam company domain) and an approved preview image |
-| 47 | `/work` | Model Beauty Pageant: demo link needed (on a BiTechTeam company domain) and an approved preview image |
-| 48 | `/work` | Restaurantly: demo link needed (on a BiTechTeam company domain) and an approved preview image |
-| 49 | `/work` | Shifter Transport Logistics: demo link needed (on a BiTechTeam company domain) and an approved preview image |
-| 50 | `/work` | Sprin Courses and Events: demo link needed (on a BiTechTeam company domain) and an approved preview image |
-| 51 | `/work` | VTU: demo link needed (on a BiTechTeam company domain) and an approved preview image |
-| 52 | `/work` | Websites and apps: approved project examples |
-| 53 | `/work` | Webuni: demo link needed (on a BiTechTeam company domain) and an approved preview image |
-| 54 | `/work` | Willies Real Estate: demo link needed (on a BiTechTeam company domain) and an approved preview image |
-| 55 | `/work` | Xarkasin Car Dealer: demo link needed (on a BiTechTeam company domain) and an approved preview image |
+| 1 | `/`, `/404`, `/about`, `/careers`, `/contact`, `/contact/thanks`, `/faq`, `/packages`, `/privacy`, `/products`, `/products/bimanage`, `/services`, `/services/business-setup-and-development`, `/services/data-and-ai-automation`, `/services/digital-marketing-and-content`, `/services/software-and-web`, `/services/training-and-consultancy`, `/start-a-business`, `/terms` | Company one-liner: Samuel to choose |
+| 2 | `/about` | Company facts: location and address (city and country) and office hours (confirm from company records; do not infer) |
+| 3 | `/about` | Our mission: the approved mission statement |
+| 4 | `/about` | Our story: the company approved origin story |
+| 5 | `/about` | Team LinkedIn profiles: the LinkedIn URL each team member wants shown (optional) |
+| 6 | `/contact` | Office address and business hours (confirm) |
+| 7 | `/contact/thanks` | Reply time e.g. 1 working day: team to confirm |
+| 8 | `/faq` | Business set up FAQ 9: question and approved answer |
+| 9 | `/faq` | General FAQ 7: question and approved answer |
+| 10 | `/faq` | Services FAQ 8: question and approved answer |
+| 11 | `/packages` | Brand and content package: scope, duration and price in naira (to confirm) |
+| 12 | `/packages` | Business set up package: scope, duration and price in naira (to confirm) |
+| 13 | `/packages` | Fast service package: scope, duration and price in naira (to confirm) |
+| 14 | `/packages` | Web and software package: scope, duration and price in naira (to confirm) |
+| 15 | `/privacy` | Privacy Policy: legal text needed (legal approval required). The design plans sections on the data collected, how it is used, retention and deletion, and a privacy contact. |
+| 16 | `/products/bimanage` | Audience group 1: approved user profile, their key need and the BiManage workflow that supports it |
+| 17 | `/products/bimanage` | Audience group 2: approved role, need and task from the product brief |
+| 18 | `/products/bimanage` | Audience group 3: approved audience and the job they need done |
+| 19 | `/products/bimanage` | BiManage product proof: approved evidence of current capabilities (screenshots, figures or customer quotes the product owner has approved) |
+| 20 | `/services/business-setup-and-development` | Business Setup & Development business outcomes: two or three approved outcomes, each with a short explanation |
+| 21 | `/services/business-setup-and-development` | Business Setup & Development case study: approved project name, summary and verified outcome (client permission required) |
+| 22 | `/services/business-setup-and-development` | Business Setup & Development scope: a one-line description of each area of work |
+| 23 | `/services/data-and-ai-automation` | Data & AI Automation business outcomes: two or three approved outcomes, each with a short explanation |
+| 24 | `/services/data-and-ai-automation` | Data & AI Automation case study: approved project name, summary and verified outcome (client permission required) |
+| 25 | `/services/data-and-ai-automation` | Data & AI Automation scope: a one-line description of each area of work |
+| 26 | `/services/digital-marketing-and-content` | Digital Marketing & Content business outcomes: two or three approved outcomes, each with a short explanation |
+| 27 | `/services/digital-marketing-and-content` | Digital Marketing & Content case study: approved project name, summary and verified outcome (client permission required) |
+| 28 | `/services/digital-marketing-and-content` | Digital Marketing & Content scope: a one-line description of each area of work |
+| 29 | `/services/software-and-web` | Software & Web case study: approved project name, summary and verified outcome (client permission required) |
+| 30 | `/services/training-and-consultancy` | Training & Consultancy business outcomes: two or three approved outcomes, each with a short explanation |
+| 31 | `/services/training-and-consultancy` | Training & Consultancy case study: approved project name, summary and verified outcome (client permission required) |
+| 32 | `/services/training-and-consultancy` | Training & Consultancy scope: a one-line description of each area of work |
+| 33 | `/terms` | Terms of Use: legal text needed (legal approval required). The design plans sections on website use, services and quotes, intellectual property, and liability and contact. |
 
 ## Draft page titles and descriptions to approve (19)
 
@@ -94,4 +72,5 @@ Set in `src/config/site.ts` (`SEO`). Remove `draft: true` once approved.
 
 - Enquiry budget ranges (naira): Under ₦300k, ₦300k – ₦1m, ₦1m – ₦3m, ₦3m+, Not sure yet are a draft for the team to confirm (`BUDGETS` in `src/lib/enquiry/schema.ts`).
 - Enquiry project durations: Under 1 month, 1 – 3 months, 3 – 6 months, 6 months or more, Not sure yet are a draft for the team to confirm (`DURATIONS` in `src/lib/enquiry/schema.ts`).
+- Selected Work: add approved projects with client permission (`PROJECTS` in `src/content/work.ts`). The section, /work and the Work links stay hidden until at least one project has `permission: true`; old-site URLs that pointed at /work redirect to /services meanwhile (switch them back in `vercel.json` and `src/config/old-urls.json`).
 - Other social accounts: add when created (only Instagram exists today; `SOCIAL_LINKS` in `src/config/site.ts`).

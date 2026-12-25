@@ -57,6 +57,7 @@ const rows = [...found.entries()]
 const NOTES = [
   "Enquiry budget ranges (naira): Under ₦300k, ₦300k – ₦1m, ₦1m – ₦3m, ₦3m+, Not sure yet are a draft for the team to confirm (`BUDGETS` in `src/lib/enquiry/schema.ts`).",
   "Enquiry project durations: Under 1 month, 1 – 3 months, 3 – 6 months, 6 months or more, Not sure yet are a draft for the team to confirm (`DURATIONS` in `src/lib/enquiry/schema.ts`).",
+  "Selected Work: add approved projects with client permission (`PROJECTS` in `src/content/work.ts`). The section, /work and the Work links stay hidden until at least one project has `permission: true`; old-site URLs that pointed at /work redirect to /services meanwhile (switch them back in `vercel.json` and `src/config/old-urls.json`).",
   "Other social accounts: add when created (only Instagram exists today; `SOCIAL_LINKS` in `src/config/site.ts`).",
 ];
 

@@ -16,9 +16,7 @@ export const readyCta = {
 };
 
 // ---------------------------------------------------------------------------
-// /work
-
-export type CaseStudy = { status: string; placeholder: string };
+// /work (hidden: see src/content/work.ts). Templates are kept for later; not shown.
 
 /**
  * The website templates from the old site's "Digital Products". The audit
@@ -52,37 +50,6 @@ export const TEMPLATES: Template[] = TEMPLATE_NAMES.map((name) => ({
   note: name === "Crypto website template" ? "Website template only; not an investment offer." : undefined,
   demo: demoNeeded(name),
 }));
-
-export const workPage = {
-  hero: {
-    eyebrow: "Selected work",
-    title: "Good ideas, made real",
-    lead: "A portfolio of websites, brands and digital products. Only approved client work and verified outcomes are published.",
-    actions: [talk, howItWorks],
-  } satisfies Hero,
-  cases: {
-    heading: "Case studies",
-    lead: "Client names may be anonymised; publication requires client permission.",
-    items: [
-      { status: "Client permission required", placeholder: "Case study 1 (client permission required): client name or anonymised label, the problem, what we did, the verified result and an approved project image" },
-      { status: "Client permission required", placeholder: "Case study 2 (client permission required): client name or anonymised label, the problem, what we did, the verified result and an approved project image" },
-    ] satisfies CaseStudy[],
-    templatesCard: { tag: "Demo links needed", title: "Website templates", body: "Live demos on a company domain, not personal hosting.", href: "#templates" },
-  },
-  byService: {
-    heading: "Explore by service",
-    lead: "Browse projects by the service delivered.",
-    items: [
-      { title: "Websites and apps", href: "/services/software-and-web" },
-      { title: "Brand and content", href: "/services/digital-marketing-and-content" },
-      { title: "Data and AI", href: "/services/data-and-ai-automation" },
-    ],
-  },
-  templates: {
-    heading: "Website templates",
-    lead: "Website templates we have built. Live demos will be published on a BiTechTeam company domain.",
-  },
-};
 
 // ---------------------------------------------------------------------------
 // /about

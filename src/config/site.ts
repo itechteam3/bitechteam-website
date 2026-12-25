@@ -1,5 +1,6 @@
 // Site-wide settings. Content for each page lives in src/content/*.ts.
 import { blogVisible } from "../content/blog";
+import { workVisible } from "../content/work";
 
 export const SITE_URL = "https://www.bitechteam.org";
 export const SITE_NAME = "BiTechTeam";
@@ -62,25 +63,28 @@ export const ENQUIRY_REPLY_TIME = "[e.g. 1 working day: team to confirm]";
  */
 export const BLOG_ENABLED = blogVisible();
 
+/** Selected Work shows (page, Home block, links) only with at least one permitted project. */
+export const WORK_ENABLED = workVisible();
+
 export type NavLink = { label: string; href: string };
 
 export const MAIN_NAV: NavLink[] = [
   { label: "Products", href: "/products" },
   { label: "Services", href: "/services" },
-  { label: "Work", href: "/work" },
+  ...(WORK_ENABLED ? [{ label: "Work", href: "/work" }] : []),
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
 ];
 
-const blog = (links: (NavLink & { blog?: boolean })[]): NavLink[] =>
-  links.filter((l) => !l.blog || BLOG_ENABLED).map(({ label, href }) => ({ label, href }));
+const blog = (links: (NavLink & { blog?: boolean; work?: boolean })[]): NavLink[] =>
+  links.filter((l) => (!l.blog || BLOG_ENABLED) && (!l.work || WORK_ENABLED)).map(({ label, href }) => ({ label, href }));
 
 export const FOOTER = {
   explore: blog([
     { label: "Products", href: "/products" },
     { label: "Services", href: "/services" },
     { label: "Packages", href: "/packages" },
-    { label: "Work", href: "/work" },
+    { label: "Work", href: "/work", work: true },
     { label: "About", href: "/about" },
     { label: "Blog", href: "/blog", blog: true },
     { label: "Careers", href: "/careers" },
@@ -178,7 +182,7 @@ export const SEO: Record<string, PageSeo> = {
   },
   "/work": {
     title: "Work | BiTechTeam",
-    description: "Approved BiTechTeam case studies and website templates. Only approved client work and verified outcomes are published.",
+    description: "Selected projects and digital solutions delivered by BiTechTeam: the work completed, the solutions provided and the value delivered.",
     draft: true,
   },
   "/about": {

@@ -46,20 +46,6 @@ export const delivery: Section & { cards: Card[] } = {
   ],
 };
 
-export const work: Section & { items: Needed[] } = {
-  eyebrow: "Selected work",
-  heading: { phone: "Approved work, clearly presented.", desktop: "Good work should speak for itself." },
-  lead: {
-    phone: "Projects, templates and case studies will appear once evidence and client permission are confirmed.",
-    desktop: "Approved projects, website templates and case studies will appear here once client permission and evidence are confirmed.",
-  },
-  items: [
-    { placeholder: "Case study 01: approved project name, short summary and verified outcome (with client permission)" },
-    { placeholder: "Case study 02: approved project name, short summary and verified outcome (with client permission)" },
-    { placeholder: "Website templates: approved template previews and live links" },
-  ],
-};
-
 export const team = {
   eyebrow: "The people behind the work",
   heading: { phone: "Meet the BiTechTeam.", desktop: "Meet the people behind BiTechTeam." } as Text,
