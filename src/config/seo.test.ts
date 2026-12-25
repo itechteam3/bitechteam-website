@@ -61,6 +61,7 @@ describe("structured data", () => {
       email: CONTACT_EMAIL,
       telephone: "+2349164471594",
       legalName: "BiTechTeam Limited",
+      address: { "@type": "PostalAddress", addressRegion: "Lagos", addressCountry: "NG" },
       foundingDate: "2023-06",
       identifier: { "@type": "PropertyValue", propertyID: "CAC RC number", value: "9131260" },
       sameAs: ["https://www.instagram.com/itechte4m/"],

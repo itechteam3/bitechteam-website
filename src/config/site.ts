@@ -23,6 +23,9 @@ export const CONTACT_PHONE = "+234 916 447 1594";
 export const CONTACT_PHONE_TEL = "tel:+2349164471594";
 export const WHATSAPP_URL = "https://wa.me/2349164471594";
 
+/** Where the company is based (no street address published). */
+export const LOCATION = "Lagos State, Nigeria";
+
 /** Registered company facts (CAC). Never publish the certificate or names/IDs from it. */
 export const LEGAL_NAME = "BiTechTeam Limited";
 export const CAC_RC = "9131260";

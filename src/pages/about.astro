@@ -7,7 +7,7 @@ import PageHero from "../components/PageHero.astro";
 import PageSection from "../components/PageSection.astro";
 import Placeholder from "../components/Placeholder.astro";
 import ReadyCta from "../components/ReadyCta.astro";
-import { ABOUT_FACT_LINE, CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_TEL, FOUNDED_YEAR, LEGAL_NAME } from "../config/site";
+import { ABOUT_FACT_LINE, LOCATION, CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_TEL, FOUNDED_YEAR, LEGAL_NAME } from "../config/site";
 import { TEAM, aboutPage as p } from "../content/company";
 import BaseLayout from "../layouts/BaseLayout.astro";
 ---
@@ -44,6 +44,10 @@ import BaseLayout from "../layouts/BaseLayout.astro";
             <div class="flex items-center gap-2">
               <dt class="font-medium text-ink uppercase">Founded</dt>
               <dd class="text-muted">{FOUNDED_YEAR}</dd>
+            </div>
+            <div class="flex items-center gap-2">
+              <dt class="font-medium text-ink uppercase">Location</dt>
+              <dd class="text-muted">{LOCATION}</dd>
             </div>
             <div class="flex items-center gap-2">
               <dt class="font-medium text-ink uppercase">Phone</dt>

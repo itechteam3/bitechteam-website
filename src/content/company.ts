@@ -84,8 +84,8 @@ export const aboutPage = {
   facts: {
     heading: "Company facts",
     lead: "The registered details of the company.",
-    labels: ["Location"],
-    placeholder: "Company facts: location and address (city and country) and office hours (confirm from company records; do not infer)",
+    labels: ["Office hours"],
+    placeholder: "Company facts: office hours (confirm from company records; do not infer)",
   },
   bring: {
     heading: "What we bring",

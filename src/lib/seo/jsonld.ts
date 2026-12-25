@@ -1,5 +1,5 @@
 // Structured data (schema.org JSON-LD) for search engines. Only facts we have:
-// no address, prices or ratings until they are supplied and approved.
+// no street address, prices or ratings until they are supplied and approved.
 import { BIMANAGE_URL, CAC_RC, CONTACT_EMAIL, CONTACT_PHONE_TEL, FOUNDING_DATE, LEGAL_NAME, SITE_NAME, SITE_URL, SOCIAL_LINKS, canonical } from "../../config/site";
 
 export type JsonLd = Record<string, unknown>;
@@ -14,6 +14,7 @@ export const organization = (): JsonLd => ({
   email: CONTACT_EMAIL,
   telephone: CONTACT_PHONE_TEL.replace("tel:", ""),
   legalName: LEGAL_NAME,
+  address: { "@type": "PostalAddress", addressRegion: "Lagos", addressCountry: "NG" },
   foundingDate: FOUNDING_DATE,
   identifier: { "@type": "PropertyValue", propertyID: "CAC RC number", value: CAC_RC },
   sameAs: SOCIAL_LINKS.map((s) => s.href),

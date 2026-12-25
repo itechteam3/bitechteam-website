@@ -11,11 +11,11 @@ names or facts.
 | # | Page(s) | What is needed |
 |---|---------|----------------|
 | 1 | `/`, `/404`, `/about`, `/careers`, `/contact`, `/contact/thanks`, `/faq`, `/packages`, `/privacy`, `/products`, `/products/bimanage`, `/services`, `/services/business-setup-and-development`, `/services/data-and-ai-automation`, `/services/digital-marketing-and-content`, `/services/software-and-web`, `/services/training-and-consultancy`, `/start-a-business`, `/terms` | Company one-liner: Samuel to choose |
-| 2 | `/about` | Company facts: location and address (city and country) and office hours (confirm from company records; do not infer) |
+| 2 | `/about` | Company facts: office hours (confirm from company records; do not infer) |
 | 3 | `/about` | Our mission: the approved mission statement |
 | 4 | `/about` | Our story: the company approved origin story |
 | 5 | `/about` | Team LinkedIn profiles: the LinkedIn URL each team member wants shown (optional) |
-| 6 | `/contact` | Office address and business hours (confirm) |
+| 6 | `/contact` | Business hours (confirm) |
 | 7 | `/contact/thanks` | Reply time e.g. 1 working day: team to confirm |
 | 8 | `/faq` | Business set up FAQ 9: question and approved answer |
 | 9 | `/faq` | General FAQ 7: question and approved answer |

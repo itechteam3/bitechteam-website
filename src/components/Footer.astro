@@ -1,5 +1,5 @@
 ---
-import { CAC_LINE, CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_TEL, ENQUIRY_HREF, ENQUIRY_LABEL, FOOTER, SITE_NAME, SOCIAL_LINKS, WHATSAPP_URL } from "../config/site";
+import { LOCATION, CAC_LINE, CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_TEL, ENQUIRY_HREF, ENQUIRY_LABEL, FOOTER, SITE_NAME, SOCIAL_LINKS, WHATSAPP_URL } from "../config/site";
 import Logo from "./Logo.astro";
 import Tagline from "./Tagline.astro";
 
@@ -51,6 +51,7 @@ const legal = FOOTER.resources;
         <a href={ENQUIRY_HREF} class="mt-1 self-start text-[13px] leading-[21px] font-semibold text-on-dark-accent underline underline-offset-4">{ENQUIRY_LABEL} →</a>
         <a href={`mailto:${CONTACT_EMAIL}`} class="link-sweep mt-1 self-start text-[13px] leading-[21px] text-on-dark-accent">{CONTACT_EMAIL}</a>
         <a href={CONTACT_PHONE_TEL} class="link-sweep mt-1 self-start text-[13px] leading-[21px] text-on-dark-accent">{CONTACT_PHONE}</a>
+        <p class="mt-1 text-[13px] leading-[21px] text-on-dark">{LOCATION}</p>
         <a href={WHATSAPP_URL} target="_blank" rel="noopener" aria-label="Chat on WhatsApp (opens in a new tab)" class="link-sweep mt-1 self-start text-[13px] leading-[21px] text-on-dark-accent">Chat on WhatsApp</a>
         <p class="mt-auto pt-10 text-[11px] leading-[19px]">{copyright}</p>
         <p class="text-[11px] leading-[19px]">{CAC_LINE}</p>
@@ -89,6 +90,7 @@ const legal = FOOTER.resources;
     <a href={`mailto:${CONTACT_EMAIL}`} class="mt-2 flex min-h-11 items-center justify-center text-[14px] leading-[18px] text-on-dark-accent underline underline-offset-4">{CONTACT_EMAIL}</a>
     <div class="flex flex-wrap justify-center gap-x-6">
       <a href={CONTACT_PHONE_TEL} class="flex min-h-11 items-center text-[14px] leading-[18px] text-on-dark-accent underline underline-offset-4">{CONTACT_PHONE}</a>
+      <p class="flex min-h-11 items-center text-[14px] leading-[18px] text-on-dark">{LOCATION}</p>
       <a href={WHATSAPP_URL} target="_blank" rel="noopener" aria-label="Chat on WhatsApp (opens in a new tab)" class="flex min-h-11 items-center text-[14px] leading-[18px] text-on-dark-accent underline underline-offset-4">Chat on WhatsApp</a>
     </div>
 <ul class="mt-6 flex gap-2" aria-label="BiTechTeam on social media">
