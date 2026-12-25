@@ -10,11 +10,12 @@ import Tagline from "../components/Tagline.astro";
 import { ENQUIRY_HREF, ENQUIRY_LABEL } from "../config/site";
 import { delivery, finalCta, hero, process, services, spotlight, team, work } from "../content/home";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { organization } from "../lib/seo/jsonld";
 
 const heroGradient = "bg-[linear-gradient(80.8deg,#348DFF_20.5%,#0757DA_53.8%,#031A50_96.2%)] lg:bg-[linear-gradient(52.6deg,#348DFF_20.5%,#0757DA_53.8%,#031A50_96.2%)]";
 ---
 
-<BaseLayout page="/">
+<BaseLayout page="/" jsonLd={[organization()]}>
   <!-- Hero -->
   <section aria-labelledby="hero-title" data-no-reveal class="bg-tint px-2 pt-[9px] pb-2 lg:p-4">
     <div class:list={["on-dark relative overflow-hidden rounded-hero text-white", heroGradient]}>

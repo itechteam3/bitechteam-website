@@ -1,0 +1,153 @@
+{
+  "note": "Old www.bitechteam.org URLs (site audit, crawl 2026-11-18) and where each one now lives. vercel.json redirects every one with a 301; src/config/redirects.test.ts checks it.",
+  "redirects": [
+    {
+      "from": "/index.html",
+      "to": "/"
+    },
+    {
+      "from": "/about.html",
+      "to": "/about"
+    },
+    {
+      "from": "/mindset.html",
+      "to": "/about"
+    },
+    {
+      "from": "/team.html",
+      "to": "/about"
+    },
+    {
+      "from": "/testimonials.html",
+      "to": "/work"
+    },
+    {
+      "from": "/services.html",
+      "to": "/services"
+    },
+    {
+      "from": "/solution.html",
+      "to": "/services"
+    },
+    {
+      "from": "/start_a_business.html",
+      "to": "/services"
+    },
+    {
+      "from": "/start_your_business.html",
+      "to": "/services"
+    },
+    {
+      "from": "/start_your_company.html",
+      "to": "/services"
+    },
+    {
+      "from": "/retail-business.html",
+      "to": "/services"
+    },
+    {
+      "from": "/service_business.html",
+      "to": "/services"
+    },
+    {
+      "from": "/food_business.html",
+      "to": "/services"
+    },
+    {
+      "from": "/freelance_business.html",
+      "to": "/services"
+    },
+    {
+      "from": "/consulting_business.html",
+      "to": "/services"
+    },
+    {
+      "from": "/technology_company.html",
+      "to": "/services"
+    },
+    {
+      "from": "/health_company.html",
+      "to": "/services"
+    },
+    {
+      "from": "/finance_company.html",
+      "to": "/services"
+    },
+    {
+      "from": "/education_company.html",
+      "to": "/services"
+    },
+    {
+      "from": "/hospitality_company.html",
+      "to": "/services"
+    },
+    {
+      "from": "/2weeks_service.html",
+      "to": "/services"
+    },
+    {
+      "from": "/1month_service.html",
+      "to": "/services"
+    },
+    {
+      "from": "/2month_service.html",
+      "to": "/services"
+    },
+    {
+      "from": "/social-media-influencing.html",
+      "to": "/services"
+    },
+    {
+      "from": "/email_campaign.html",
+      "to": "/services"
+    },
+    {
+      "from": "/read_more.html",
+      "to": "/services"
+    },
+    {
+      "from": "/subscription.html",
+      "to": "/services"
+    },
+    {
+      "from": "/manage_business.html",
+      "to": "/products/bimanage"
+    },
+    {
+      "from": "/digital_products.html",
+      "to": "/work"
+    },
+    {
+      "from": "/physical_products.html",
+      "to": "/products"
+    },
+    {
+      "from": "/contact.html",
+      "to": "/contact"
+    },
+    {
+      "from": "/hire.html",
+      "to": "/contact"
+    },
+    {
+      "from": "/business_contact_us.html",
+      "to": "/contact"
+    },
+    {
+      "from": "/company_contact_us.html",
+      "to": "/contact"
+    },
+    {
+      "from": "/buy_now.html",
+      "to": "/contact"
+    },
+    {
+      "from": "/submit.html",
+      "to": "/contact"
+    },
+    {
+      "from": "/loader.html",
+      "to": "/"
+    }
+  ]
+}

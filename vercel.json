@@ -1,0 +1,360 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/index",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about.html",
+      "destination": "/about",
+      "statusCode": 301
+    },
+    {
+      "source": "/mindset.html",
+      "destination": "/about",
+      "statusCode": 301
+    },
+    {
+      "source": "/mindset",
+      "destination": "/about",
+      "statusCode": 301
+    },
+    {
+      "source": "/team.html",
+      "destination": "/about",
+      "statusCode": 301
+    },
+    {
+      "source": "/team",
+      "destination": "/about",
+      "statusCode": 301
+    },
+    {
+      "source": "/testimonials.html",
+      "destination": "/work",
+      "statusCode": 301
+    },
+    {
+      "source": "/testimonials",
+      "destination": "/work",
+      "statusCode": 301
+    },
+    {
+      "source": "/services.html",
+      "destination": "/services",
+      "statusCode": 301
+    },
+    {
+      "source": "/solution.html",
+      "destination": "/services",
+      "statusCode": 301
+    },
+    {
+      "source": "/solution",
+      "destination": "/services",
+      "statusCode": 301
+    },
+    {
+      "source": "/start_a_business.html",
+      "destination": "/services",
+      "statusCode": 301
+    },
+    {
+      "source": "/start_a_business",
+      "destination": "/services",
+      "statusCode": 301
+    },
+    {
+      "source": "/start_your_business.html",
+      "destination": "/services",
+      "statusCode": 301
+    },
+    {
+      "source": "/start_your_business",
+      "destination": "/services",
+      "statusCode": 301
+    },
+    {
+      "source": "/start_your_company.html",
+      "destination": "/services",
+      "statusCode": 301
+    },
+    {
+      "source": "/start_your_company",
+      "destination": "/services",
+      "statusCode": 301
+    },
+    {
+      "source": "/retail-business.html",
+      "destination": "/services",
+      "statusCode": 301
+    },
+    {
+      "source": "/retail-business",
+      "destination": "/services",
+      "statusCode": 301
+    },
+    {
+      "source": "/service_business.html",
+      "destination": "/services",
+      "statusCode": 301
+    },
+    {
+      "source": "/service_business",
+      "destination": "/services",
+      "statusCode": 301
+    },
+    {
+      "source": "/food_business.html",
+      "destination": "/services",
+      "statusCode": 301
+    },
+    {
+      "source": "/food_business",
+      "destination": "/services",
+      "statusCode": 301
+    },
+    {
+      "source": "/freelance_business.html",
+      "destination": "/services",
+      "statusCode": 301
+    },
+    {
+      "source": "/freelance_business",
+      "destination": "/services",
+      "statusCode": 301
+    },
+    {
+      "source": "/consulting_business.html",
+      "destination": "/services",
+      "statusCode": 301
+    },
+    {
+      "source": "/consulting_business",
+      "destination": "/services",
+      "statusCode": 301
+    },
+    {
+      "source": "/technology_company.html",
+      "destination": "/services",
+      "statusCode": 301
+    },
+    {
+      "source": "/technology_company",
+      "destination": "/services",
+      "statusCode": 301
+    },
+    {
+      "source": "/health_company.html",
+      "destination": "/services",
+      "statusCode": 301
+    },
+    {
+      "source": "/health_company",
+      "destination": "/services",
+      "statusCode": 301
+    },
+    {
+      "source": "/finance_company.html",
+      "destination": "/services",
+      "statusCode": 301
+    },
+    {
+      "source": "/finance_company",
+      "destination": "/services",
+      "statusCode": 301
+    },
+    {
+      "source": "/education_company.html",
+      "destination": "/services",
+      "statusCode": 301
+    },
+    {
+      "source": "/education_company",
+      "destination": "/services",
+      "statusCode": 301
+    },
+    {
+      "source": "/hospitality_company.html",
+      "destination": "/services",
+      "statusCode": 301
+    },
+    {
+      "source": "/hospitality_company",
+      "destination": "/services",
+      "statusCode": 301
+    },
+    {
+      "source": "/2weeks_service.html",
+      "destination": "/services",
+      "statusCode": 301
+    },
+    {
+      "source": "/2weeks_service",
+      "destination": "/services",
+      "statusCode": 301
+    },
+    {
+      "source": "/1month_service.html",
+      "destination": "/services",
+      "statusCode": 301
+    },
+    {
+      "source": "/1month_service",
+      "destination": "/services",
+      "statusCode": 301
+    },
+    {
+      "source": "/2month_service.html",
+      "destination": "/services",
+      "statusCode": 301
+    },
+    {
+      "source": "/2month_service",
+      "destination": "/services",
+      "statusCode": 301
+    },
+    {
+      "source": "/social-media-influencing.html",
+      "destination": "/services",
+      "statusCode": 301
+    },
+    {
+      "source": "/social-media-influencing",
+      "destination": "/services",
+      "statusCode": 301
+    },
+    {
+      "source": "/email_campaign.html",
+      "destination": "/services",
+      "statusCode": 301
+    },
+    {
+      "source": "/email_campaign",
+      "destination": "/services",
+      "statusCode": 301
+    },
+    {
+      "source": "/read_more.html",
+      "destination": "/services",
+      "statusCode": 301
+    },
+    {
+      "source": "/read_more",
+      "destination": "/services",
+      "statusCode": 301
+    },
+    {
+      "source": "/subscription.html",
+      "destination": "/services",
+      "statusCode": 301
+    },
+    {
+      "source": "/subscription",
+      "destination": "/services",
+      "statusCode": 301
+    },
+    {
+      "source": "/manage_business.html",
+      "destination": "/products/bimanage",
+      "statusCode": 301
+    },
+    {
+      "source": "/manage_business",
+      "destination": "/products/bimanage",
+      "statusCode": 301
+    },
+    {
+      "source": "/digital_products.html",
+      "destination": "/work",
+      "statusCode": 301
+    },
+    {
+      "source": "/digital_products",
+      "destination": "/work",
+      "statusCode": 301
+    },
+    {
+      "source": "/physical_products.html",
+      "destination": "/products",
+      "statusCode": 301
+    },
+    {
+      "source": "/physical_products",
+      "destination": "/products",
+      "statusCode": 301
+    },
+    {
+      "source": "/contact.html",
+      "destination": "/contact",
+      "statusCode": 301
+    },
+    {
+      "source": "/hire.html",
+      "destination": "/contact",
+      "statusCode": 301
+    },
+    {
+      "source": "/hire",
+      "destination": "/contact",
+      "statusCode": 301
+    },
+    {
+      "source": "/business_contact_us.html",
+      "destination": "/contact",
+      "statusCode": 301
+    },
+    {
+      "source": "/business_contact_us",
+      "destination": "/contact",
+      "statusCode": 301
+    },
+    {
+      "source": "/company_contact_us.html",
+      "destination": "/contact",
+      "statusCode": 301
+    },
+    {
+      "source": "/company_contact_us",
+      "destination": "/contact",
+      "statusCode": 301
+    },
+    {
+      "source": "/buy_now.html",
+      "destination": "/contact",
+      "statusCode": 301
+    },
+    {
+      "source": "/buy_now",
+      "destination": "/contact",
+      "statusCode": 301
+    },
+    {
+      "source": "/submit.html",
+      "destination": "/contact",
+      "statusCode": 301
+    },
+    {
+      "source": "/submit",
+      "destination": "/contact",
+      "statusCode": 301
+    },
+    {
+      "source": "/loader.html",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/loader",
+      "destination": "/",
+      "statusCode": 301
+    }
+  ]
+}

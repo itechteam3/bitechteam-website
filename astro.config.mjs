@@ -1,11 +1,24 @@
 // @ts-check
 import { defineConfig } from "astro/config";
+import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
+
+// Kept out of sitemap.xml: the 404 page, the enquiry thanks page and the blog
+// while it is hidden (it is not built then, but stay safe if it is half-enabled).
+import { blogVisible } from "./src/content/blog.ts";
+const EXCLUDE = [/\/404\/?$/, /\/contact\/thanks\/?$/, ...(blogVisible() ? [] : [/\/blog(\/|$)/])];
 
 // Static site. Deployed on Vercel (framework preset: Astro, output: dist/).
 export default defineConfig({
   site: "https://www.bitechteam.org",
   output: "static",
+  integrations: [
+    sitemap({
+      filter: (page) => !EXCLUDE.some((re) => re.test(page)),
+      // Match the canonical URLs (no trailing slash except the home page).
+      serialize: (item) => ({ ...item, url: item.url.replace(/(.)\/$/, "$1") }),
+    }),
+  ],
   trailingSlash: "ignore",
   build: { format: "directory" },
   server: { port: 4321 },

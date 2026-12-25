@@ -1,0 +1,37 @@
+// Structured data (schema.org JSON-LD) for search engines. Only facts we have:
+// no address, phone, prices or ratings until they are supplied and approved.
+import { BIMANAGE_URL, CONTACT_EMAIL, SITE_NAME, SITE_URL, SOCIAL_LINKS, canonical } from "../../config/site";
+
+export type JsonLd = Record<string, unknown>;
+
+export const organization = (): JsonLd => ({
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": `${SITE_URL}/#organization`,
+  name: SITE_NAME,
+  url: `${SITE_URL}/`,
+  logo: `${SITE_URL}/icon-512.png`,
+  email: CONTACT_EMAIL,
+  sameAs: SOCIAL_LINKS.map((s) => s.href),
+});
+
+export const bimanageApp = (description: string): JsonLd => ({
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "BiManage",
+  url: BIMANAGE_URL,
+  description,
+  applicationCategory: "BusinessApplication",
+  operatingSystem: "Web",
+  publisher: { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: SITE_NAME, url: `${SITE_URL}/` },
+});
+
+export const breadcrumbs = (items: { label: string; href: string }[]): JsonLd => ({
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: items.map((it, i) => ({ "@type": "ListItem", position: i + 1, name: it.label, item: canonical(it.href) })),
+});
+
+/** Safe to drop inside <script type="application/ld+json">: "<" can't close the tag. */
+const BACKSLASH = String.fromCharCode(92);
+export const serialize = (data: JsonLd) => JSON.stringify(data).replace(/</g, `${BACKSLASH}u003c`);

@@ -189,3 +189,41 @@ sent" message). Without `RESEND_API_KEY` and `MONGODB_URI` the function cannot
 deliver anything and answers with the friendly error. `npm test` covers
 validation, spam checks, Turnstile on and off, the rate limit, email escaping,
 the MongoDB failure path and the error shape with mocks.
+
+## Search setup
+
+- Titles and descriptions per page live in `SEO` in `src/config/site.ts`
+  (titles ≤ 60 characters, descriptions ≤ 155; a test enforces it). Drafts stay
+  on the placeholder list until approved. A page can set its own share image
+  (`image`); otherwise `/og-image.jpg` is used.
+- Every page has a canonical `https://www.bitechteam.org/<path>`, Open Graph and
+  Twitter card tags, and `lang="en-NG"`.
+- `sitemap-index.xml` / `sitemap-0.xml` come from `@astrojs/sitemap` (the 404
+  page, `/contact/thanks` and the hidden blog are left out). `public/robots.txt`
+  allows everything except `/contact/thanks` and points to the sitemap.
+- Structured data (`src/lib/seo/jsonld.ts`): Organization on Home,
+  SoftwareApplication on `/products/bimanage`, BreadcrumbList on service pages.
+  Only supplied facts: no address, phone, prices or ratings.
+
+### Redirects from the old site
+
+`vercel.json` sends every old URL (from the site audit, listed in
+`src/config/old-urls.json`) to its new page with a 301, both `/page.html` and
+`/page`, plus `/index.html` → `/`. Redirects match on the path, so they work on
+both `bitechteam.org` and `www.bitechteam.org` once both domains are attached
+to this Vercel project. A test checks every old URL is covered, no redirect
+hides a new page, and every target exists.
+
+### Google Search Console
+
+1. In [Search Console](https://search.google.com/search-console) add a
+   **Domain** property for `bitechteam.org`.
+2. Copy the `google-site-verification=…` TXT value it shows.
+3. At HarmonWeb (the DNS host), add a TXT record on `@` with that value. Do not
+   change any other record.
+4. Wait for DNS, then press Verify. Submit
+   `https://www.bitechteam.org/sitemap-index.xml` under Sitemaps after go-live.
+
+Alternative (URL-prefix property): set `PUBLIC_GOOGLE_SITE_VERIFICATION` in
+Vercel to the meta tag's `content` value and redeploy; the tag is only output
+when the variable is set.

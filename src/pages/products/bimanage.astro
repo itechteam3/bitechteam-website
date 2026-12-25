@@ -5,6 +5,8 @@ import T from "../../components/T.astro";
 import { BIMANAGE_URL, ENQUIRY_HREF, ENQUIRY_LABEL } from "../../config/site";
 import { audience, decision, faq, features, intro, proof, related, showcase } from "../../content/bimanage";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import { SEO } from "../../config/site";
+import { bimanageApp } from "../../lib/seo/jsonld";
 import LaptopFrame from "../../components/devices/LaptopFrame.astro";
 import { BIMANAGE_FAQ_URL, BIMANAGE_HELP_URL, getHelpArticles, helpArticleUrl, pickArticles } from "../../lib/bimanage-help";
 
@@ -14,7 +16,7 @@ const eyebrow = "text-[10px] leading-3 font-bold text-primary uppercase lg:text-
 const h2 = "mt-3 text-[18px] leading-[22px] font-bold text-panel lg:mt-[18px] lg:text-[28px] lg:leading-[34px]";
 ---
 
-<BaseLayout page="/products/bimanage">
+<BaseLayout page="/products/bimanage" jsonLd={[bimanageApp(SEO["/products/bimanage"].description)]}>
   <!-- Intro -->
   <section aria-labelledby="page-title" class="container-site pt-10 lg:pt-[62px]">
     <nav aria-label="Breadcrumb">
