@@ -7,12 +7,14 @@ import { SOCIAL_LINKS } from "../content/social";
 
 interface Props {
   tone?: "dark" | "light";
+  /** Slightly smaller icons from 1024px so all five fit the footer's first column (phones keep 44px). */
+  compact?: boolean;
   class?: string;
 }
-const { tone = "dark", class: className } = Astro.props;
+const { tone = "dark", compact = false, class: className } = Astro.props;
 ---
 
-<ul class:list={["flex flex-wrap gap-2", className]} aria-label={`${SITE_NAME} on social media`}>
+<ul class:list={["flex flex-wrap gap-2", compact && "lg:gap-1 xl:gap-1.5", className]} aria-label={`${SITE_NAME} on social media`}>
   {
     SOCIAL_LINKS.map((l) => (
       <li>
@@ -23,6 +25,7 @@ const { tone = "dark", class: className } = Astro.props;
           aria-label={`${SITE_NAME} on ${l.label} (opens in a new tab)`}
           class:list={[
             "social-icon flex size-11 items-center justify-center rounded-full",
+            compact && "lg:size-9 xl:size-10",
             tone === "dark" ? "bg-white/10 text-on-dark-accent hover:bg-white/20 hover:text-white" : "bg-brand-tint text-brand hover:text-brand-hover",
           ]}
         >
