@@ -36,7 +36,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
                     </span>
                     <span
                       aria-hidden="true"
-                      class="absolute top-4 right-4 size-5 rounded-full border-2 border-[#B8C6DA] bg-white peer-checked:border-[6px] peer-checked:border-primary"
+                      class="absolute top-4 right-4 size-5 rounded-full border-2 border-line-strong bg-white peer-checked:border-[6px] peer-checked:border-primary"
                     />
                   </label>
                 </li>
@@ -63,7 +63,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           <p class="eyebrow">{p.confirm.box.eyebrow}</p>
           <h3 class="text-[16px] leading-5 font-semibold text-ink lg:text-[17px] lg:leading-[21px]">{p.confirm.box.heading}</h3>
           <p class="text-[14px] leading-[1.45] text-muted lg:text-[13px]"><T v={p.confirm.box.body} /></p>
-          <button type="submit" class="mt-1 inline-flex h-11 cursor-pointer items-center gap-2 self-start rounded-lg bg-[#0A59F5] px-4 text-[13px] leading-4 font-semibold text-white hover:bg-primary-dark">
+          <button type="submit" class="mt-1 inline-flex h-11 cursor-pointer items-center gap-2 self-start rounded-lg bg-primary px-4 text-[13px] leading-4 font-semibold text-white hover:bg-primary-dark">
             {ENQUIRY_LABEL} <Arrow />
           </button>
         </div>

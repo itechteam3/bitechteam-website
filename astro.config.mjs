@@ -6,7 +6,8 @@ import tailwindcss from "@tailwindcss/vite";
 // Kept out of sitemap.xml: the 404 page, the enquiry thanks page and the blog
 // while it is hidden (it is not built then, but stay safe if it is half-enabled).
 import { blogVisible } from "./src/content/blog.ts";
-const EXCLUDE = [/\/404\/?$/, /\/contact\/thanks\/?$/, ...(blogVisible() ? [] : [/\/blog(\/|$)/])];
+import { workVisible } from "./src/content/work.ts";
+const EXCLUDE = [/\/404\/?$/, /\/contact\/thanks\/?$/, ...(blogVisible() ? [] : [/\/blog(\/|$)/]), ...(workVisible() ? [] : [/\/work(\/|$)/])];
 
 // Static site. Deployed on Vercel (framework preset: Astro, output: dist/).
 export default defineConfig({

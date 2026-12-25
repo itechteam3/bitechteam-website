@@ -1,21 +1,12 @@
 ---
-// The company one-liner (SITE_TAGLINE). Shows a placeholder until Samuel picks one.
+// The company one-liner (SITE_TAGLINE in src/config/site.ts).
 import { SITE_TAGLINE } from "../config/site";
-import Placeholder from "./Placeholder.astro";
 
 interface Props {
   dark?: boolean;
   class?: string;
 }
 const { dark = false, class: className } = Astro.props;
-const pending = SITE_TAGLINE.startsWith("[");
-const label = SITE_TAGLINE.replace(/^\[|\]$/g, "");
 ---
 
-{
-  pending ? (
-    <Placeholder label={label} dark={dark} class={className} />
-  ) : (
-    <p class={className}>{SITE_TAGLINE}</p>
-  )
-}
+<p class:list={[dark ? "text-on-dark" : "text-muted", className]}>{SITE_TAGLINE}</p>

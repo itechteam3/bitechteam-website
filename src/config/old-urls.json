@@ -19,7 +19,7 @@
     },
     {
       "from": "/testimonials.html",
-      "to": "/work"
+      "to": "/services"
     },
     {
       "from": "/services.html",
@@ -115,7 +115,7 @@
     },
     {
       "from": "/digital_products.html",
-      "to": "/work"
+      "to": "/services"
     },
     {
       "from": "/physical_products.html",

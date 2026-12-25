@@ -1,6 +1,6 @@
 // Work, About, Careers, FAQ and legal page copy (Figma "Sitemap / Work",
 // "About", "Careers", "FAQ", "Privacy", "Terms"). Designer notes in the
-// Figma copy ("[Confirm …]", "requires client permission") are placeholders here.
+// Figma copy ("[Confirm …]", "requires client permission") was replaced with final copy.
 import type { Card, Needed } from "./types";
 import { contentPreview } from "./blog";
 import type { Hero } from "./services";
@@ -16,9 +16,7 @@ export const readyCta = {
 };
 
 // ---------------------------------------------------------------------------
-// /work
-
-export type CaseStudy = { status: string; placeholder: string };
+// /work (hidden: see src/content/work.ts). Templates are kept for later; not shown.
 
 /**
  * The website templates from the old site's "Digital Products". The audit
@@ -53,37 +51,6 @@ export const TEMPLATES: Template[] = TEMPLATE_NAMES.map((name) => ({
   demo: demoNeeded(name),
 }));
 
-export const workPage = {
-  hero: {
-    eyebrow: "Selected work",
-    title: "Good ideas, made real",
-    lead: "A portfolio of websites, brands and digital products. Only approved client work and verified outcomes are published.",
-    actions: [talk, howItWorks],
-  } satisfies Hero,
-  cases: {
-    heading: "Case studies",
-    lead: "Client names may be anonymised; publication requires client permission.",
-    items: [
-      { status: "Client permission required", placeholder: "Case study 1 (client permission required): client name or anonymised label, the problem, what we did, the verified result and an approved project image" },
-      { status: "Client permission required", placeholder: "Case study 2 (client permission required): client name or anonymised label, the problem, what we did, the verified result and an approved project image" },
-    ] satisfies CaseStudy[],
-    templatesCard: { tag: "Demo links needed", title: "Website templates", body: "Live demos on a company domain, not personal hosting.", href: "#templates" },
-  },
-  byService: {
-    heading: "Explore by service",
-    lead: "Browse projects by the service delivered.",
-    items: [
-      { title: "Websites and apps", href: "/services/software-and-web" },
-      { title: "Brand and content", href: "/services/digital-marketing-and-content" },
-      { title: "Data and AI", href: "/services/data-and-ai-automation" },
-    ],
-  },
-  templates: {
-    heading: "Website templates",
-    lead: "Website templates we have built. Live demos will be published on a BiTechTeam company domain.",
-  },
-};
-
 // ---------------------------------------------------------------------------
 // /about
 
@@ -110,15 +77,24 @@ export const aboutPage = {
   } satisfies Hero,
   story: {
     heading: "Our story and mission",
-    story: "Our story: the company approved origin story",
-    mission: { title: "Our mission", placeholder: "Our mission: the approved mission statement" },
+    story:
+      "BiTechTeam started in 2023 to help businesses with the digital side of growing: websites, software, branding and the practical steps of setting up. In December 2025 we registered with the Corporate Affairs Commission as BiTechTeam Limited. Today we bring five service lines, business setup support and our own product, BiManage, together under one team.",
+    mission: { title: "Our mission", body: "To give businesses the technology, digital presence and practical support they need to start, run and grow with confidence." } satisfies Card,
+    vision: { title: "Our vision", body: "A future where every ambitious business, from a first idea to an established company, runs on simple, reliable digital tools." } satisfies Card,
     how: { title: "How we work", body: "Understand the need · Plan the right solution · Build and improve." } satisfies Card,
+  },
+  values: {
+    heading: "What we value",
+    cards: [
+      { title: "Clarity", body: "Plain language, agreed scope and no surprises." },
+      { title: "Craft", body: "Work that is useful, well made and built to last." },
+      { title: "Ownership", body: "We take responsibility for what we deliver, start to finish." },
+      { title: "Partnership", body: "We work alongside you and keep the next step clear." },
+    ] satisfies Card[],
   },
   facts: {
     heading: "Company facts",
     lead: "The registered details of the company.",
-    labels: ["Legal company name", "Founding year", "Location", "CAC number"],
-    placeholder: "Company facts: registered company name, founding year, location and address (city and country), office hours, phone or WhatsApp number, and CAC number if applicable (confirm from company records; do not infer)",
   },
   bring: {
     heading: "What we bring",
@@ -131,7 +107,6 @@ export const aboutPage = {
   team: {
     heading: "The people behind BiTechTeam",
     lead: "Meet the team behind our services and products.",
-    linkedin: "Team LinkedIn profiles: the LinkedIn URL each team member wants shown (optional)",
   },
 };
 
@@ -221,9 +196,9 @@ export const faqPage = {
       items: [
         { q: "How do I request a quote?", a: "Use the enquiry form and choose the quote enquiry type." },
         { q: "How do I start a business?", a: "Use the Start a business page and send one enquiry." },
-        { q: "", a: { placeholder: "General FAQ 7: question and approved answer" } },
-        { q: "", a: { placeholder: "Services FAQ 8: question and approved answer" } },
-        { q: "", a: { placeholder: "Business set up FAQ 9: question and approved answer" } },
+        { q: "Where is BiTechTeam based?", a: "We are based in Lagos State, Nigeria. You can reach us by email, phone or WhatsApp." },
+        { q: "Can I combine more than one service?", a: "Yes. Describe everything you need in one enquiry and the team will suggest how the pieces fit together." },
+        { q: "Do you register businesses with the CAC?", a: "CAC registration is coordinated through our partners. We help you prepare what is needed and keep you updated along the way." },
       ] satisfies Faq[],
     },
   ],
@@ -236,11 +211,103 @@ export const LEGAL = {
   "/privacy": {
     name: "Privacy Policy",
     lead: "How BiTechTeam handles personal information submitted through this website.",
-    placeholder: "Privacy Policy: legal text needed (legal approval required). The design plans sections on the data collected, how it is used, retention and deletion, and a privacy contact.",
+    updated: "25 December 2026",
+    sections: [
+      {
+        heading: "Who we are",
+        body: [
+          "This website is run by BiTechTeam Limited, a company registered with the Corporate Affairs Commission (CAC), RC 9131260, based in Lagos State, Nigeria. For anything about your personal information, email bitechteamlimited@gmail.com.",
+        ],
+      },
+      {
+        heading: "What we collect",
+        body: [
+          "When you send an enquiry we collect what you type into the form: your name, email address, and (if you give them) phone or WhatsApp number, enquiry type, business category, service of interest, business idea, budget range, project duration and project description, plus your consent and the page you came from.",
+          "To keep spam out we record when the form was submitted and, where it is switched on, use a Cloudflare Turnstile check. We do not use advertising or tracking cookies. Your browser keeps your email address for the current tab only, to show it on the thank-you page.",
+        ],
+      },
+      {
+        heading: "Why we use it",
+        body: [
+          "We use your details only to reply to your enquiry, prepare a quote or proposal you asked for, and follow up about it. Our lawful basis is your consent and the steps you ask us to take before any agreement.",
+          "We do not sell your information or use it for unrelated marketing.",
+        ],
+      },
+      {
+        heading: "Who handles it for us",
+        body: [
+          "Enquiries are stored in a secure database (MongoDB) and sent by email through our email provider (Resend). The website is hosted on Vercel. These providers process data on our behalf and may store it outside Nigeria, with safeguards in place.",
+        ],
+      },
+      {
+        heading: "How long we keep it",
+        body: [
+          "We keep enquiries for as long as we need them to respond and follow up. If we do not end up working together, we delete them within 24 months of our last contact. If we do work together, records are kept as long as the law requires.",
+        ],
+      },
+      {
+        heading: "Your rights",
+        body: [
+          "Under the Nigeria Data Protection Act 2023 you can ask to see the information we hold about you, correct it, delete it, object to how it is used, or withdraw your consent at any time. Email bitechteamlimited@gmail.com and we will respond.",
+          "You can also complain to the Nigeria Data Protection Commission (NDPC).",
+        ],
+      },
+      {
+        heading: "Changes",
+        body: ["If this policy changes, we will update this page and the date below."],
+      },
+    ],
   },
   "/terms": {
     name: "Terms of Use",
     lead: "The terms for using the BiTechTeam website and the services described on it.",
-    placeholder: "Terms of Use: legal text needed (legal approval required). The design plans sections on website use, services and quotes, intellectual property, and liability and contact.",
+    updated: "25 December 2026",
+    sections: [
+      {
+        heading: "About these terms",
+        body: [
+          "These terms apply when you use www.bitechteam.org, run by BiTechTeam Limited (RC 9131260), Lagos State, Nigeria. By using the website you agree to them.",
+        ],
+      },
+      {
+        heading: "Using the website",
+        body: [
+          "Use the website lawfully and do not try to disrupt it, gain unauthorised access, or send spam or harmful content through its forms.",
+        ],
+      },
+      {
+        heading: "Services, packages and quotes",
+        body: [
+          "The website describes our services and packages for information. Nothing on it is an offer that binds either side: scope, timeline and price are agreed with you in writing before any work begins.",
+          "BiManage, our business management platform, has its own terms on its own website.",
+        ],
+      },
+      {
+        heading: "Intellectual property",
+        body: [
+          "The website's content, design and the BiTechTeam name and logo belong to BiTechTeam Limited. Do not copy or reuse them without our written permission. Product and tool names shown on the site belong to their owners.",
+        ],
+      },
+      {
+        heading: "Links and availability",
+        body: [
+          "We may link to other websites; we are not responsible for their content. We try to keep this website available and accurate but provide it as it is, without warranties.",
+        ],
+      },
+      {
+        heading: "Liability",
+        body: [
+          "To the extent the law allows, BiTechTeam Limited is not liable for losses arising from using this website or relying on its general information. Nothing in these terms limits liability that cannot be limited by law.",
+        ],
+      },
+      {
+        heading: "Governing law",
+        body: ["These terms are governed by the laws of the Federal Republic of Nigeria."],
+      },
+      {
+        heading: "Contact",
+        body: ["Questions about these terms: bitechteamlimited@gmail.com. If the terms change, we will update this page and the date below."],
+      },
+    ],
   },
 } as const;

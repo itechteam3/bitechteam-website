@@ -1,0 +1,41 @@
+---
+// One approved project (Selected Work). Only projects with permission: true
+// are ever passed in (see src/content/work.ts).
+import type { Project } from "../content/work";
+
+interface Props {
+  project: Project;
+  class?: string;
+}
+const { project: p, class: className } = Astro.props;
+const img = p.images[0];
+---
+
+<article class:list={["flex flex-col gap-3 rounded-card border border-line bg-white p-4 lg:p-[18px]", p.liveUrl && "lift", className]}>
+  {
+    img && (
+      <span class="zoom-frame block rounded-[9px]">
+        <img src={img.src} alt={img.alt} width={img.width} height={img.height} loading="lazy" decoding="async" class="zoom-img h-[180px] w-full object-cover" />
+      </span>
+    )
+  }
+  <p class="eyebrow">{p.category}</p>
+  <h3 class="text-[17px] leading-[21px] font-semibold text-ink">{p.name}</h3>
+  <p class="text-[14px] leading-[1.45] text-muted">{p.overview}</p>
+  <p class="text-[14px] leading-[1.45] text-ink"><span class="font-semibold">Our contribution: </span>{p.ourContribution}</p>
+  {
+    p.deliverables.length > 0 && (
+      <ul class="flex flex-wrap gap-2" aria-label="Deliverables">
+        {p.deliverables.map((d) => <li class="rounded-full bg-tint px-3 py-1 text-[12px] font-medium text-ink">{d}</li>)}
+      </ul>
+    )
+  }
+  <p class="text-[14px] leading-[1.45] text-ink"><span class="font-semibold">Outcome: </span>{p.outcome}</p>
+  {
+    p.liveUrl && (
+      <a href={p.liveUrl} target="_blank" rel="noopener" class="inline-flex min-h-11 items-center self-start text-[13px] font-semibold text-primary-dark underline">
+        Visit the live project<span class="sr-only">: {p.name} (opens in a new tab)</span>
+      </a>
+    )
+  }
+</article>

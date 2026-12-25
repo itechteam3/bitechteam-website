@@ -1,7 +1,7 @@
 ---
 // Card with an image area on top (case studies, templates, team, articles).
 // Until an approved image exists the area is a tinted box with a short label;
-// the card's Placeholder lists the image as needed.
+// the card lists the image as needed in its own text.
 interface Props {
   /** Small blue label in the empty image area. */
   media?: string;
@@ -20,20 +20,23 @@ const Tag = href ? "a" : "div";
 <Tag
   href={href}
   class:list={[
-    "flex flex-col gap-[10px] rounded-card border border-[#E3E8F1] bg-white p-4 lg:p-[18px]",
+    "flex flex-col gap-[10px] rounded-card border border-line bg-white p-4 lg:p-[18px]",
     href && "lift hover:border-primary/50",
     className,
   ]}
 >
   {
     image ? (
-      <img src={image.src} alt={image.alt} width={image.width} height={image.height} loading="lazy" class:list={["w-full rounded-[9px] object-cover", mediaHeight === "lg" ? "h-[132px]" : "h-[116px] lg:h-[88px]"]} />
+      <span class="zoom-frame block rounded-[9px]">
+        <img src={image.src} alt={image.alt} width={image.width} height={image.height} loading="lazy" class:list={["zoom-img w-full object-cover", mediaHeight === "lg" ? "h-[132px]" : "h-[116px] lg:h-[88px]"]} />
+      </span>
     ) : (
       <div aria-hidden="true" class:list={["flex items-center rounded-[9px] bg-primary-soft px-[10px]", mediaHeight === "lg" ? "h-[132px]" : "h-[116px] lg:h-[88px]"]}>
         <span class="text-[9px] leading-[11px] font-semibold text-primary uppercase">{media}</span>
       </div>
     )
   }
+  {href && <span class="shine" aria-hidden="true"></span>}
   {tag && <p class="text-[10px] leading-3 font-bold text-primary uppercase lg:text-[9px] lg:leading-[11px]">{tag}</p>}
   <slot />
 </Tag>

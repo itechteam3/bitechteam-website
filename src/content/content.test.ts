@@ -35,8 +35,9 @@ describe("site copy", () => {
     for (const s of all) expect(s, s).not.toMatch(/BiManage a BiTechTeam/);
   });
 
-  it("keeps one company one-liner, shown as a placeholder until chosen", () => {
-    expect(site.SITE_TAGLINE.startsWith("[")).toBe(true);
+  it("has one final company one-liner under 12 words", () => {
+    expect(site.SITE_TAGLINE.startsWith("[")).toBe(false);
+    expect(site.SITE_TAGLINE.split(/\s+/).length).toBeLessThan(12);
   });
 
   it("keeps the blog out of navigation while it is hidden", () => {
@@ -62,11 +63,11 @@ describe("services and packages", () => {
     for (const s of services.SERVICE_LINES) expect(site.SEO[`/services/${s.slug}`], s.slug).toBeDefined();
   });
 
-  it("sends package requests to the quote enquiry and keeps package details as placeholders", () => {
+  it("sends package requests to the quote enquiry and never shows a price", () => {
     for (const p of services.PACKAGES) {
       expect(services.PACKAGE_REQUEST(p.slug)).toBe(`/contact?type=quote&package=${p.slug}`);
-      expect(p.details.placeholder).toMatch(/naira/);
-      expect(p.details.placeholder).not.toMatch(/USD|\$/);
+      expect(p.details).toMatch(/naira are confirmed with you/);
+      expect(p.details).not.toMatch(/USD|\$|₦\s?\d/);
     }
   });
 
@@ -129,8 +130,14 @@ describe("company pages", () => {
 
   it("shows one contact email and only real social accounts", () => {
     expect(site.CONTACT_EMAIL).toBe("bitechteamlimited@gmail.com");
-    expect(site.SOCIAL_LINKS.map((l) => l.href)).toEqual(["https://www.instagram.com/itechte4m/"]);
-    for (const s of all) for (const m of s.match(/[\w.+-]+@[\w-]+\.[\w.]+/g) ?? []) expect(m).toBe(site.CONTACT_EMAIL);
+    expect(site.SOCIAL_LINKS.map((l) => [l.label, l.href])).toEqual([
+      ["LinkedIn", "https://www.linkedin.com/company/bitechteam-limited/"],
+      ["X", "https://x.com/bitechteam_"],
+      ["Instagram", "https://www.instagram.com/bitechteam"],
+      ["Facebook", "https://www.facebook.com/bitechteam"],
+      ["TikTok", "https://www.tiktok.com/@bitechteam"],
+    ]);
+    for (const s of all) for (const m of s.match(/[\w.+-]+@[\w-]+\.[\w.]+/g) ?? []) expect(m.replace(/\.$/, "")).toBe(site.CONTACT_EMAIL);
   });
 
   it("shows the no-open-roles state by default", () => {

@@ -37,13 +37,13 @@ const headingId = `${id}-title`;
     <h2
       id={headingId}
       class:list={[
-        "font-bold tracking-[-0.01em] text-ink",
+        "heading-fx font-bold tracking-[-0.01em] text-ink",
         size === "lg" && "text-[20px] leading-[24px] lg:text-[28px] lg:leading-[34px]",
         size === "md" && "text-[20px] leading-[24px] lg:text-[25px] lg:leading-[30px]",
         size === "plain" && "text-[21px] leading-[25px] lg:text-[24px] lg:leading-[29px]",
       ]}
     >
-      <T v={heading} />
+      <T v={heading} words />
     </h2>
     {lead && <p class:list={["max-w-[1000px] text-[14px] leading-[1.45] text-muted", size === "lg" ? "lg:text-[14px]" : "lg:text-[13px]"]}><T v={lead} /></p>}
     <slot />

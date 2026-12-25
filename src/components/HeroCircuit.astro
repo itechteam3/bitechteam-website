@@ -1,0 +1,33 @@
+---
+// Home hero tech backdrop: faint circuit traces (static SVG, stretched to the
+// hero), data pulses travelling along the straight runs and softly pulsing
+// nodes. The pulses and nodes are small HTML layers animated with transform
+// and opacity only, so they run on the compositor (no per-frame SVG repaint).
+// Brand family only; decorative; paused off-screen ([data-loop]); with
+// reduced motion only the static traces show.
+const VB = { w: 1200, h: 800 };
+const traces = [
+  "M0 140 H260 L320 200 H560 L600 160 H860",
+  "M1200 90 H980 L930 140 H760 L720 100 H560",
+  "M0 520 H180 L240 460 H420 L470 510 H700 L760 450 H1000 L1040 490 H1200",
+  "M140 800 V660 L200 600 H380",
+  "M1060 800 V700 L1000 640 H860 L820 600 H640",
+  "M620 0 V80 L680 140 V260 L640 300 V380",
+  "M900 260 H1080 L1130 310 V420",
+];
+// Straight horizontal runs the pulses travel along: [x1, x2, y].
+const runs: [number, number, number][] = [
+  [0, 260, 140], [320, 560, 200], [600, 860, 160], [980, 1200, 90], [760, 930, 140],
+  [0, 180, 520], [240, 420, 460], [470, 700, 510], [760, 1000, 450], [200, 380, 600], [640, 820, 600], [900, 1080, 260],
+];
+const nodes: [number, number][] = [[320, 200], [600, 160], [930, 140], [240, 460], [700, 510], [1000, 450], [200, 600], [1000, 640], [680, 140], [1080, 260]];
+const pct = (v: number, of: number) => `${((v / of) * 100).toFixed(3)}%`;
+---
+
+<div class="hero-circuit" aria-hidden="true" data-loop>
+  <svg class="circuit-traces" viewBox={`0 0 ${VB.w} ${VB.h}`} preserveAspectRatio="none" fill="none">
+    {traces.map((d) => <path d={d} vector-effect="non-scaling-stroke" />)}
+  </svg>
+  {runs.map(([x1, x2, y], i) => <span class="circuit-pulse" style={`left:${pct(x1, VB.w)};top:${pct(y, VB.h)};width:${pct(x2 - x1, VB.w)};--i:${i}`}></span>)}
+  {nodes.map(([x, y], i) => <span class="circuit-node" style={`left:${pct(x, VB.w)};top:${pct(y, VB.h)};--i:${i}`}></span>)}
+</div>

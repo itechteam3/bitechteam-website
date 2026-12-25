@@ -32,6 +32,18 @@ export const spotlight = {
   primary: { label: "Explore BiManage", href: "/products/bimanage" },
 };
 
+export const why: Section & { cards: Card[] } = {
+  eyebrow: "Why BiTechTeam",
+  heading: "One team for the technology and the business side.",
+  lead: "Practical reasons businesses start with us.",
+  cards: [
+    { title: "Tech and business, together", body: "Software, web, marketing, data and business setup support from one team." },
+    { title: "Clear scope first", body: "Deliverables and pricing are agreed with you before any work begins." },
+    { title: "We build our own product", body: "BiManage, our business management platform, keeps us close to real business needs." },
+    { title: "A registered company", body: "BiTechTeam Limited is registered with the Corporate Affairs Commission (CAC)." },
+  ],
+};
+
 export const delivery: Section & { cards: Card[] } = {
   eyebrow: "How support works",
   heading: "Clear ownership and handover.",
@@ -43,20 +55,6 @@ export const delivery: Section & { cards: Card[] } = {
     { title: "Our team delivers", body: "Agreed digital work with clear ownership." },
     { title: "Partner support", body: "Domain, hosting and CAC are coordinated through partners." },
     { title: "One enquiry route", body: { phone: "The team confirms the next step.", desktop: "The team reviews requests and confirms next steps." } },
-  ],
-};
-
-export const work: Section & { items: Needed[] } = {
-  eyebrow: "Selected work",
-  heading: { phone: "Approved work, clearly presented.", desktop: "Good work should speak for itself." },
-  lead: {
-    phone: "Projects, templates and case studies will appear once evidence and client permission are confirmed.",
-    desktop: "Approved projects, website templates and case studies will appear here once client permission and evidence are confirmed.",
-  },
-  items: [
-    { placeholder: "Case study 01: approved project name, short summary and verified outcome (with client permission)" },
-    { placeholder: "Case study 02: approved project name, short summary and verified outcome (with client permission)" },
-    { placeholder: "Website templates: approved template previews and live links" },
   ],
 };
 

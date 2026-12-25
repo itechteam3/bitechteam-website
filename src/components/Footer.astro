@@ -1,7 +1,7 @@
 ---
-import { CONTACT_EMAIL, ENQUIRY_HREF, ENQUIRY_LABEL, FOOTER, SITE_NAME, SOCIAL_LINKS } from "../config/site";
+import { LOCATION, CAC_LINE, CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_TEL, ENQUIRY_HREF, ENQUIRY_LABEL, FOOTER, SITE_NAME, BRAND_SLOGAN, WHATSAPP_URL } from "../config/site";
 import Logo from "./Logo.astro";
-import Tagline from "./Tagline.astro";
+import SocialLinks from "./SocialLinks.astro";
 
 const year = new Date().getFullYear();
 const copyright = `© ${year} ${SITE_NAME}. All rights reserved.`;
@@ -9,48 +9,43 @@ const company = FOOTER.explore;
 const legal = FOOTER.resources;
 ---
 
-<footer class="on-dark bg-[linear-gradient(180deg,#9EC7FF_0%,#337AFA_22%,#054DEB_100%)] text-white">
+<footer class="on-dark bg-brand-darkest text-white">
   <!-- Desktop (1024px and up) -->
   <div class="container-site hidden pt-[78px] pb-[29px] lg:block">
-    <div class="grid grid-cols-[190px_150px_235px_150px_1fr] xl:grid-cols-[256px_220px_295px_245px_1fr]">
+    <div data-stagger-items class="grid grid-cols-[230px_140px_215px_140px_1fr] xl:grid-cols-[256px_220px_295px_245px_1fr]">
       <div class="pr-6">
         <a href="/" class="inline-block rounded-md" aria-label="BiTechTeam home"><Logo variant="footer" /></a>
-<ul class="mt-6 flex gap-2" aria-label="BiTechTeam on social media">
-          {
-            SOCIAL_LINKS.map((l) => (
-              <li>
-                <a href={l.href} rel="me noopener" target="_blank" aria-label={`${SITE_NAME} on ${l.label} (${l.handle}, opens in a new tab)`} class="flex size-11 items-center justify-center rounded-full bg-white/15 hover:bg-white/25">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4.2"></circle><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"></circle></svg>
-                </a>
-              </li>
-            ))
-          }
-        </ul>
+        <p class="mt-4 max-w-[220px] font-display text-[13px] leading-[1.45] text-on-dark">{BRAND_SLOGAN}</p>
+<SocialLinks tone="dark" compact class="mt-6" />
       </div>
       <nav aria-labelledby="f-explore">
         <h2 id="f-explore" class="font-display text-[13px] leading-5 font-semibold">EXPLORE</h2>
         <ul class="mt-[10px]">
-          {company.map((l) => <li><a class="text-[13px] leading-[21px] hover:underline" href={l.href}>{l.label}</a></li>)}
+          {company.map((l) => <li><a class="link-sweep text-[13px] leading-[21px] text-on-dark-accent" href={l.href}>{l.label}</a></li>)}
         </ul>
       </nav>
       <nav aria-labelledby="f-services">
         <h2 id="f-services" class="font-display text-[13px] leading-5 font-semibold">WHAT WE DO</h2>
         <ul class="mt-[10px]">
-          {FOOTER.services.map((l) => <li><a class="text-[13px] leading-[21px] hover:underline" href={l.href}>{l.label}</a></li>)}
+          {FOOTER.services.map((l) => <li><a class="link-sweep text-[13px] leading-[21px] text-on-dark-accent" href={l.href}>{l.label}</a></li>)}
         </ul>
       </nav>
       <nav aria-labelledby="f-resources">
         <h2 id="f-resources" class="font-display text-[13px] leading-5 font-semibold">RESOURCES</h2>
         <ul class="mt-[10px]">
-          {legal.map((l) => <li><a class="text-[13px] leading-[21px] hover:underline" href={l.href}>{l.label}</a></li>)}
+          {legal.map((l) => <li><a class="link-sweep text-[13px] leading-[21px] text-on-dark-accent" href={l.href}>{l.label}</a></li>)}
         </ul>
       </nav>
       <div class="flex flex-col">
         <h2 class="font-display text-[13px] leading-5 font-semibold">{FOOTER.contactHeading}</h2>
-        <p class="mt-[10px] max-w-[290px] text-[13px] leading-[21px]">{FOOTER.contactCopy}</p>
-        <a href={ENQUIRY_HREF} class="mt-1 text-[13px] leading-[21px] font-semibold underline underline-offset-4">{ENQUIRY_LABEL} →</a>
-        <a href={`mailto:${CONTACT_EMAIL}`} class="mt-1 text-[13px] leading-[21px] hover:underline">{CONTACT_EMAIL}</a>
+        <p class="mt-[10px] max-w-[290px] text-[13px] leading-[21px] text-on-dark">{FOOTER.contactCopy}</p>
+        <a href={ENQUIRY_HREF} class="mt-1 self-start text-[13px] leading-[21px] font-semibold text-on-dark-accent underline underline-offset-4">{ENQUIRY_LABEL} →</a>
+        <a href={`mailto:${CONTACT_EMAIL}`} class="link-sweep mt-1 self-start text-[13px] leading-[21px] text-on-dark-accent">{CONTACT_EMAIL}</a>
+        <a href={CONTACT_PHONE_TEL} class="link-sweep mt-1 self-start text-[13px] leading-[21px] text-on-dark-accent">{CONTACT_PHONE}</a>
+        <p class="mt-1 text-[13px] leading-[21px] text-on-dark">{LOCATION}</p>
+        <a href={WHATSAPP_URL} target="_blank" rel="noopener" aria-label="Chat on WhatsApp (opens in a new tab)" class="link-sweep mt-1 self-start text-[13px] leading-[21px] text-on-dark-accent">Chat on WhatsApp</a>
         <p class="mt-auto pt-10 text-[11px] leading-[19px]">{copyright}</p>
+        <p class="text-[11px] leading-[19px]">{CAC_LINE}</p>
       </div>
     </div>
   </div>
@@ -58,44 +53,40 @@ const legal = FOOTER.resources;
   <!-- Phone and tablet (below 1024px) -->
   <div class="container-site pt-[35px] pb-[30px] lg:hidden">
     <a href="/" class="inline-flex min-h-11 items-center rounded-md" aria-label="BiTechTeam home"><Logo variant="footer-phone" /></a>
-    <Tagline dark class="mt-4 !p-3 !text-[13px]" />
-    <div class="mt-8 grid grid-cols-2 gap-x-4 gap-y-6 md:grid-cols-3">
+    <p class="mt-4 font-display text-[13px] leading-[1.45] text-on-dark">{BRAND_SLOGAN}</p>
+    <div data-stagger-items class="mt-8 grid grid-cols-2 gap-x-4 gap-y-6 md:grid-cols-3">
       <nav aria-labelledby="fp-services">
         <h2 id="fp-services" class="text-[13px] leading-4 font-semibold">Services</h2>
         <ul class="mt-1">
-          {FOOTER.services.map((l) => <li><a class="flex min-h-11 items-center text-[14px] leading-[18px]" href={l.href}>{l.label}</a></li>)}
+          {FOOTER.services.map((l) => <li><a class="flex min-h-11 items-center text-[14px] leading-[18px] text-on-dark-accent" href={l.href}>{l.label}</a></li>)}
         </ul>
       </nav>
       <nav aria-labelledby="fp-company">
         <h2 id="fp-company" class="text-[13px] leading-4 font-semibold">Company</h2>
         <ul class="mt-1">
-          {company.map((l) => <li><a class="flex min-h-11 items-center text-[14px] leading-[18px]" href={l.href}>{l.label}</a></li>)}
+          {company.map((l) => <li><a class="flex min-h-11 items-center text-[14px] leading-[18px] text-on-dark-accent" href={l.href}>{l.label}</a></li>)}
         </ul>
       </nav>
       <nav aria-labelledby="fp-legal">
         <h2 id="fp-legal" class="text-[13px] leading-4 font-semibold">Legal</h2>
         <ul class="mt-1">
-          {legal.filter((l) => l.label !== "Careers").map((l) => <li><a class="flex min-h-11 items-center text-[14px] leading-[18px]" href={l.href}>{l.label}</a></li>)}
+          {legal.filter((l) => l.label !== "Careers").map((l) => <li><a class="flex min-h-11 items-center text-[14px] leading-[18px] text-on-dark-accent" href={l.href}>{l.label}</a></li>)}
         </ul>
       </nav>
     </div>
     <p class="mt-8 text-[14px] leading-5 font-medium">{FOOTER.contactHeading}</p>
-    <a href={ENQUIRY_HREF} class="mt-4 flex h-12 items-center justify-center rounded-lg bg-sky text-[13px] leading-4 font-semibold text-sky-ink">
+    <a href={ENQUIRY_HREF} class="btn-on-dark mt-4 flex h-12 items-center justify-center rounded-lg text-[13px] leading-4 font-semibold">
       {ENQUIRY_LABEL} →
     </a>
-    <a href={`mailto:${CONTACT_EMAIL}`} class="mt-2 flex min-h-11 items-center justify-center text-[14px] leading-[18px] underline underline-offset-4">{CONTACT_EMAIL}</a>
-<ul class="mt-6 flex gap-2" aria-label="BiTechTeam on social media">
-      {
-        SOCIAL_LINKS.map((l) => (
-          <li>
-            <a href={l.href} rel="me noopener" target="_blank" aria-label={`${SITE_NAME} on ${l.label} (${l.handle}, opens in a new tab)`} class="flex size-11 items-center justify-center rounded-full bg-white/15 hover:bg-white/25">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4.2"></circle><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"></circle></svg>
-            </a>
-          </li>
-        ))
-      }
-    </ul>
-    <hr class="mt-6 border-white" />
+    <a href={`mailto:${CONTACT_EMAIL}`} class="mt-2 flex min-h-11 items-center justify-center text-[14px] leading-[18px] text-on-dark-accent underline underline-offset-4">{CONTACT_EMAIL}</a>
+    <div class="flex flex-wrap justify-center gap-x-6">
+      <a href={CONTACT_PHONE_TEL} class="flex min-h-11 items-center text-[14px] leading-[18px] text-on-dark-accent underline underline-offset-4">{CONTACT_PHONE}</a>
+      <p class="flex min-h-11 items-center text-[14px] leading-[18px] text-on-dark">{LOCATION}</p>
+      <a href={WHATSAPP_URL} target="_blank" rel="noopener" aria-label="Chat on WhatsApp (opens in a new tab)" class="flex min-h-11 items-center text-[14px] leading-[18px] text-on-dark-accent underline underline-offset-4">Chat on WhatsApp</a>
+    </div>
+<SocialLinks tone="dark" class="mt-6" />
+    <hr class="mt-6 border-divider-dark" />
     <p class="mt-[18px] text-[12px] leading-4">{copyright}</p>
+    <p class="mt-2 text-[12px] leading-4">{CAC_LINE}</p>
   </div>
 </footer>

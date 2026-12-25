@@ -1,38 +1,27 @@
 ---
-// BiTechTeam logo lockup: monogram + wordmark (Poppins 600) + logo tagline.
-import { LOGO_TAGLINE, SITE_NAME } from "../config/site";
+// The real BiTechTeam logo: the original stacked lockup (mark, white
+// "BiTechTeam" wordmark and tagline) from the current site, on a transparent
+// background. There is no SVG and no dark-text version, so it may only sit on
+// dark backgrounds (header, phone menu, footer). WebP with a PNG fallback,
+// 1x/2x via srcset; width/height keep the 979:760 proportions (no layout shift).
+import { SITE_NAME } from "../config/site";
 
 interface Props {
-  /** header: blue mark, desktop sizes. footer: white mark. tile: mark only (phone header). */
+  /** header: desktop header. tile: phone header. footer / footer-phone: footer. */
   variant?: "header" | "footer" | "footer-phone" | "tile";
   class?: string;
 }
 const { variant = "header", class: className } = Astro.props;
-const white = variant === "footer" || variant === "footer-phone";
-const mark = white ? "/images/monogram-white.png" : "/images/monogram-blue.png";
+const WIDTHS = [100, 136, 160, 200, 256, 320] as const;
+const RATIO = 760 / 979;
+/** Rendered width in CSS px for each variant. */
+const width = { header: 92, tile: 64, footer: 150, "footer-phone": 118 }[variant];
+const height = Math.round(width * RATIO);
+const set = (ext: string) => WIDTHS.map((w) => `/images/logo/bitechteam-logo-${w}.${ext} ${w}w`).join(", ");
+const sizes = `${width}px`;
 ---
 
-{
-  variant === "tile" ? (
-    <span class:list={["flex size-[50px] items-center justify-center", className]}>
-      <img src={mark} alt="" width="34" height="36" class="h-[36px] w-auto" />
-      <span class="sr-only">{SITE_NAME}</span>
-    </span>
-  ) : variant === "footer-phone" ? (
-    <span class:list={["flex items-center gap-2", className]}>
-      <img src={mark} alt="" width="28" height="30" class="h-[30px] w-auto" />
-      <span class="flex flex-col">
-        <span class="font-display text-[13px] leading-5 font-semibold text-white">{SITE_NAME}</span>
-        <span class="font-display text-[10px] leading-3 text-white/90">{LOGO_TAGLINE}</span>
-      </span>
-    </span>
-  ) : (
-    <span class:list={["flex items-center gap-[5px]", className]}>
-      <img src={mark} alt="" width="47" height="50" class="h-[47px] w-auto" />
-      <span class="flex flex-col">
-        <span class="font-display text-[19.2px] leading-[29px] font-semibold text-white">{SITE_NAME}</span>
-        <span class="-mt-[3px] font-display text-[7px] leading-[9px] text-white/90">{LOGO_TAGLINE}</span>
-      </span>
-    </span>
-  )
-}
+<picture class:list={["logo-in block shrink-0", className]}>
+  <source type="image/webp" srcset={set("webp")} sizes={sizes} />
+  <img src="/images/logo/bitechteam-logo-200.png" srcset={set("png")} sizes={sizes} width={width} height={height} alt={SITE_NAME} decoding="async" class="block" style={`width:${width}px;height:${height}px`} />
+</picture>

@@ -1,4 +1,6 @@
 ---
+import ProjectCard from "../../components/ProjectCard.astro";
+import { projectsForService } from "../../content/work";
 // Service detail template (Figma "Sitemap / Service detail", Software & Web).
 // All five service lines are built from it; see src/content/services.ts.
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
@@ -7,7 +9,6 @@ import EndCta from "../../components/EndCta.astro";
 import InfoCard from "../../components/InfoCard.astro";
 import PageHero from "../../components/PageHero.astro";
 import PageSection from "../../components/PageSection.astro";
-import Placeholder from "../../components/Placeholder.astro";
 import { ENQUIRY_SERVICE, SERVICE_LINES, type ServiceLine } from "../../content/services";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { breadcrumbs } from "../../lib/seo/jsonld";
@@ -20,6 +21,7 @@ interface Props {
   s: ServiceLine;
 }
 const { s } = Astro.props as Props;
+const related = projectsForService(Astro.params.slug ?? "");
 const path = `/services/${s.slug}`;
 const crumbs = [
   { label: "Home", href: "/" },
@@ -40,24 +42,26 @@ const cols = (n: number) => (n >= 4 ? 4 : n === 2 ? 2 : 3) as 2 | 3 | 4;
     <div class="mt-8 flex flex-col lg:mt-[34px]">
       <PageSection id="outcomes" tint {...s.outcomes}>
         {s.outcomes.cards.length > 0 && <CardGrid cards={s.outcomes.cards} cols={cols(s.outcomes.cards.length)} />}
-        {s.outcomes.placeholder && <Placeholder label={s.outcomes.placeholder} />}
       </PageSection>
 
       <PageSection {...s.scope} id="deliverables">
         <CardGrid cards={s.scope.cards} cols={cols(s.scope.cards.length)} />
-        {s.scope.placeholder && <Placeholder label={s.scope.placeholder} />}
       </PageSection>
 
       <PageSection id="process" tint {...s.process}>
         <CardGrid cards={s.process.cards} cols={cols(s.process.cards.length)} ordered />
       </PageSection>
 
-      <PageSection id="work" {...s.work}>
-        <ul class="grid gap-[9px] md:grid-cols-2 lg:gap-3">
-          <li class="flex"><Placeholder label={s.work.caseStudy} class="w-full" /></li>
-          <li class="flex"><InfoCard card={s.work.related} class="w-full" /></li>
-        </ul>
-      </PageSection>
+      {
+        related.length > 0 && (
+          <PageSection id="work" {...s.work}>
+            <ul class="grid gap-[9px] md:grid-cols-2 lg:grid-cols-3 lg:gap-3">
+              {related.map((p) => <li class="flex"><ProjectCard project={p} class="w-full" /></li>)}
+              <li class="flex"><InfoCard card={s.work.related} class="w-full" /></li>
+            </ul>
+          </PageSection>
+        )
+      }
 
       <PageSection id="questions" tint {...s.faq}>
         <CardGrid cards={s.faq.cards} />

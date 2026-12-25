@@ -1,6 +1,7 @@
 // The enquiry endpoint's logic, written against injected dependencies so it can
 // be tested without MongoDB, Resend or Cloudflare. api/enquiry.ts wires in the
 // real ones. Imports use ".js" so the Vercel Node build (native ESM) resolves them.
+import { COLOR } from "../../styles/tokens.js";
 import {
   BUDGETS,
   BUSINESS_CATEGORIES,
@@ -116,8 +117,8 @@ function summaryRows(e: Enquiry): [string, string][] {
 }
 
 const htmlTable = (rows: [string, string][]) =>
-  `<table cellpadding="6" style="border-collapse:collapse;font:14px/1.5 Arial,sans-serif;color:#0f1f38">${rows
-    .map(([k, v]) => `<tr><th align="left" valign="top" style="color:#5c6b80;white-space:nowrap">${escapeHtml(k)}</th><td style="white-space:pre-wrap">${escapeHtml(v)}</td></tr>`)
+  `<table cellpadding="6" style="border-collapse:collapse;font:14px/1.5 Arial,sans-serif;color:${COLOR.ink}">${rows
+    .map(([k, v]) => `<tr><th align="left" valign="top" style="color:${COLOR.muted};white-space:nowrap">${escapeHtml(k)}</th><td style="white-space:pre-wrap">${escapeHtml(v)}</td></tr>`)
     .join("")}</table>`;
 
 const textTable = (rows: [string, string][]) => rows.map(([k, v]) => `${k}: ${v}`).join("\n");
@@ -142,7 +143,7 @@ export function autoReply(e: Enquiry, env: Env): Email {
     to: e.email,
     replyTo: CONTACT_EMAIL,
     subject: "We received your enquiry | BiTechTeam",
-    html: `<div style="font:14px/1.5 Arial,sans-serif;color:#0f1f38"><p>Hi ${escapeHtml(first)},</p><p>Thanks for contacting BiTechTeam. The BiTechTeam team has received your enquiry and will reply to this email address. If you need to add anything, just reply to this email.</p><p>Here is a copy of what you sent:</p>${htmlTable(rows)}<p>The BiTechTeam team</p></div>`,
+    html: `<div style="font:14px/1.5 Arial,sans-serif;color:${COLOR.ink}"><p>Hi ${escapeHtml(first)},</p><p>Thanks for contacting BiTechTeam. The BiTechTeam team has received your enquiry and will reply to this email address. If you need to add anything, just reply to this email.</p><p>Here is a copy of what you sent:</p>${htmlTable(rows)}<p>The BiTechTeam team</p></div>`,
     text: `Hi ${first},\n\nThanks for contacting BiTechTeam. The BiTechTeam team has received your enquiry and will reply to this email address. If you need to add anything, just reply to this email.\n\nHere is a copy of what you sent:\n\n${textTable(rows)}\n\nThe BiTechTeam team`,
   };
 }
@@ -274,6 +275,6 @@ export function toResponse(req: Request, result: Result): Response {
   if (result.status === 200) return new Response(null, { status: 303, headers: { ...headers, location: "/contact/thanks" } });
   const b = result.body;
   const list = b.errors.length ? `<ul>${b.errors.map((e) => `<li>${escapeHtml(e.message)}</li>`).join("")}</ul>` : "";
-  const html = `<!doctype html><html lang="en-NG"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Your enquiry was not sent | BiTechTeam</title><style>body{font:16px/1.5 system-ui,sans-serif;color:#0f1f38;max-width:640px;margin:40px auto;padding:0 16px}a{color:#145ce8;font-weight:600}</style></head><body><h1>Your enquiry was not sent yet</h1><p>${escapeHtml(b.message)}</p>${list}<p><a href="javascript:history.back()">Go back to the form</a> (your answers are kept) or email us at <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.</p></body></html>`;
+  const html = `<!doctype html><html lang="en-NG"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Your enquiry was not sent | BiTechTeam</title><style>body{font:16px/1.5 system-ui,sans-serif;color:${COLOR.ink};max-width:640px;margin:40px auto;padding:0 16px}a{color:${COLOR.brand};font-weight:600}</style></head><body><h1>Your enquiry was not sent yet</h1><p>${escapeHtml(b.message)}</p>${list}<p><a href="javascript:history.back()">Go back to the form</a> (your answers are kept) or email us at <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.</p></body></html>`;
   return new Response(html, { status: result.status, headers: { ...headers, "content-type": "text/html; charset=utf-8" } });
 }
