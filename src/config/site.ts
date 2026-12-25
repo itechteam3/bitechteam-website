@@ -13,8 +13,6 @@ export const SITE_LANG = "en-NG";
  */
 export const SITE_TAGLINE = "[Company one-liner: Samuel to choose]";
 
-/** The tagline inside the logo lockup (part of the existing logo artwork). */
-export const LOGO_TAGLINE = "Driven by Innovation. Built for Growth.";
 
 /** Live BiManage product. "Visit BiManage" goes here. */
 export const BIMANAGE_URL = "https://bimanage-frontend.vercel.app";

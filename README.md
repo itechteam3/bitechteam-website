@@ -47,7 +47,7 @@ src/
                         lines), start-a-business, packages, work, about, careers/
                         (index + [slug] per open role), faq, privacy, terms, blog/, 404
   styles/global.css     Tailwind import, fonts, design tokens (@theme)
-public/                 favicon (from the current site), logo marks, illustrations
+public/                 favicon + app icons and the logo lockup (from the current site), illustrations
 scripts/
   check-layout.mjs      headless Chrome/Edge layout check
   placeholders-report.mjs
