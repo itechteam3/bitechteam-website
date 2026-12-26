@@ -70,7 +70,7 @@ const legal = FOOTER.resources;
       <nav aria-labelledby="fp-legal">
         <h2 id="fp-legal" class="text-[13px] leading-4 font-semibold">Legal</h2>
         <ul class="mt-1">
-          {legal.filter((l) => l.label !== "Careers").map((l) => <li><a class="flex min-h-11 items-center text-[14px] leading-[18px] text-on-dark-accent" href={l.href}>{l.label}</a></li>)}
+          {legal.map((l) => <li><a class="flex min-h-11 items-center text-[14px] leading-[18px] text-on-dark-accent" href={l.href}>{l.label}</a></li>)}
         </ul>
       </nav>
     </div>

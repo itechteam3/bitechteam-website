@@ -1,0 +1,22 @@
+---
+// After a review is sent without JavaScript (with JS the form shows this in place).
+import Arrow from "../../components/Arrow.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+---
+
+<BaseLayout page="/review/thanks" noindex>
+  <div class="container-site flex flex-col pt-5 pb-12 max-md:!px-4 lg:pt-[38px] lg:pb-[100px]">
+    <section aria-labelledby="page-title" class="on-dark rounded-[18px] bg-brand-deep px-[22px] py-9 text-white lg:rounded-[22px] lg:px-[52px] lg:py-16">
+      <p class="text-[9px] leading-[11px] font-bold tracking-[0.02em] text-on-dark-accent uppercase lg:text-[10px] lg:leading-3">Review sent</p>
+      <h1 id="page-title" class="mt-3 text-[28px] leading-[34px] font-bold tracking-[-0.01em] lg:mt-[18px] lg:text-[42px] lg:leading-[51px]">Thanks — your review will appear once approved.</h1>
+      <p data-photo-note hidden class="mt-3 max-w-[760px] text-[15px] leading-[1.5] text-on-dark">Your review was sent, but photo uploads aren't available right now, so it was saved without the photo.</p>
+      <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap lg:mt-8">
+        <a href="/" class="btn-on-dark flex h-11 items-center gap-2 rounded-lg px-4 text-[13px] leading-4 font-semibold sm:w-[200px]">Home <Arrow /></a>
+        <a href="/services" class="btn-on-dark flex h-11 items-center gap-2 rounded-lg px-4 text-[13px] leading-4 font-semibold sm:w-[200px]">Services <Arrow /></a>
+      </div>
+    </section>
+  </div>
+  <script>
+    if (new URLSearchParams(location.search).get("photo") === "skipped") document.querySelector<HTMLElement>("[data-photo-note]")?.removeAttribute("hidden");
+  </script>
+</BaseLayout>

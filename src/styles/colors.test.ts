@@ -5,7 +5,7 @@
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { COLOR, EMAIL_COLOR } from "./tokens";
+import { COLOR, EMAIL_COLOR, EMAIL_COLOR_HOVER } from "./tokens";
 
 const globalCss = readFileSync("src/styles/global.css", "utf8");
 const themeBlock = globalCss.slice(globalCss.indexOf("@theme {"), globalCss.indexOf("@layer base"));
@@ -44,6 +44,7 @@ describe("colours live in one place", () => {
   });
   it("the literal mirror matches the theme", () => {
     expect(COLOR.brand).toBe(hex("brand"));
+    expect(EMAIL_COLOR_HOVER.toLowerCase()).toBe(hex("brand-hover"));
     expect(COLOR.brandDeep).toBe(hex("brand-deep"));
     expect(COLOR.ink).toBe(hex("ink"));
     expect(COLOR.muted).toBe(hex("muted"));

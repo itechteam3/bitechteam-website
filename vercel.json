@@ -356,5 +356,35 @@
       "destination": "/",
       "statusCode": 301
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/admin",
+      "destination": "https://bitechteam-admin.onrender.com/admin"
+    },
+    {
+      "source": "/admin/:path*",
+      "destination": "https://bitechteam-admin.onrender.com/admin/:path*"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/admin/:path*",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/api/:path*",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    }
   ]
 }

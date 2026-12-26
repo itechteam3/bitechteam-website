@@ -7,7 +7,7 @@ import tailwindcss from "@tailwindcss/vite";
 // while it is hidden (it is not built then, but stay safe if it is half-enabled).
 import { blogVisible } from "./src/content/blog.ts";
 import { workVisible } from "./src/content/work.ts";
-const EXCLUDE = [/\/404\/?$/, /\/contact\/thanks\/?$/, ...(blogVisible() ? [] : [/\/blog(\/|$)/]), ...(workVisible() ? [] : [/\/work(\/|$)/])];
+const EXCLUDE = [/\/404\/?$/, /\/contact\/thanks\/?$/, /\/review\/thanks\/?$/, ...(blogVisible() ? [] : [/\/blog(\/|$)/]), ...(workVisible() ? [] : [/\/work(\/|$)/])];
 
 // Static site. Deployed on Vercel (framework preset: Astro, output: dist/).
 export default defineConfig({

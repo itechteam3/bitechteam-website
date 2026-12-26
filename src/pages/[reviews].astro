@@ -1,0 +1,47 @@
+---
+// /reviews: approved client reviews (status approved + consent), read from
+// the database at build time. Not built at all (404) while there are none.
+// File name: a one-path dynamic route so the page can be left out of the build.
+//
+// Structured data: none. Google treats reviews a business collects about
+// itself and shows on its own site as "self-serving": Review/AggregateRating
+// markup for the Organization (or its LocalBusiness) is not eligible for
+// review snippets, so it is deliberately left out.
+import Arrow from "../components/Arrow.astro";
+import PageHero from "../components/PageHero.astro";
+import ReviewCard from "../components/ReviewCard.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { PUBLISHED_REVIEWS, ratingSummary, reviewsVisible } from "../lib/reviews/published";
+
+export function getStaticPaths() {
+  return reviewsVisible(PUBLISHED_REVIEWS) ? [{ params: { reviews: "reviews" } }] : [];
+}
+
+const summary = ratingSummary(PUBLISHED_REVIEWS);
+---
+
+<BaseLayout page="/reviews">
+  <div class="container-site flex flex-col pt-5 pb-8 max-md:!px-4 lg:pt-[38px] lg:pb-[70px]">
+    <PageHero eyebrow="Reviews" title="What clients say" lead="Reviews from people BiTechTeam has worked with, published with their permission." actions={[{ label: "Leave a review", href: "/review" }]} />
+
+    <section aria-labelledby="all-reviews" class="mt-8 lg:mt-[34px]">
+      <div class="flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
+        <h2 id="all-reviews" class="text-[21px] leading-[25px] font-bold tracking-[-0.01em] text-ink lg:text-[24px] lg:leading-[29px]">
+          {PUBLISHED_REVIEWS.length === 1 ? "1 review" : `${PUBLISHED_REVIEWS.length} reviews`}
+        </h2>
+        {
+          summary && (
+            <p class="flex items-center gap-2 text-[14px] text-muted">
+              <span class="text-[22px] leading-none font-bold text-ink">{summary.average.toFixed(1)}</span>
+              <span>{`out of 5, from ${summary.count} reviews`}</span>
+            </p>
+          )
+        }
+      </div>
+      <ul class="mt-4 grid gap-3 md:grid-cols-2 lg:mt-6 lg:grid-cols-3 lg:gap-4">
+        {PUBLISHED_REVIEWS.map((r) => <li class="flex"><ReviewCard review={r} class="w-full" /></li>)}
+      </ul>
+      <a href="/review" class="mt-6 inline-flex min-h-11 items-center gap-2 text-[13px] font-semibold text-primary-dark underline">Worked with us? Leave a review <Arrow /></a>
+    </section>
+  </div>
+</BaseLayout>

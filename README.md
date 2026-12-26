@@ -190,6 +190,25 @@ deliver anything and answers with the friendly error. `npm test` covers
 validation, spam checks, Turnstile on and off, the rate limit, email escaping,
 the MongoDB failure path and the error shape with mocks.
 
+## Reviews ("Leave a review")
+
+- `/review` (linked from the footer and from `/reviews`, not in the main nav): name, company/role, service, 1–5 stars (a radio group: arrow keys and screen readers work), 20–1000 characters, optional JPG/PNG/WebP photo or logo up to 3 MB, and the required consent "I agree BiTechTeam may publish my name, company and review on its website". Honeypot, minimum fill time, 3 per IP per hour, Turnstile when the keys are set.
+- `api/review.ts` validates, uploads the photo to Cloudinary (`bitechteam/reviews`, re-encoded so EXIF/GPS metadata is stripped), saves to `bitechteam_site.reviews` with `status: "pending"` (plus consent text + time and a salted IP hash) and emails `ENQUIRY_TO` with **Approve** / **Reject** buttons. **Nothing is published automatically.** Without Cloudinary the review is kept and the photo is politely refused.
+- The buttons open `api/review-moderate?token=…`: an HMAC-signed link (review id, action, 7-day expiry, random id). The GET only shows a confirmation page (mail scanners follow links but don't submit forms); the POST approves/declines, records `moderatedBy: "email link"`, writes an `admin_audit` entry (same shape as the admin's audit log) and, on approve, calls the Vercel deploy hook (15 s debounce in `site_meta`). Each link works once, and only while the review is pending.
+- Approved reviews are read **at build time** (`src/lib/reviews/published.ts`, `MONGODB_URI`, 20 s timeout, none on error). Only `status: "approved"` **and** `consent: true` are shown. With none: no `/reviews` page (404), no Reviews links, no Home strip. The average rating shows from 3 reviews. Never add sample reviews to `src/content`.
+- Structured data: none for reviews. Google's review-snippet rules treat reviews a business shows about itself on its own site as self-serving, so `Review`/`AggregateRating` markup on the Organization is not eligible and is deliberately left out.
+- Local preview with fixtures (never in Vercel): `CONTENT_PREVIEW=/path/to/reviews.json npm run build` (a JSON array of review documents).
+- The admin (private repo `itechteam3/bitechteam-admin`) moderates the same documents. It is served at `/admin` through the rewrite in `vercel.json` to `https://bitechteam-admin.onrender.com/admin/…`: **confirm that URL after creating the Render service.**
+
+### Reviews: Vercel environment variables
+
+| Variable | Needed | What |
+| --- | --- | --- |
+| `REVIEW_TOKEN_SECRET` | yes | 32+ random characters; signs the Approve/Reject links |
+| `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` | for photos | Cloudinary account (Settings > API Keys) |
+| `VERCEL_DEPLOY_HOOK_URL` | yes | Project > Settings > Git > Deploy Hooks (branch `main`) |
+| `MONGODB_URI`, `RESEND_API_KEY`, `ENQUIRY_FROM`, `ENQUIRY_TO`, `ENQUIRY_IP_SALT`, `PUBLIC_SITE_URL`, Turnstile keys | already set for enquiries | `MONGODB_URI` must also be available to **builds** (it is by default for Production) |
+
 ## Search setup
 
 - Titles and descriptions per page live in `SEO` in `src/config/site.ts`

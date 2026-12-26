@@ -30,3 +30,6 @@ export const EMAIL_COLOR = {
   dLine: "#24384A",
   dBlock: "#0F2D40",
 } as const;
+
+/** Button hover on the moderation pages (theme brand-hover). */
+export const EMAIL_COLOR_HOVER = "#075985";
