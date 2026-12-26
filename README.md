@@ -255,11 +255,16 @@ Team (About), the five service lines (Services and each service page), FAQs and 
 2. `src/content/cms.ts` merges each section over the committed values in `src/content/*.ts`. A section that is missing or invalid uses the committed value (per section). Site rules always apply: Precious Adeniyi and Temilade Adeniran Oluwatoyin never appear in the team, careers hide the day after their closing date (Lagos time), "No open roles right now" shows when there are none, the five service pages keep their templates (only their words change).
 3. The admin runs on Render's free plan, which sleeps. The first request wakes it; failed requests are retried after 5, 10, 15, 20, 30 and 40 s (60 s timeout each) for up to ~2 minutes.
 
-Two kinds of build:
+When someone presses Publish, the admin calls the site's Vercel Deploy Hook (no Vercel API token). While that build runs, the feed says which publish is pending (`pendingPublish`). Every build follows the same rules. A failed build changes nothing: Vercel keeps the current deployment.
 
-- **Normal builds** (a push to `main`): if the feed can't be reached or is invalid, the build still succeeds with the committed content and prints `WARNING: CMS feed unavailable — built from committed content`.
-- **Publish builds**: when someone presses Publish, the admin creates a production deployment through the Vercel API with `CMS_BUILD_MODE=publish` and `CMS_PUBLISH_ID=<n>`. Those builds are **strict**: they fail (the live site stays as it was; the admin shows "Publish failed, site unchanged" and the reason) unless the feed answers with valid content and `publishId >= CMS_PUBLISH_ID`, so a stale feed can never ship.
+- **Feed answers with valid content**: build from it, unless a newer publish is pending (`publishId < pendingPublish.id`): then the build fails as stale.
+- **Feed answers but something is invalid**: fail if a publish is pending or the live site is already built from the CMS. Otherwise use the committed content for the bad sections, with a `WARNING`.
+- **Feed can't be reached (after ~2 min) or isn't configured**: the build can't see a pending publish, so it reads the live site's `content-version.json` (`PUBLIC_SITE_URL`, default `https://www.bitechteam.org`; 15 s, one retry). If the live site is built from the CMS (`source: "feed"`), or the check itself fails, the build fails. If the file is missing (404) or says `source: "code"` (the CMS isn't live yet), the build uses the committed content and prints `WARNING: CMS feed unavailable — built from committed content`.
 
-Vercel environment variables (Production): `CONTENT_API_URL=https://bitechteam-admin.onrender.com/admin/api/public/content` (straight to Render, not through the `/admin` rewrite) and `CONTENT_READ_TOKEN` (the same value as on the admin). Never set `CMS_BUILD_MODE` / `CMS_PUBLISH_ID` yourself: the admin sets them for its own builds and removes them again.
+Failure messages say why and end with "The live site was not changed." When a pending publish fails, the build also reports the reason to the admin (`POST …/build-report`, best effort), so the admin shows "Publish failed, site unchanged" with that reason straight away.
+
+Every build writes `public/content-version.json` (gitignored): `{ publishId, publishedAt, source: "feed" | "code", builtAt }`, served with `Cache-Control: no-store, max-age=0` (`vercel.json`). The admin reads it after a publish to confirm the new version is live.
+
+Vercel environment variables (Production): `CONTENT_API_URL=https://bitechteam-admin.onrender.com/admin/api/public/content` (straight to Render, not through the `/admin` rewrite) and `CONTENT_READ_TOKEN` (the same value as on the admin).
 
 The first publish after importing (admin: `npm run import-content`, then "Publish all changes") produces exactly today's pages: the feed built from the committed content gives a byte-identical `dist/`.
