@@ -32,11 +32,7 @@ const articles = await getHelpArticles();
                   ) : (
                     <div class="flex w-full flex-col gap-2 rounded-card border border-line bg-white p-4 lg:p-[18px]">
                       <h3 class="text-[16px] leading-[19px] font-semibold text-ink lg:text-[17px] lg:leading-[21px]">{f.q}</h3>
-                      {typeof f.a === "string" ? (
-                        <div class="cms-md text-[14px] leading-[1.45] text-muted lg:text-[13px]" set:html={markdownToHtml(f.a)} />
-                      ) : (
-                        <p class="text-[14px] leading-[1.45] text-muted lg:text-[13px]">{f.a.placeholder}</p>
-                      )}
+                      <div class="cms-md text-[14px] leading-[1.45] text-muted lg:text-[13px]" set:html={markdownToHtml(String(f.a))} />
                     </div>
                   )}
                 </li>

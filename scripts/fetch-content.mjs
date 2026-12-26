@@ -89,7 +89,11 @@ async function fetchOnce(url, token, fetchImpl, timeoutMs) {
   }
 }
 
-/** Wake the feed and retry with backoff for up to ~2 minutes. Returns { data } or { error }. */
+/**
+ * Wake the feed and retry with backoff for up to ~2 minutes. Returns { data } or { error }.
+ * @param {Record<string, any>} [opts]
+ * @returns {Promise<{ data?: any; error?: string }>}
+ */
 export async function fetchWithWake({ url, token, fetchImpl = fetch, sleep = (ms) => new Promise((r) => setTimeout(r, ms)), now = () => Date.now(), log = console.log, budgetMs = BUDGET_MS, timeoutMs = REQUEST_TIMEOUT_MS } = {}) {
   const start = now();
   let last = "not tried";
@@ -109,7 +113,11 @@ export async function fetchWithWake({ url, token, fetchImpl = fetch, sleep = (ms
   }
 }
 
-/** Validate each section on its own. Returns { sections, problems }. */
+/**
+ * Validate each section on its own.
+ * @param {any} data
+ * @returns {{ sections: Record<string, any>; problems: string[]; publishId: number | null; generatedAt?: string }}
+ */
 export function validateFeed(data) {
   const env = envelope.safeParse(data);
   if (!env.success) return { sections: {}, problems: [`not a version 1 content feed (${env.error.issues[0]?.path.join(".") || "root"}: ${env.error.issues[0]?.message})`], publishId: null };
@@ -126,6 +134,8 @@ export function validateFeed(data) {
 /**
  * Fetch, validate and decide. Returns { sections, publishId, mode, warnings }.
  * Throws CmsFeedError in publish mode when the content can't be trusted.
+ * @param {Record<string, any>} [opts]
+ * @returns {Promise<{ sections: Record<string, any>; publishId: number | null; mode: string; warnings: string[] }>}
  */
 export async function loadFeed({ env = process.env, log = console.log, warn = console.warn, ...deps } = {}) {
   const strict = env.CMS_BUILD_MODE === "publish";
@@ -152,7 +162,10 @@ export async function loadFeed({ env = process.env, log = console.log, warn = co
   return { sections: v.sections, publishId: v.publishId, mode: strict ? "publish" : "normal", warnings: v.problems };
 }
 
-/** Fetch and save the content file (removed first, so a failed fetch never reuses old content). */
+/**
+ * Fetch and save the content file (removed first, so a failed fetch never reuses old content).
+ * @param {Record<string, any>} [opts]
+ */
 export async function run({ env = process.env, file = CMS_FILE, ...deps } = {}) {
   rmSync(file, { force: true });
   const r = await loadFeed({ env, ...deps });

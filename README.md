@@ -246,3 +246,20 @@ hides a new page, and every target exists.
 Alternative (URL-prefix property): set `PUBLIC_GOOGLE_SITE_VERIFICATION` in
 Vercel to the meta tag's `content` value and redeploy; the tag is only output
 when the variable is set.
+
+## Content from the admin (how publishing works)
+
+Team (About), the five service lines (Services and each service page), FAQs and Careers can be edited in the private BiTechTeam admin (`https://www.bitechteam.org/admin`). The site is static, so published content is read **at build time**:
+
+1. `npm run build` first runs `scripts/fetch-content.mjs`. It calls `CONTENT_API_URL` with the header `X-Content-Token: CONTENT_READ_TOKEN`, validates every section with zod, and writes the valid ones to `.cms/content.json` (gitignored).
+2. `src/content/cms.ts` merges each section over the committed values in `src/content/*.ts`. A section that is missing or invalid uses the committed value (per section). Site rules always apply: Precious Adeniyi and Temilade Adeniran Oluwatoyin never appear in the team, careers hide the day after their closing date (Lagos time), "No open roles right now" shows when there are none, the five service pages keep their templates (only their words change).
+3. The admin runs on Render's free plan, which sleeps. The first request wakes it; failed requests are retried after 5, 10, 15, 20, 30 and 40 s (60 s timeout each) for up to ~2 minutes.
+
+Two kinds of build:
+
+- **Normal builds** (a push to `main`): if the feed can't be reached or is invalid, the build still succeeds with the committed content and prints `WARNING: CMS feed unavailable — built from committed content`.
+- **Publish builds**: when someone presses Publish, the admin creates a production deployment through the Vercel API with `CMS_BUILD_MODE=publish` and `CMS_PUBLISH_ID=<n>`. Those builds are **strict**: they fail (the live site stays as it was; the admin shows "Publish failed, site unchanged" and the reason) unless the feed answers with valid content and `publishId >= CMS_PUBLISH_ID`, so a stale feed can never ship.
+
+Vercel environment variables (Production): `CONTENT_API_URL=https://bitechteam-admin.onrender.com/admin/api/public/content` (straight to Render, not through the `/admin` rewrite) and `CONTENT_READ_TOKEN` (the same value as on the admin). Never set `CMS_BUILD_MODE` / `CMS_PUBLISH_ID` yourself: the admin sets them for its own builds and removes them again.
+
+The first publish after importing (admin: `npm run import-content`, then "Publish all changes") produces exactly today's pages: the feed built from the committed content gives a byte-identical `dist/`.
