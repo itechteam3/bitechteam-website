@@ -4,6 +4,7 @@
 import type { Card, Needed } from "./types";
 import { contentPreview } from "./blog";
 import type { Hero } from "./services";
+import { CMS, mergeFaqGroups, mergeJobs, mergeTeam } from "./cms";
 
 const howItWorks = { label: "See how it works", href: "/services#how-it-works", variant: "secondary" as const };
 const talk = { label: "Talk to us", href: "/contact" };
@@ -57,15 +58,20 @@ export const TEMPLATES: Template[] = TEMPLATE_NAMES.map((name) => ({
 // Names, roles and photos as shown on the current site (bitechteam.org/team.html);
 // roles verbatim except consistent spacing around "/". Elijah's photo was
 // supplied by him. Photos: public/images/team/<slug>.webp (300px) and @2x (600px).
-export type TeamMember = { name: string; role: string; photo: string };
+/** photo: file name in public/images/team (committed); photoUrl: a media-library photo from the admin. */
+export type TeamMember = { name: string; role: string; photo: string; photoUrl?: string; photoAlt?: string };
 
-export const TEAM: TeamMember[] = [
+/** The committed team (fallback when the admin's feed isn't available). */
+export const COMMITTED_TEAM: TeamMember[] = [
   { name: "Samuel Inyima", role: "Founder / CEO", photo: "samuel-inyima" },
   { name: "Elijah Ayanlere", role: "Technical Co-founder / CTO", photo: "elijah-ayanlere" },
   { name: "Victor Chisom", role: "Head of Content Creation & Social Media Influencer", photo: "victor-chisom" },
   { name: "Glory Alozie", role: "Head of Quality Assurance Engineering / Business Development & Management", photo: "glory-alozie" },
   { name: "Faith Elijah", role: "Head of Mobile App Development", photo: "faith-elijah" },
 ];
+
+/** The team on About: published in the admin when available, else the committed list. */
+export const TEAM: TeamMember[] = mergeTeam(COMMITTED_TEAM, CMS.team);
 
 export const aboutPage = {
   hero: {
@@ -123,6 +129,10 @@ export type Job = {
   requirements: string[];
   /** Where to apply: a verified email address or URL. */
   apply: { label: string; href: string };
+  /** From the admin: the full description (Markdown) instead of the two lists. */
+  description?: string;
+  /** From the admin: YYYY-MM-DD; the role is hidden after this day. */
+  closingDate?: string;
 };
 
 /** Open roles. Empty means the "no open roles" state shows. */
@@ -140,7 +150,7 @@ const PREVIEW_JOB: Job = {
   apply: { label: "[Application contact]", href: "/contact" },
 };
 
-export const openJobs = (): Job[] => (contentPreview() ? [PREVIEW_JOB] : JOBS);
+export const openJobs = (): Job[] => (contentPreview() ? [PREVIEW_JOB] : mergeJobs(JOBS, CMS.careers));
 
 export const careersPage = {
   hero: {
@@ -167,7 +177,7 @@ export const careersPage = {
 /** a: our own answer (or a placeholder). help: a BiManage help article slug (null = help centre home). */
 export type Faq = { q: string; a: string | Needed } | { q: string; help: string | null };
 
-export const faqPage = {
+const faqPageCommitted = {
   hero: {
     eyebrow: "Help and answers",
     title: "Frequently asked questions",
@@ -202,6 +212,9 @@ export const faqPage = {
     },
   ],
 };
+
+/** FAQ page: questions published in the admin when available (per group), else the committed ones. */
+export const faqPage = { ...faqPageCommitted, groups: mergeFaqGroups(faqPageCommitted.groups, CMS.faqs) };
 
 // ---------------------------------------------------------------------------
 // Legal pages. Names are exactly "Privacy Policy" and "Terms of Use".

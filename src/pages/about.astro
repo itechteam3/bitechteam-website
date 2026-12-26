@@ -8,6 +8,7 @@ import PageSection from "../components/PageSection.astro";
 import ReadyCta from "../components/ReadyCta.astro";
 import { ABOUT_FACT_LINE, LOCATION, CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_TEL, FOUNDED_YEAR, LEGAL_NAME } from "../config/site";
 import { TEAM, aboutPage as p } from "../content/company";
+import { cloudinarySized } from "../content/cms";
 import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 
@@ -69,6 +70,19 @@ import BaseLayout from "../layouts/BaseLayout.astro";
                 <div class="flex w-full items-center gap-4 rounded-card border border-line bg-white p-4 lg:flex-col lg:items-start lg:gap-3 lg:p-[18px]">
                   {/* Every photo sits in the same soft circle, so the two circle cut-outs match the square photos. */}
                   <span class="block size-[88px] shrink-0 overflow-hidden rounded-full bg-primary-soft ring-1 ring-line lg:size-[120px]">
+{m.photoUrl ? (
+                    <img
+                      src={cloudinarySized(m.photoUrl, 300)}
+                      srcset={`${cloudinarySized(m.photoUrl, 300)} 300w, ${cloudinarySized(m.photoUrl, 600)} 600w`}
+                      sizes="(min-width: 1024px) 120px, 88px"
+                      width="300"
+                      height="300"
+                      loading="lazy"
+                      decoding="async"
+                      alt={m.name}
+                      class="size-full object-cover"
+                    />
+                  ) : m.photo ? (
                     <img
                       src={`/images/team/${m.photo}.webp`}
                       srcset={`/images/team/${m.photo}.webp 300w, /images/team/${m.photo}@2x.webp 600w`}
@@ -80,6 +94,11 @@ import BaseLayout from "../layouts/BaseLayout.astro";
                       alt={m.name}
                       class="size-full object-cover"
                     />
+                  ) : (
+                    <span class="flex size-full items-center justify-center text-[24px] font-semibold text-primary lg:text-[30px]" aria-hidden="true">
+                      {m.name.split(/\s+/).slice(0, 2).map((w) => w[0]).join("")}
+                    </span>
+                  )}
                   </span>
                   <div class="flex min-w-0 flex-col gap-1">
                     <h3 class="text-[16px] leading-5 font-semibold text-ink lg:text-[15px]">{m.name}</h3>
