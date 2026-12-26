@@ -25,3 +25,6 @@ figma-cache/
 Thumbs.db
 .vscode/
 .idea/
+
+# content fetched from the admin at build time (scripts/fetch-content.mjs)
+.cms/

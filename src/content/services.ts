@@ -4,6 +4,7 @@
 // template, with copy taken from the Services page; outcomes and scope lines are final copy for the
 // rest.
 import type { Card, Needed, Section, Text } from "./types";
+import { CMS, mergeServices } from "./cms";
 
 export type Link = { label: string; href: string };
 export type Action = Link & { variant?: "primary" | "secondary" };
@@ -77,7 +78,8 @@ const detailWork = (name: string, related: Card): ServiceLine["work"] => ({
 // ---------------------------------------------------------------------------
 // The five service lines
 
-export const SERVICE_LINES: ServiceLine[] = [
+/** The committed service lines (fallback when the admin's feed isn't available). */
+export const COMMITTED_SERVICE_LINES: ServiceLine[] = [
   {
     slug: "software-and-web",
     name: "Software & Web",
@@ -241,6 +243,9 @@ export const SERVICE_LINES: ServiceLine[] = [
     }),
   ),
 ];
+
+/** Service lines with the words published in the admin when available. */
+export const SERVICE_LINES: ServiceLine[] = mergeServices(COMMITTED_SERVICE_LINES, CMS.services);
 
 export const serviceBySlug = (slug: string) => SERVICE_LINES.find((s) => s.slug === slug);
 

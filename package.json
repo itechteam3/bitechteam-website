@@ -8,11 +8,12 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && node scripts/placeholders-report.mjs",
+    "build": "node scripts/fetch-content.mjs && astro build && node scripts/placeholders-report.mjs",
     "preview": "astro preview --port 4679",
     "check": "astro check",
     "test": "vitest run --maxWorkers=2 --minWorkers=1",
-    "layout": "node scripts/check-layout.mjs"
+    "layout": "node scripts/check-layout.mjs",
+    "fetch-content": "node scripts/fetch-content.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",
