@@ -23,5 +23,17 @@ export const TECH_STACK = [
   "Socket.IO",
 ] as const;
 
-/** The rotating word in the home hero line "We build …" (user's wording). */
-export const TYPING_WORDS = ["software", "websites", "AI tools", "products"];
+/** The home hero line "We help you …": the prefix, the rotating words (user's wording,
+ *  business-development positioning; CAC registration is partner-coordinated, as the
+ *  page explains) and the one static sentence screen readers get instead. */
+export const TYPING_PREFIX = "We help you";
+export const TYPING_WORDS = [
+  "start a business",
+  "register with CAC",
+  "build your brand",
+  "get online",
+  "build websites and apps",
+  "manage your business",
+  "grow with AI and data",
+];
+export const TYPING_SENTENCE = "We help you start, build and grow your business.";
