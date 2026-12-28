@@ -3,8 +3,10 @@
 // (card tilt, cursor spotlight, magnetic buttons) need a fine pointer that can
 // hover. Everything writes transform / translate / opacity only.
 // - Scroll progress bar under the header (scaleX).
-// - Rotating "We help you …" word with a typing caret (home hero); the full
-//   sentence is in a visually hidden span and the width is reserved in CSS.
+// - Rotating "We help you …" phrase with a typing caret (home hero). The
+//   letters are written to data-text and drawn by CSS (::before), never as
+//   text nodes, so the page text keeps the one visually hidden sentence.
+//   The width is reserved in CSS.
 // - Cards tilt toward the cursor (max 6deg), dark sections get a soft
 //   spotlight that follows the cursor, buttons lean slightly toward it.
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -45,7 +47,8 @@ function typing() {
   let w = 0;
   let n = words[0].length;
   let deleting = false;
-  live.textContent = words[0];
+  const show = (t: string) => (live.dataset.text = t);
+  show(words[0]);
   const tick = () => {
     let wait = deleting ? 45 : 85;
     if (visible && !document.hidden) {
@@ -58,7 +61,7 @@ function typing() {
         w = (w + 1) % words.length;
         wait = 250;
       } else n += deleting ? -1 : 1;
-      live.textContent = words[w].slice(0, n);
+      show(words[w].slice(0, n));
     } else wait = 400;
     setTimeout(tick, wait);
   };

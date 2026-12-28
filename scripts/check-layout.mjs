@@ -13,6 +13,10 @@
 // (focus moves in, Escape closes and returns focus) and audits the open menu.
 // Pages are measured with prefers-reduced-motion: reduce emulated, so every
 // animation is in its final state (--motion measures with motion on).
+// The home page is also opened with motion on: after the hero's typing line
+// has run for a few seconds, document.body.innerText must pass the
+// duplicate-sentence check (scripts/duplicate-text.mjs checkText) and the
+// typing line must stay on one line.
 //
 //   npm run layout
 //   node scripts/check-layout.mjs --only=/products --widths=360,1440   # pages are found in dist/
@@ -24,6 +28,7 @@ import { spawn } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { checkText } from "./duplicate-text.mjs";
 
 const args = Object.fromEntries(process.argv.slice(2).filter((a) => a.startsWith("--")).map((a) => { const [k, ...v] = a.slice(2).split("="); return [k, v.join("=") || "1"]; }));
 const WIDTHS = (args.widths ?? "360,390,768,1024,1280,1440").split(",").map(Number);
@@ -96,7 +101,8 @@ async function browser(width, port) {
     if (full) await metrics(height);
     if (r.result?.data) writeFileSync(join(OUT, file), Buffer.from(r.result.data, "base64"));
   };
-  return { send, evaluate, shot, close: () => { ws.close(); proc.kill(); } };
+  const motion = (on) => send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: on || args.motion ? "" : "reduce" }] });
+  return { send, evaluate, shot, motion, close: () => { ws.close(); proc.kill(); } };
 }
 
 // In-page audit. Returns a list of { type, detail } problems.
@@ -248,6 +254,15 @@ const OPEN_MENU = `(async () => {
   return ok && closed ? 'open' : 'menu-keyboard-broken';
 })()`;
 
+// Home page with motion on, after the typing line has typed and deleted a few letters.
+const HYDRATED = `(async () => {
+  await new Promise((r) => setTimeout(r, 4500));
+  const line = document.querySelector('.hero-typing');
+  const shown = line && line.getBoundingClientRect().height > 0 && getComputedStyle(line).display !== 'none';
+  const lh = line ? parseFloat(getComputedStyle(line).lineHeight) || 26 : 0;
+  return { text: document.body.innerText, typing: shown ? { height: Math.round(line.getBoundingClientRect().height), lineHeight: lh, typed: (line.querySelector('.typing-live') || {}).dataset?.text ?? '' } : null };
+})()`;
+
 const results = [];
 async function runWidth(width, port) {
   const b = await browser(width, port);
@@ -266,6 +281,20 @@ async function runWidth(width, port) {
       if (mp.length) await b.shot(slug + "-menu.png");
       results.push({ path: page + " (menu open)", width, landed, problems: mp });
     }
+  }
+  if (!FULL && PAGES.includes("/")) {
+    await b.motion(true);
+    await go("/");
+    const h = await b.evaluate(HYDRATED, 20000);
+    const problems = [];
+    if (!h) problems.push({ type: "hydrated-failed", el: "", detail: "page didn't respond" });
+    else {
+      for (const d of checkText(h.text)) problems.push({ type: `duplicate-text-${d.kind}`, el: "body (innerText)", detail: d.text });
+      if (h.typing && h.typing.height > h.typing.lineHeight * 1.5) problems.push({ type: "typing-wraps", el: "p.hero-typing", detail: `${h.typing.height}px tall (line ${h.typing.lineHeight}px) while typing "${h.typing.typed}"` });
+    }
+    if (problems.length) await b.shot(`home-${width}-hydrated.png`);
+    results.push({ path: "/ (hydrated, motion on)", width, landed: "/", problems });
+    await b.motion(false);
   }
   b.close();
 }
