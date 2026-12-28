@@ -10,10 +10,11 @@ import ReadyCta from "../components/ReadyCta.astro";
 import { PACKAGE_FILTERS, PACKAGE_REQUEST, PACKAGE_TERMS, PACKAGES, packagesPage as p } from "../content/services";
 import BaseLayout from "../layouts/BaseLayout.astro";
 
+const fl = p.filters;
 const filters = [
-  { key: "duration", label: "Duration", all: "Any duration", options: PACKAGE_FILTERS.duration, phone: "Duration" },
-  { key: "category", label: "Category", all: "All categories", options: PACKAGE_FILTERS.category, phone: "Category" },
-  { key: "service", label: "Service line", all: "All service lines", options: PACKAGE_FILTERS.serviceLine, phone: "Service" },
+  { key: "duration", label: fl.duration.label, all: fl.duration.all, options: PACKAGE_FILTERS.duration },
+  { key: "category", label: fl.category.label, all: fl.category.all, options: PACKAGE_FILTERS.category },
+  { key: "service", label: fl.service.label, all: fl.service.all, options: PACKAGE_FILTERS.serviceLine },
 ];
 ---
 
@@ -23,7 +24,7 @@ const filters = [
 
     <div class="mt-8 flex flex-col gap-8 lg:mt-[34px] lg:gap-[34px]">
       <PageSection id="find" size="plain" {...p.find}>
-        <div class="flex flex-wrap gap-[6px] lg:gap-[10px]" role="group" aria-label="Filter packages">
+        <div class="flex flex-wrap gap-[6px] lg:gap-[10px]" role="group" aria-label={fl.groupLabel}>
           {
             filters.map((f) => (
               <label class="relative">
@@ -34,7 +35,7 @@ const filters = [
                 >
                   <option value="">{f.label}</option>
                   {f.options.map((o) => <option value={o.value}>{o.label}</option>)}
-                  {f.options.length === 0 && <option disabled>To be confirmed</option>}
+                  {f.options.length === 0 && <option disabled>{fl.none}</option>}
                 </select>
                 <svg class="pointer-events-none absolute top-1/2 right-[10px] -translate-y-1/2 text-primary" width="8" height="5" viewBox="0 0 8 5" aria-hidden="true">
                   <path d="M0 0h8L4 5z" fill="currentColor" />
@@ -56,7 +57,7 @@ const filters = [
                     href={PACKAGE_REQUEST(pkg.slug)}
                     class="flex h-11 w-[212px] items-center rounded-lg bg-primary px-4 text-[12px] leading-[15px] font-semibold text-white hover:bg-primary-dark lg:h-9 lg:w-[222px] lg:text-[11px]"
                   >
-                    Request a quote<span class="sr-only">: {pkg.name}</span>
+                    {p.requestQuote}<span class="sr-only">: {pkg.name}</span>
                   </a>
                 </InfoCard>
               </li>
@@ -65,7 +66,7 @@ const filters = [
         </ul>
         <p class="text-[13px] leading-[1.45] text-muted">{PACKAGE_TERMS.delivery}</p>
         <p id="package-empty" hidden class="rounded-card border border-line bg-tint p-4 text-[14px] text-muted" role="status">
-          No package matches these filters. Clear a filter or <a href="/contact" class="font-semibold text-primary underline">talk to us</a> about what you need.
+          {p.empty.before} <a href="/contact" class="font-semibold text-primary underline">{p.empty.link}</a> {p.empty.after}
         </p>
       </PageSection>
 

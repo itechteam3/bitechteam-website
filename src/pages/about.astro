@@ -6,7 +6,7 @@ import InfoCard from "../components/InfoCard.astro";
 import PageHero from "../components/PageHero.astro";
 import PageSection from "../components/PageSection.astro";
 import ReadyCta from "../components/ReadyCta.astro";
-import { ABOUT_FACT_LINE, LOCATION, CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_TEL, FOUNDED_YEAR, LEGAL_NAME } from "../config/site";
+import { LOCATION, CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_TEL, FOUNDED_YEAR, LEGAL_NAME } from "../config/site";
 import { TEAM, aboutPage as p } from "../content/company";
 import { cloudinarySized } from "../content/cms";
 import BaseLayout from "../layouts/BaseLayout.astro";
@@ -32,26 +32,26 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
       <PageSection id="facts" size="plain" heading={p.facts.heading} lead={p.facts.lead}>
         <div class="rounded-card border border-line bg-white p-4 lg:px-[18px] lg:py-4">
-          <p class="mb-3 text-[14px] leading-[1.45] font-medium text-ink lg:text-[13px]">{ABOUT_FACT_LINE}</p>
+          <p class="mb-3 text-[14px] leading-[1.45] font-medium text-ink lg:text-[13px]">{p.facts.line}</p>
           <dl class="grid gap-x-6 gap-y-2 text-[13px] leading-[1.45] sm:grid-cols-2 lg:flex lg:flex-wrap lg:text-[11px]">
             <div class="flex items-center gap-2">
-              <dt class="font-medium text-ink uppercase">Email</dt>
+              <dt class="font-medium text-ink uppercase">{p.facts.labels.email}</dt>
               <dd><a href={`mailto:${CONTACT_EMAIL}`} class="inline-flex min-h-11 items-center break-all text-primary underline underline-offset-2 lg:min-h-0">{CONTACT_EMAIL}</a></dd>
             </div>
             <div class="flex items-center gap-2">
-              <dt class="font-medium text-ink uppercase">Legal name</dt>
+              <dt class="font-medium text-ink uppercase">{p.facts.labels.legalName}</dt>
               <dd class="text-muted">{LEGAL_NAME}</dd>
             </div>
             <div class="flex items-center gap-2">
-              <dt class="font-medium text-ink uppercase">Founded</dt>
+              <dt class="font-medium text-ink uppercase">{p.facts.labels.founded}</dt>
               <dd class="text-muted">{FOUNDED_YEAR}</dd>
             </div>
             <div class="flex items-center gap-2">
-              <dt class="font-medium text-ink uppercase">Location</dt>
+              <dt class="font-medium text-ink uppercase">{p.facts.labels.location}</dt>
               <dd class="text-muted">{LOCATION}</dd>
             </div>
             <div class="flex items-center gap-2">
-              <dt class="font-medium text-ink uppercase">Phone</dt>
+              <dt class="font-medium text-ink uppercase">{p.facts.labels.phone}</dt>
               <dd><a href={CONTACT_PHONE_TEL} class="inline-flex min-h-11 items-center text-primary underline underline-offset-2 lg:min-h-0">{CONTACT_PHONE}</a></dd>
             </div>
           </dl>

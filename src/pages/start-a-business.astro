@@ -10,8 +10,13 @@ import PageSection from "../components/PageSection.astro";
 import Arrow from "../components/Arrow.astro";
 import { startPage as p } from "../content/services";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { CONTACT_METHODS, LIMITS, START_FORM, START_LIMITS, START_SERVICES, START_STAGES } from "../lib/enquiry/schema";
+import { CONTACT_METHODS as METHODS, LIMITS, START_FORM, START_LIMITS, START_SERVICES as SERVICES, START_STAGES as STAGES } from "../lib/enquiry/schema";
 
+// Option values (what the form sends) stay in code; their labels come from the page content.
+const withLabels = (list: { value: string; label: string }[], labels: Record<string, string>) => list.map((o) => ({ value: o.value, label: labels[o.value] || o.label }));
+const CONTACT_METHODS = withLabels(METHODS, p.form.options.contactMethods);
+const START_STAGES = withLabels(STAGES, p.form.options.stages);
+const START_SERVICES = withLabels(SERVICES, p.form.options.services);
 const turnstileKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY as string | undefined;
 
 const label = "text-[11px] leading-[14px] font-semibold tracking-[0.02em] text-ink-soft uppercase";
@@ -71,26 +76,26 @@ const groupTitle = "text-[17px] leading-[22px] font-semibold text-ink";
 
             <div class="flex flex-col gap-6">
               <fieldset class="flex min-w-0 flex-col gap-4">
-                <legend class:list={[groupTitle, "mb-1"]}>About you</legend>
+                <legend class:list={[groupTitle, "mb-1"]}>{p.form.groups.aboutYou}</legend>
                 <div class="grid gap-4 md:grid-cols-2 md:gap-x-[18px]">
                   <div class="flex flex-col gap-2">
-                    <label for="s-name" class={label}>Full name *</label>
-                    <input id="s-name" name="name" type="text" required minlength={LIMITS.name.min} maxlength={LIMITS.name.max} autocomplete="name" placeholder="Your name" class={control} aria-describedby="err-name" />
+                    <label for="s-name" class={label}>{p.form.fields.name.label}</label>
+                    <input id="s-name" name="name" type="text" required minlength={LIMITS.name.min} maxlength={LIMITS.name.max} autocomplete="name" placeholder={p.form.fields.name.placeholder} class={control} aria-describedby="err-name" />
                     <p id="err-name" class={errorCls} hidden></p>
                   </div>
                   <div class="flex flex-col gap-2">
-                    <label for="s-email" class={label}>Email *</label>
-                    <input id="s-email" name="email" type="email" required maxlength={LIMITS.email.max} autocomplete="email" inputmode="email" placeholder="you@example.com" class={control} aria-describedby="err-email" />
+                    <label for="s-email" class={label}>{p.form.fields.email.label}</label>
+                    <input id="s-email" name="email" type="email" required maxlength={LIMITS.email.max} autocomplete="email" inputmode="email" placeholder={p.form.fields.email.placeholder} class={control} aria-describedby="err-email" />
                     <p id="err-email" class={errorCls} hidden></p>
                   </div>
                   <div class="flex flex-col gap-2">
-                    <label for="s-phone" class={label}>Phone / WhatsApp</label>
-                    <input id="s-phone" name="phone" type="tel" maxlength={LIMITS.phone.max} autocomplete="tel" inputmode="tel" placeholder="+234…" class={control} aria-describedby="hint-phone err-phone" />
-                    <p id="hint-phone" class="text-[12px] leading-[1.4] text-muted">Needed if you prefer a call or WhatsApp.</p>
+                    <label for="s-phone" class={label}>{p.form.fields.phone.label}</label>
+                    <input id="s-phone" name="phone" type="tel" maxlength={LIMITS.phone.max} autocomplete="tel" inputmode="tel" placeholder={p.form.fields.phone.placeholder} class={control} aria-describedby="hint-phone err-phone" />
+                    <p id="hint-phone" class="text-[12px] leading-[1.4] text-muted">{p.form.fields.phone.hint}</p>
                     <p id="err-phone" class={errorCls} hidden></p>
                   </div>
                   <fieldset class="flex min-w-0 flex-col gap-2" aria-describedby="err-contactMethod">
-                    <legend class={label}>Preferred contact method *</legend>
+                    <legend class={label}>{p.form.fields.contactMethod.label}</legend>
                     <div class="mt-2 grid grid-cols-3 gap-2">
                       {
                         CONTACT_METHODS.map((o, i) => (
@@ -108,7 +113,7 @@ const groupTitle = "text-[17px] leading-[22px] font-semibold text-ink";
 
               <hr class="border-line" />
               <fieldset class="flex min-w-0 flex-col gap-3" aria-describedby="err-stage">
-                <legend class:list={[groupTitle, "mb-1"]}>Business stage *</legend>
+                <legend class:list={[groupTitle, "mb-1"]}>{p.form.groups.stage}</legend>
                 <div class="grid gap-[9px] sm:grid-cols-2 lg:grid-cols-4 lg:gap-3">
                   {
                     START_STAGES.map((o) => (
@@ -125,21 +130,21 @@ const groupTitle = "text-[17px] leading-[22px] font-semibold text-ink";
 
               <hr class="border-line" />
               <fieldset class="flex min-w-0 flex-col gap-4">
-                <legend class:list={[groupTitle, "mb-1"]}>Your business</legend>
+                <legend class:list={[groupTitle, "mb-1"]}>{p.form.groups.business}</legend>
                 <div class="grid gap-4 md:grid-cols-2 md:gap-x-[18px]">
                   <div class="flex flex-col gap-2">
-                    <label for="s-businessName" class={label}>Business name (optional)</label>
-                    <input id="s-businessName" name="businessName" type="text" maxlength={START_LIMITS.businessName.max} autocomplete="organization" placeholder="Leave empty if not chosen yet" class={control} aria-describedby="err-businessName" />
+                    <label for="s-businessName" class={label}>{p.form.fields.businessName.label}</label>
+                    <input id="s-businessName" name="businessName" type="text" maxlength={START_LIMITS.businessName.max} autocomplete="organization" placeholder={p.form.fields.businessName.placeholder} class={control} aria-describedby="err-businessName" />
                     <p id="err-businessName" class={errorCls} hidden></p>
                   </div>
                   <div class="flex flex-col gap-2">
-                    <label for="s-industry" class={label}>Business type / industry *</label>
-                    <input id="s-industry" name="industry" type="text" required minlength={START_LIMITS.industry.min} maxlength={START_LIMITS.industry.max} placeholder="For example: fashion retail, catering" class={control} aria-describedby="err-industry" />
+                    <label for="s-industry" class={label}>{p.form.fields.industry.label}</label>
+                    <input id="s-industry" name="industry" type="text" required minlength={START_LIMITS.industry.min} maxlength={START_LIMITS.industry.max} placeholder={p.form.fields.industry.placeholder} class={control} aria-describedby="err-industry" />
                     <p id="err-industry" class={errorCls} hidden></p>
                   </div>
                   <div class="flex flex-col gap-2 md:col-span-2">
-                    <label for="s-idea" class={label}>Brief description of the idea *</label>
-                    <textarea id="s-idea" name="idea" rows="4" required minlength={START_LIMITS.idea.min} maxlength={START_LIMITS.idea.max} placeholder="What will the business do, and who is it for?" class={area} aria-describedby="err-idea"></textarea>
+                    <label for="s-idea" class={label}>{p.form.fields.idea.label}</label>
+                    <textarea id="s-idea" name="idea" rows="4" required minlength={START_LIMITS.idea.min} maxlength={START_LIMITS.idea.max} placeholder={p.form.fields.idea.placeholder} class={area} aria-describedby="err-idea"></textarea>
                     <p id="err-idea" class={errorCls} hidden></p>
                   </div>
                 </div>
@@ -147,8 +152,8 @@ const groupTitle = "text-[17px] leading-[22px] font-semibold text-ink";
 
               <hr class="border-line" />
               <fieldset class="flex min-w-0 flex-col gap-3" aria-describedby="hint-services err-services">
-                <legend class:list={[groupTitle, "mb-1"]}>What help do you need? *</legend>
-                <p id="hint-services" class="text-[13px] leading-[1.45] text-muted">Choose all that apply.</p>
+                <legend class:list={[groupTitle, "mb-1"]}>{p.form.groups.help}</legend>
+                <p id="hint-services" class="text-[13px] leading-[1.45] text-muted">{p.form.fields.services.hint}</p>
                 <div class="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
                   {
                     START_SERVICES.map((o) => (
@@ -164,21 +169,21 @@ const groupTitle = "text-[17px] leading-[22px] font-semibold text-ink";
 
               <hr class="border-line" />
               <fieldset class="flex min-w-0 flex-col gap-4">
-                <legend class:list={[groupTitle, "mb-1"]}>Your plans</legend>
+                <legend class:list={[groupTitle, "mb-1"]}>{p.form.groups.plans}</legend>
                 <div class="grid gap-4 md:grid-cols-2 md:gap-x-[18px]">
                   <div class="flex flex-col gap-2">
-                    <label for="s-budget" class={label}>Preferred budget range (optional)</label>
-                    <input id="s-budget" name="budget" type="text" maxlength={START_LIMITS.budget.max} placeholder="Any range you have in mind" class={control} aria-describedby="err-budget" />
+                    <label for="s-budget" class={label}>{p.form.fields.budget.label}</label>
+                    <input id="s-budget" name="budget" type="text" maxlength={START_LIMITS.budget.max} placeholder={p.form.fields.budget.placeholder} class={control} aria-describedby="err-budget" />
                     <p id="err-budget" class={errorCls} hidden></p>
                   </div>
                   <div class="flex flex-col gap-2">
-                    <label for="s-launchDate" class={label}>Target launch date (optional)</label>
+                    <label for="s-launchDate" class={label}>{p.form.fields.launchDate.label}</label>
                     <input id="s-launchDate" name="launchDate" type="date" class={control} aria-describedby="err-launchDate" />
                     <p id="err-launchDate" class={errorCls} hidden></p>
                   </div>
                   <div class="flex flex-col gap-2 md:col-span-2">
-                    <label for="s-message" class={label}>Additional details (optional)</label>
-                    <textarea id="s-message" name="message" rows="3" maxlength={START_LIMITS.message.max} placeholder="Anything else we should know" class={area} aria-describedby="err-message"></textarea>
+                    <label for="s-message" class={label}>{p.form.fields.message.label}</label>
+                    <textarea id="s-message" name="message" rows="3" maxlength={START_LIMITS.message.max} placeholder={p.form.fields.message.placeholder} class={area} aria-describedby="err-message"></textarea>
                     <p id="err-message" class={errorCls} hidden></p>
                   </div>
                 </div>
@@ -190,10 +195,10 @@ const groupTitle = "text-[17px] leading-[22px] font-semibold text-ink";
                 <div class="flex flex-col gap-2">
                   <label class="flex min-h-11 cursor-pointer items-start gap-3 py-1 text-[14px] leading-[1.45] text-ink lg:text-[13px]">
                     <input id="s-consent" type="checkbox" name="consent" value="yes" required class="mt-0.5 size-5 shrink-0 accent-primary" aria-describedby="err-consent" />
-                    <span>I agree that BiTechTeam may contact me about this enquiry. *</span>
+                    <span>{p.form.consent}</span>
                   </label>
                   <p class="pl-8 text-[13px] text-muted">
-                    Read our <a href="/privacy" class="inline-flex min-h-11 items-center font-semibold text-primary-dark underline">Privacy Policy</a>
+                    {p.form.privacyLink.before} <a href="/privacy" class="inline-flex min-h-11 items-center font-semibold text-primary-dark underline">{p.form.privacyLink.label}</a>
                   </p>
                   <p id="err-consent" class={errorCls} hidden></p>
                 </div>

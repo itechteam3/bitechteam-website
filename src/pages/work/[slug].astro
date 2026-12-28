@@ -1,0 +1,46 @@
+---
+// One case study (admin "Case studies"), built only for case studies published
+// with the client's permission. None exist today, so no page is built.
+import PageHero from "../../components/PageHero.astro";
+import ReadyCta from "../../components/ReadyCta.astro";
+import PageSection from "../../components/PageSection.astro";
+import { PROJECTS, WORK_LABELS, permittedProjects, type Project } from "../../content/work";
+import { SERVICE_LINES } from "../../content/services";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+export function getStaticPaths() {
+  return permittedProjects(PROJECTS).map((project) => ({ params: { slug: project.slug }, props: { project } }));
+}
+const { project: p } = Astro.props as { project: Project };
+const services = SERVICE_LINES.filter((s) => p.services?.includes(s.slug));
+const route = `/work/${p.slug}`;
+---
+
+<BaseLayout page={route} seo={{ title: `${p.title} | BiTechTeam`.slice(0, 70), description: p.summary.slice(0, 155) }}>
+  <div class="container-site flex flex-col pt-5 pb-8 max-md:!px-4 lg:pt-[38px] lg:pb-[70px]">
+    <PageHero eyebrow={p.client} title={p.title} lead={p.summary} actions={[{ label: WORK_LABELS.back, href: "/work", variant: "secondary" }]} />
+    <div class="mt-8 flex flex-col gap-8 lg:mt-[34px] lg:gap-[34px]">
+      {
+        p.images.length > 0 && (
+          <ul class="grid gap-[10px] md:grid-cols-2 lg:gap-[14px]">
+            {p.images.map((img) => (
+              <li><img src={img.src} alt={img.alt} width={img.width} height={img.height} loading="lazy" decoding="async" class="h-auto w-full rounded-card object-cover" /></li>
+            ))}
+          </ul>
+        )
+      }
+      <PageSection id="challenge" size="plain" heading={WORK_LABELS.challenge}><p class="max-w-[900px] text-[15px] leading-[1.6] text-muted">{p.challenge}</p></PageSection>
+      <PageSection id="approach" size="plain" heading={WORK_LABELS.approach}><p class="max-w-[900px] text-[15px] leading-[1.6] text-muted">{p.approach}</p></PageSection>
+      <PageSection id="outcome" size="plain" heading={WORK_LABELS.outcome}><p class="max-w-[900px] text-[15px] leading-[1.6] text-muted">{p.outcome}</p></PageSection>
+      {
+        services.length > 0 && (
+          <PageSection id="services" size="plain" heading={WORK_LABELS.services}>
+            <ul class="flex flex-wrap gap-2">{services.map((s) => <li><a href={`/services/${s.slug}`} class="inline-flex min-h-11 items-center rounded-full bg-tint px-4 text-[13px] font-medium text-ink hover:underline">{s.name}</a></li>)}</ul>
+          </PageSection>
+        )
+      }
+      {p.liveUrl && <a href={p.liveUrl} target="_blank" rel="noopener" class="inline-flex min-h-11 items-center self-start text-[14px] font-semibold text-primary-dark underline">{WORK_LABELS.visit}<span class="sr-only"> (opens in a new tab)</span></a>}
+      <ReadyCta />
+    </div>
+  </div>
+</BaseLayout>

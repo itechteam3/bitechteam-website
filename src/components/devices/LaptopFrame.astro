@@ -2,14 +2,20 @@
 // A laptop drawn in CSS (screen bezel + base) cross-fading between real
 // BiManage screenshots (motion.css .device-slides). Reduced motion shows the first.
 import { DESKTOP_SCREENS, type Screen } from "./screens";
+import { FEATURED_PRODUCT, screensOf } from "../../content/product-pages";
 
 interface Props {
-  screens?: Screen[];
+  screens?: (Screen & { demoData?: boolean })[];
   /** sizes attribute for the screenshots. */
   sizes?: string;
   class?: string;
 }
-const { screens = DESKTOP_SCREENS, sizes = "(min-width: 1024px) 400px, 92vw", class: className } = Astro.props;
+const { screens: given, sizes = "(min-width: 1024px) 400px, 92vw", class: className } = Astro.props;
+// Default: the featured product's screenshots (admin "Products"), else the committed BiManage ones.
+const fallback = screensOf(FEATURED_PRODUCT);
+const screens = given && given.length ? given : fallback.length ? fallback : DESKTOP_SCREENS.map((s) => ({ ...s, demoData: true }));
+// "Demo data" shows when any screenshot is flagged as demo data.
+const demo = screens.some((s) => s.demoData !== false);
 ---
 
 <div class:list={["laptop laptop-float", className]} data-loop>
@@ -19,7 +25,7 @@ const { screens = DESKTOP_SCREENS, sizes = "(min-width: 1024px) 400px, 92vw", cl
       <div class:list={["screen-zoom", screens.length > 1 && "device-slides"]}>
         {screens.map((s) => <img src={s.src} srcset={s.srcset} sizes={sizes} width={s.width} height={s.height} alt={s.alt} loading="lazy" decoding="async" />)}
       </div>
-      <span class="demo-badge">Demo data</span>
+      {demo && <span class="demo-badge">Demo data</span>}
     </div>
   </div>
   <div class="laptop-base" aria-hidden="true"><span></span></div>

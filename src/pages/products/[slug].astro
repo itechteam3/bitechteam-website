@@ -2,32 +2,53 @@
 import InfoCard from "../../components/InfoCard.astro";
 import Arrow from "../../components/Arrow.astro";
 import T from "../../components/T.astro";
-import { BIMANAGE_URL, ENQUIRY_HREF, ENQUIRY_LABEL } from "../../config/site";
-import { audience, decision, faq, features, intro, related, showcase } from "../../content/bimanage";
+import { desktopText } from "../../content/types";
+import { ENQUIRY_HREF, ENQUIRY_LABEL } from "../../config/site";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { SEO } from "../../config/site";
-import { bimanageApp } from "../../lib/seo/jsonld";
+import { productApp } from "../../lib/seo/jsonld";
 import LaptopFrame from "../../components/devices/LaptopFrame.astro";
-import { BIMANAGE_FAQ_URL, BIMANAGE_HELP_URL, getHelpArticles, helpArticleUrl, pickArticles } from "../../lib/bimanage-help";
+import { getHelpArticles, helpArticleUrl, pickArticles } from "../../lib/bimanage-help";
+import { PRODUCTS, STATUS_LABEL, screensOf, type Product } from "../../content/product-pages";
+import { productsPage } from "../../content/products";
 
-const articles = pickArticles(await getHelpArticles());
+// One page per product (admin "Products"), e.g. /products/bimanage.
+export function getStaticPaths() {
+  return PRODUCTS.map((product) => ({ params: { slug: product.slug }, props: { product } }));
+}
+const { product } = Astro.props as { product: Product };
+const { intro, showcase, audience, decision, related } = product.page;
+const faq = { ...product.page.faq, faqLabel: product.links[0]?.label ?? "", helpLabel: product.links[1]?.label ?? "" };
+const features = { ...product.page.features, cards: product.claims.map((c) => ({ tag: c.tag || undefined, title: c.title, body: c.body || undefined })) };
+const route = `/products/${product.slug}`;
+const breadcrumb = [
+  { label: desktopText(productsPage.intro.eyebrow), href: "/products" },
+  { label: product.name, href: route },
+];
+const status = STATUS_LABEL[product.status];
+const screens = screensOf(product);
+const faqUrl = product.links[0]?.href;
+const helpUrl = product.links[1]?.href ?? product.url;
+// BiManage's help articles come from its own help centre (fetched at build time).
+const articles = product.slug === "bimanage" ? pickArticles(await getHelpArticles()) : [];
+const seo = SEO[route] ?? { title: `${product.name} | BiTechTeam`, description: product.description.slice(0, 155) };
 
 const eyebrow = "text-[10px] leading-3 font-bold text-primary uppercase lg:text-[11px] lg:leading-[13px]";
 const h2 = "mt-3 text-[18px] leading-[22px] font-bold text-ink lg:mt-[18px] lg:text-[28px] lg:leading-[34px]";
 ---
 
-<BaseLayout page="/products/bimanage" jsonLd={[bimanageApp(SEO["/products/bimanage"].description)]}>
+<BaseLayout page={route} seo={SEO[route] ? undefined : seo} jsonLd={[productApp(product.name, product.url, seo.description)]}>
   <!-- Intro -->
   <section aria-labelledby="page-title" class="container-site pt-10 lg:pt-[62px]">
     <nav aria-label="Breadcrumb">
       <ol class="flex items-center gap-1 text-[10px] leading-3 font-bold text-primary uppercase lg:gap-2 lg:text-[12px] lg:leading-[15px]">
         {
-          intro.breadcrumb.map((b, i) => (
+          breadcrumb.map((b, i) => (
             <li class="flex items-center gap-1 lg:gap-2">
               {i > 0 && <span aria-hidden="true">/</span>}
               <a
                 href={b.href}
-                aria-current={i === intro.breadcrumb.length - 1 ? "page" : undefined}
+                aria-current={i === breadcrumb.length - 1 ? "page" : undefined}
                 class="relative hover:underline after:absolute after:inset-x-0 after:-inset-y-4 after:content-['']"
               >
                 {b.label}
@@ -37,13 +58,14 @@ const h2 = "mt-3 text-[18px] leading-[22px] font-bold text-ink lg:mt-[18px] lg:t
         }
       </ol>
     </nav>
+    {status && <p class="mt-3 inline-flex rounded-full bg-primary-soft px-3 py-1 text-[12px] font-semibold text-primary-deep">{status}</p>}
     <h1 id="page-title" class="mt-2 max-w-[720px] text-[24px] leading-[29px] font-bold tracking-[-0.01em] text-ink lg:mt-[29px] lg:text-[48px] lg:leading-[58px]">
       <T v={intro.heading} />
     </h1>
     <p class="mt-[10px] max-w-[740px] text-[15px] leading-[1.5] text-muted lg:mt-4 lg:text-[17px]"><T v={intro.body} /></p>
     <div class="mt-[6px] flex flex-col gap-2 lg:mt-14 lg:flex-row lg:gap-[14px]">
-      <a href={BIMANAGE_URL} class="inline-flex h-11 items-center justify-center rounded-lg bg-primary text-[13px] leading-4 font-semibold text-white hover:bg-primary-dark lg:h-12 lg:w-[156px]">
-        {intro.visitLabel}
+      <a href={product.url} class="inline-flex h-11 items-center justify-center rounded-lg bg-primary text-[13px] leading-4 font-semibold text-white hover:bg-primary-dark lg:h-12 lg:w-[156px]">
+        {product.visitLabel}
       </a>
       <a href={ENQUIRY_HREF} class="inline-flex h-11 items-center justify-center rounded-lg border border-line bg-white text-[13px] leading-4 font-semibold text-ink hover:bg-tint lg:h-12 lg:w-[166px]">
         {ENQUIRY_LABEL}
@@ -52,11 +74,11 @@ const h2 = "mt-3 text-[18px] leading-[22px] font-bold text-ink lg:mt-[18px] lg:t
   </section>
 
   <!-- Showcase -->
-  <section aria-label="BiManage overview" class="container-site mt-2 lg:mt-5">
+  <section aria-label={`${product.name} overview`} class="container-site mt-2 lg:mt-5">
     <div class="grid gap-2">
       <!-- Phone and tablet: laptop with real screenshots -->
       <div class="mx-auto w-full max-w-[420px] lg:hidden">
-        <LaptopFrame sizes="(min-width: 768px) 420px, 92vw" />
+        <LaptopFrame sizes="(min-width: 768px) 420px, 92vw" screens={screens} />
       </div>
       <!-- Desktop: dark showcase card with the laptop -->
       <div class="on-dark relative isolate hidden h-[300px] overflow-hidden rounded-hero bg-brand-darkest lg:block" data-spotlight>
@@ -66,7 +88,7 @@ const h2 = "mt-3 text-[18px] leading-[22px] font-bold text-ink lg:mt-[18px] lg:t
           <p class="mt-3 text-[15px] leading-[1.45] text-on-dark">{showcase.body}</p>
         </div>
         <div class="absolute top-1/2 right-10 w-[min(44%,380px)] -translate-y-1/2">
-          <LaptopFrame sizes="300px" />
+          <LaptopFrame sizes="300px" screens={screens} />
         </div>
       </div>
     </div>
@@ -109,8 +131,8 @@ const h2 = "mt-3 text-[18px] leading-[22px] font-bold text-ink lg:mt-[18px] lg:t
           {articles.length > 0 && <p class="mt-1 text-[14px] leading-[1.45] text-muted lg:text-[13px]">{faq.lead}</p>}
         </div>
         <div class="flex flex-wrap gap-x-5">
-          <a href={BIMANAGE_FAQ_URL} class="nudge-arrow inline-flex h-11 items-center gap-2 text-[13px] leading-4 font-semibold text-primary hover:underline">{faq.faqLabel} <Arrow /></a>
-          <a href={BIMANAGE_HELP_URL} class="nudge-arrow inline-flex h-11 items-center gap-2 text-[13px] leading-4 font-semibold text-primary hover:underline">{faq.helpLabel} <Arrow /></a>
+          {faqUrl && <a href={faqUrl} class="nudge-arrow inline-flex h-11 items-center gap-2 text-[13px] leading-4 font-semibold text-primary hover:underline">{faq.faqLabel} <Arrow /></a>}
+          <a href={helpUrl} class="nudge-arrow inline-flex h-11 items-center gap-2 text-[13px] leading-4 font-semibold text-primary hover:underline">{faq.helpLabel} <Arrow /></a>
         </div>
       </div>
       {
@@ -127,7 +149,7 @@ const h2 = "mt-3 text-[18px] leading-[22px] font-bold text-ink lg:mt-[18px] lg:t
           </ul>
         ) : (
           <p class="mt-2">
-            <a href={BIMANAGE_HELP_URL} class="nudge-arrow inline-flex h-11 items-center gap-2 rounded-lg bg-white px-4 text-[13px] leading-4 font-semibold text-primary">{faq.fallback} <Arrow /></a>
+            <a href={helpUrl} class="nudge-arrow inline-flex h-11 items-center gap-2 rounded-lg bg-white px-4 text-[13px] leading-4 font-semibold text-primary">{faq.fallback} <Arrow /></a>
           </p>
         )
       }
@@ -141,8 +163,8 @@ const h2 = "mt-3 text-[18px] leading-[22px] font-bold text-ink lg:mt-[18px] lg:t
       <h2 id="decision-title" class="text-[22px] leading-[27px] font-bold text-white lg:text-[26px] lg:leading-[31px]">{decision.heading}</h2>
       <p class="text-[15px] leading-[1.45] text-on-dark">{decision.body}</p>
       <div class="flex w-full flex-wrap justify-center gap-3 lg:w-auto lg:gap-[14px]">
-        <a href={BIMANAGE_URL} class="inline-flex h-11 min-w-[145px] flex-1 items-center justify-center gap-1 btn-on-dark rounded-lg px-4 text-[12px] leading-[15px] font-bold lg:h-[41px] lg:flex-none lg:px-[22px] lg:text-[14px]">
-          {intro.visitLabel} <Arrow />
+        <a href={product.url} class="inline-flex h-11 min-w-[145px] flex-1 items-center justify-center gap-1 btn-on-dark rounded-lg px-4 text-[12px] leading-[15px] font-bold lg:h-[41px] lg:flex-none lg:px-[22px] lg:text-[14px]">
+          {product.visitLabel} <Arrow />
         </a>
         <a href={ENQUIRY_HREF} class="inline-flex h-11 min-w-[145px] flex-1 items-center justify-center gap-1 btn-ghost-dark rounded-lg px-4 text-[12px] leading-[15px] font-bold lg:h-[41px] lg:flex-none lg:px-[22px] lg:text-[14px]">
           {ENQUIRY_LABEL} <Arrow />

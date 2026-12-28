@@ -33,7 +33,7 @@ describe("hero typing", () => {
 });
 
 describe("service 'Related work'", () => {
-  const p = (permission: boolean, services: string[]): Project => ({ name: "x", category: "c", overview: "o", ourContribution: "c", deliverables: [], outcome: "r", images: [], services, permission });
+  const p = (permission: boolean, services: string[]): Project => ({ slug: "x", client: "c", title: "x", summary: "s", challenge: "c", approach: "a", outcome: "r", images: [], services, permission });
   it("needs a permitted project for that service", () => {
     expect(projectsForService("software-and-web", [])).toHaveLength(0);
     expect(projectsForService("software-and-web", [p(false, ["software-and-web"])])).toHaveLength(0);

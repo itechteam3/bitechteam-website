@@ -10,6 +10,7 @@
 import Arrow from "../components/Arrow.astro";
 import PageHero from "../components/PageHero.astro";
 import ReviewCard from "../components/ReviewCard.astro";
+import { reviewsPage } from "../content/forms";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { PUBLISHED_REVIEWS, ratingSummary, reviewsVisible } from "../lib/reviews/published";
 
@@ -22,7 +23,7 @@ const summary = ratingSummary(PUBLISHED_REVIEWS);
 
 <BaseLayout page="/reviews">
   <div class="container-site flex flex-col pt-5 pb-8 max-md:!px-4 lg:pt-[38px] lg:pb-[70px]">
-    <PageHero eyebrow="Reviews" title="What clients say" lead="Reviews from people BiTechTeam has worked with, published with their permission." actions={[{ label: "Leave a review", href: "/review" }]} />
+    <PageHero {...reviewsPage.hero} />
 
     <section aria-labelledby="all-reviews" class="mt-8 lg:mt-[34px]">
       <div class="flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
@@ -41,7 +42,7 @@ const summary = ratingSummary(PUBLISHED_REVIEWS);
       <ul class="mt-4 grid gap-3 md:grid-cols-2 lg:mt-6 lg:grid-cols-3 lg:gap-4">
         {PUBLISHED_REVIEWS.map((r) => <li class="flex"><ReviewCard review={r} class="w-full" /></li>)}
       </ul>
-      <a href="/review" class="mt-6 inline-flex min-h-11 items-center gap-2 text-[13px] font-semibold text-primary-dark underline">Worked with us? Leave a review <Arrow /></a>
+      <a href="/review" class="mt-6 inline-flex min-h-11 items-center gap-2 text-[13px] font-semibold text-primary-dark underline">{reviewsPage.leaveLink} <Arrow /></a>
     </section>
   </div>
 </BaseLayout>

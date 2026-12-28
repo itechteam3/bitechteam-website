@@ -1,0 +1,4375 @@
+{
+  "version": 1,
+  "pages": {
+    "home": {
+      "label": "Home",
+      "path": "/",
+      "spec": {
+        "t": "obj",
+        "f": {
+          "hero": {
+            "t": "obj",
+            "f": {
+              "eyebrow": {
+                "t": "s",
+                "max": 80
+              },
+              "headline": {
+                "t": "text",
+                "max": 200
+              },
+              "subheading": {
+                "t": "s",
+                "max": 500
+              },
+              "primary": {
+                "t": "obj",
+                "f": {
+                  "label": {
+                    "t": "s",
+                    "max": 80
+                  },
+                  "href": {
+                    "t": "href"
+                  }
+                },
+                "opt": []
+              },
+              "secondary": {
+                "t": "obj",
+                "f": {
+                  "label": {
+                    "t": "s",
+                    "max": 80
+                  },
+                  "href": {
+                    "t": "href"
+                  }
+                },
+                "opt": []
+              },
+              "supporting": {
+                "t": "s",
+                "max": 200
+              },
+              "scrollCue": {
+                "t": "s",
+                "max": 80
+              },
+              "typing": {
+                "t": "obj",
+                "f": {
+                  "prefix": {
+                    "t": "s",
+                    "max": 80
+                  },
+                  "words": {
+                    "t": "list",
+                    "of": {
+                      "t": "s",
+                      "max": 80
+                    },
+                    "min": 1,
+                    "max": 14
+                  },
+                  "sentence": {
+                    "t": "s",
+                    "max": 200
+                  }
+                },
+                "opt": []
+              }
+            },
+            "opt": []
+          },
+          "services": {
+            "t": "obj",
+            "f": {
+              "eyebrow": {
+                "t": "s",
+                "max": 80
+              },
+              "heading": {
+                "t": "s",
+                "max": 200
+              },
+              "lead": {
+                "t": "s",
+                "max": 500
+              },
+              "cards": {
+                "t": "list",
+                "of": {
+                  "t": "obj",
+                  "f": {
+                    "title": {
+                      "t": "s",
+                      "max": 80
+                    },
+                    "body": {
+                      "t": "s",
+                      "max": 200
+                    },
+                    "href": {
+                      "t": "href"
+                    }
+                  },
+                  "opt": []
+                },
+                "min": 1,
+                "max": 10
+              }
+            },
+            "opt": []
+          },
+          "startBusiness": {
+            "t": "obj",
+            "f": {
+              "eyebrow": {
+                "t": "s",
+                "max": 80
+              },
+              "heading": {
+                "t": "s",
+                "max": 200
+              },
+              "body": {
+                "t": "s",
+                "max": 1500
+              },
+              "cta": {
+                "t": "obj",
+                "f": {
+                  "label": {
+                    "t": "s",
+                    "max": 80
+                  },
+                  "href": {
+                    "t": "href"
+                  }
+                },
+                "opt": []
+              },
+              "stepsLabel": {
+                "t": "s",
+                "max": 80
+              },
+              "steps": {
+                "t": "list",
+                "of": {
+                  "t": "s",
+                  "max": 80
+                },
+                "min": 1,
+                "max": 10
+              }
+            },
+            "opt": []
+          },
+          "techBand": {
+            "t": "obj",
+            "f": {
+              "label": {
+                "t": "s",
+                "max": 80
+              },
+              "items": {
+                "t": "list",
+                "of": {
+                  "t": "s",
+                  "max": 80
+                },
+                "min": 1,
+                "max": 26
+              }
+            },
+            "opt": []
+          },
+          "spotlight": {
+            "t": "obj",
+            "f": {
+              "eyebrow": {
+                "t": "text",
+                "max": 80
+              },
+              "heading": {
+                "t": "s",
+                "max": 80
+              },
+              "body": {
+                "t": "text",
+                "max": 500
+              },
+              "primary": {
+                "t": "obj",
+                "f": {
+                  "label": {
+                    "t": "s",
+                    "max": 80
+                  },
+                  "href": {
+                    "t": "href"
+                  }
+                },
+                "opt": []
+              }
+            },
+            "opt": []
+          },
+          "why": {
+            "t": "obj",
+            "f": {
+              "eyebrow": {
+                "t": "s",
+                "max": 80
+              },
+              "heading": {
+                "t": "s",
+                "max": 200
+              },
+              "lead": {
+                "t": "s",
+                "max": 200
+              },
+              "cards": {
+                "t": "list",
+                "of": {
+                  "t": "obj",
+                  "f": {
+                    "title": {
+                      "t": "s",
+                      "max": 80
+                    },
+                    "body": {
+                      "t": "s",
+                      "max": 200
+                    }
+                  },
+                  "opt": []
+                },
+                "min": 1,
+                "max": 8
+              }
+            },
+            "opt": []
+          },
+          "delivery": {
+            "t": "obj",
+            "f": {
+              "eyebrow": {
+                "t": "s",
+                "max": 80
+              },
+              "heading": {
+                "t": "s",
+                "max": 80
+              },
+              "lead": {
+                "t": "s",
+                "max": 500
+              },
+              "cards": {
+                "t": "list",
+                "of": {
+                  "t": "obj",
+                  "f": {
+                    "title": {
+                      "t": "s",
+                      "max": 80
+                    },
+                    "body": {
+                      "t": "text",
+                      "max": 200
+                    }
+                  },
+                  "opt": []
+                },
+                "min": 1,
+                "max": 7
+              }
+            },
+            "opt": []
+          },
+          "work": {
+            "t": "obj",
+            "f": {
+              "seeAll": {
+                "t": "obj",
+                "f": {
+                  "label": {
+                    "t": "s",
+                    "max": 80
+                  },
+                  "href": {
+                    "t": "href"
+                  }
+                },
+                "opt": []
+              }
+            },
+            "opt": []
+          },
+          "team": {
+            "t": "obj",
+            "f": {
+              "eyebrow": {
+                "t": "s",
+                "max": 80
+              },
+              "heading": {
+                "t": "text",
+                "max": 80
+              },
+              "body": {
+                "t": "text",
+                "max": 200
+              },
+              "link": {
+                "t": "obj",
+                "f": {
+                  "label": {
+                    "t": "s",
+                    "max": 80
+                  },
+                  "href": {
+                    "t": "href"
+                  }
+                },
+                "opt": []
+              }
+            },
+            "opt": []
+          },
+          "process": {
+            "t": "obj",
+            "f": {
+              "eyebrow": {
+                "t": "text",
+                "max": 80
+              },
+              "heading": {
+                "t": "text",
+                "max": 80
+              },
+              "lead": {
+                "t": "text",
+                "max": 200
+              },
+              "cards": {
+                "t": "list",
+                "of": {
+                  "t": "obj",
+                  "f": {
+                    "title": {
+                      "t": "s",
+                      "max": 80
+                    },
+                    "body": {
+                      "t": "text",
+                      "max": 80
+                    }
+                  },
+                  "opt": []
+                },
+                "min": 1,
+                "max": 10
+              }
+            },
+            "opt": []
+          },
+          "reviews": {
+            "t": "obj",
+            "f": {
+              "eyebrow": {
+                "t": "s",
+                "max": 80
+              },
+              "heading": {
+                "t": "s",
+                "max": 80
+              },
+              "listLabel": {
+                "t": "s",
+                "max": 80
+              },
+              "link": {
+                "t": "obj",
+                "f": {
+                  "label": {
+                    "t": "s",
+                    "max": 80
+                  },
+                  "href": {
+                    "t": "href"
+                  }
+                },
+                "opt": []
+              }
+            },
+            "opt": []
+          },
+          "clients": {
+            "t": "obj",
+            "f": {
+              "label": {
+                "t": "s",
+                "max": 80
+              }
+            },
+            "opt": []
+          },
+          "finalCta": {
+            "t": "obj",
+            "f": {
+              "eyebrow": {
+                "t": "s",
+                "max": 80
+              },
+              "heading": {
+                "t": "text",
+                "max": 80
+              },
+              "body": {
+                "t": "s",
+                "max": 500
+              }
+            },
+            "opt": []
+          }
+        },
+        "opt": []
+      }
+    },
+    "service-software-and-web": {
+      "label": "Service: Software & Web",
+      "path": "/services/software-and-web",
+      "spec": {
+        "t": "obj",
+        "f": {
+          "hero": {
+            "t": "obj",
+            "f": {
+              "eyebrow": {
+                "t": "s",
+                "max": 80
+              },
+              "title": {
+                "t": "s",
+                "max": 80
+              },
+              "actions": {
+                "t": "list",
+                "of": {
+                  "t": "obj",
+                  "f": {
+                    "label": {
+                      "t": "s",
+                      "max": 80
+                    },
+                    "href": {
+                      "t": "href"
+                    },
+                    "variant": {
+                      "t": "enum",
+                      "values": [
+                        "secondary"
+                      ]
+                    }
+                  },
+                  "opt": [
+                    "variant"
+                  ]
+                },
+                "min": 1,
+                "max": 6
+              }
+            },
+            "opt": []
+          },
+          "outcomes": {
+            "t": "obj",
+            "f": {
+              "eyebrow": {
+                "t": "s",
+                "max": 80
+              },
+              "heading": {
+                "t": "text",
+                "max": 200
+              },
+              "lead": {
+                "t": "text",
+                "max": 200
+              }
+            },
+            "opt": []
+          },
+          "scope": {
+            "t": "obj",
+            "f": {
+              "id": {
+                "t": "enum",
+                "values": [
+                  "deliverables"
+                ]
+              },
+              "eyebrow": {
+                "t": "s",
+                "max": 80
+              },
+              "heading": {
+                "t": "text",
+                "max": 80
+              },
+              "lead": {
+                "t": "s",
+                "max": 200
+              }
+            },
+            "opt": []
+          },
+          "process": {
+            "t": "obj",
+            "f": {
+              "eyebrow": {
+                "t": "text",
+                "max": 80
+              },
+              "heading": {
+                "t": "s",
+                "max": 80
+              },
+              "lead": {
+                "t": "text",
+                "max": 200
+              },
+              "cards": {
+                "t": "list",
+                "of": {
+                  "t": "obj",
+                  "f": {
+                    "title": {
+                      "t": "s",
+                      "max": 80
+                    },
+                    "body": {
+                      "t": "text",
+                      "max": 200
+                    }
+                  },
+                  "opt": []
+                },
+                "min": 1,
+                "max": 8
+              }
+            },
+            "opt": []
+          },
+          "work": {
+            "t": "obj",
+            "f": {
+              "eyebrow": {
+                "t": "text",
+                "max": 80
+              },
+              "heading": {
+                "t": "text",
+                "max": 80
+              },
+              "lead": {
+                "t": "text",
+                "max": 200
+              },
+              "caseStudy": {
+                "t": "s",
+                "max": 200
+              },
+              "related": {
+                "t": "obj",
+                "f": {
+                  "title": {
+                    "t": "s",
+                    "max": 80
+                  },
+                  "body": {
+                    "t": "s",
+                    "max": 200
+                  },
+                  "href": {
+                    "t": "href"
+                  }
+                },
+                "opt": []
+              }
+            },
+            "opt": []
+          },
+          "faq": {
+            "t": "obj",
+            "f": {
+              "eyebrow": {
+                "t": "s",
+                "max": 80
+              },
+              "heading": {
+                "t": "text",
+                "max": 80
+              },
+              "lead": {
+                "t": "text",
+                "max": 200
+              },
+              "cards": {
+                "t": "list",
+                "of": {
+                  "t": "obj",
+                  "f": {
+                    "title": {
+                      "t": "text",
+                      "max": 80
+                    },
+                    "body": {
+                      "t": "text",
+                      "max": 500
+                    }
+                  },
+                  "opt": []
+                },
+                "min": 1,
+                "max": 7
+              }
+            },
+            "opt": []
+          },
+          "cta": {
+            "t": "obj",
+            "f": {
+              "eyebrow": {
+                "t": "s",
+                "max": 80
+              },
+              "heading": {
+                "t": "s",
+                "max": 80
+              },
+              "lead": {
+                "t": "s",
+                "max": 200
+              }
+            },
+            "opt": []
+          }
+        },
+        "opt": []
+      }
+    },
+    "service-digital-marketing-and-content": {
+      "label": "Service: Digital Marketing & Content",
+      "path": "/services/digital-marketing-and-content",
+      "spec": {
+        "t": "obj",
+        "f": {
+          "hero": {
+            "t": "obj",
+            "f": {
+              "eyebrow": {
+                "t": "s",
+                "max": 80
+              },
+              "title": {
+                "t": "s",
+                "max": 80
+              },
+              "actions": {
+                "t": "list",
+                "of": {
+                  "t": "obj",
+                  "f": {
+                    "label": {
+                      "t": "s",
+                      "max": 80
+                    },
+                    "href": {
+                      "t": "href"
+                    },
+                    "variant": {
+                      "t": "enum",
+                      "values": [
+                        "secondary"
+                      ]
+                    }
+                  },
+                  "opt": [
+                    "variant"
+                  ]
+                },
+                "min": 1,
+                "max": 6
+              }
+            },
+            "opt": []
+          },
+          "outcomes": {
+            "t": "obj",
+            "f": {
+              "eyebrow": {
+                "t": "s",
+                "max": 80
+              },
+              "heading": {
+                "t": "s",
+                "max": 80
+              }
+            },
+            "opt": []
+          },
+          "scope": {
+            "t": "obj",
+            "f": {
+              "id": {
+                "t": "enum",
+                "values": [
+                  "deliverables"
+                ]
+              },
+              "eyebrow": {
+                "t": "s",
+                "max": 80
+              },
+              "heading": {
+                "t": "text",
+                "max": 80
+              },
+              "lead": {
+                "t": "s",
+                "max": 200
+              }
+            },
+            "opt": []
+          },
+          "process": {
+            "t": "obj",
+            "f": {
+              "eyebrow": {
+                "t": "text",
+                "max": 80
+              },
+              "heading": {
+                "t": "s",
+                "max": 80
+              },
+              "lead": {
+                "t": "s",
+                "max": 200
+              },
+              "cards": {
+                "t": "list",
+                "of": {
+                  "t": "obj",
+                  "f": {
+                    "title": {
+                      "t": "s",
+                      "max": 80
+                    },
+                    "body": {
+                      "t": "s",
+                      "max": 200
+                    }
+                  },
+                  "opt": []
+                },
+                "min": 1,
+                "max": 7
+              }
+            },
+            "opt": []
+          },
+          "work": {
+            "t": "obj",
+            "f": {
+              "eyebrow": {
+                "t": "text",
+                "max": 80
+              },
+              "heading": {
+                "t": "text",
+                "max": 80
+              },
+              "lead": {
+                "t": "text",
+                "max": 200
+              },
+              "caseStudy": {
+                "t": "s",
+                "max": 200
+              },
+              "related": {
+                "t": "obj",
+                "f": {
+                  "title": {
+                    "t": "s",
+                    "max": 80
+                  },
+                  "body": {
+                    "t": "s",
+                    "max": 200
+                  },
+                  "href": {
+                    "t": "href"
+                  }
+                },
+                "opt": []
+              }
+            },
+            "opt": []
+          },
+          "faq": {
+            "t": "obj",
+            "f": {
+              "eyebrow": {
+                "t": "s",
+                "max": 80
+              },
+              "heading": {
+                "t": "text",
+                "max": 80
+              },
+              "lead": {
+                "t": "text",
+                "max": 200
+              },
+              "cards": {
+                "t": "list",
+                "of": {
+                  "t": "obj",
+                  "f": {
+                    "title": {
+                      "t": "s",
+                      "max": 80
+                    },
+                    "body": {
+                      "t": "s",
+                      "max": 500
+                    }
+                  },
+                  "opt": []
+                },
+                "min": 1,
+                "max": 7
+              }
+            },
+            "opt": []
+          },
+          "cta": {
+            "t": "obj",
+            "f": {
+              "eyebrow": {
+                "t": "s",
+                "max": 80
+              },
+              "heading": {
+                "t": "s",
+                "max": 80
+              },
+              "lead": {
+                "t": "s",
+                "max": 200
+              }
+            },
+            "opt": []
+          }
+        },
+        "opt": []
+      }
+    },
+    "service-business-setup-and-development": {
+      "label": "Service: Business Setup & Development",
+      "path": "/services/business-setup-and-development",
+      "spec": {
+        "t": "obj",
+        "f": {
+          "hero": {
+            "t": "obj",
+            "f": {
+              "eyebrow": {
+                "t": "s",
+                "max": 80
+              },
+              "title": {
+                "t": "s",
+                "max": 80
+              },
+              "actions": {
+                "t": "list",
+                "of": {
+                  "t": "obj",
+                  "f": {
+                    "label": {
+                      "t": "s",
+                      "max": 80
+                    },
+                    "href": {
+                      "t": "href"
+                    },
+                    "variant": {
+                      "t": "enum",
+                      "values": [
+                        "secondary"
+                      ]
+                    }
+                  },
+                  "opt": [
+                    "variant"
+                  ]
+                },
+                "min": 1,
+                "max": 6
+              }
+            },
+            "opt": []
+          },
+          "outcomes": {
+            "t": "obj",
+            "f": {
+              "eyebrow": {
+                "t": "s",
+                "max": 80
+              },
+              "heading": {
+                "t": "s",
+                "max": 80
+              }
+            },
+            "opt": []
+          },
+          "scope": {
+            "t": "obj",
+            "f": {
+              "id": {
+                "t": "enum",
+                "values": [
+                  "deliverables"
+                ]
+              },
+              "eyebrow": {
+                "t": "s",
+                "max": 80
+              },
+              "heading": {
+                "t": "text",
+                "max": 80
+              },
+              "lead": {
+                "t": "s",
+                "max": 200
+              }
+            },
+            "opt": []
+          },
+          "process": {
+            "t": "obj",
+            "f": {
+              "eyebrow": {
+                "t": "text",
+                "max": 80
+              },
+              "heading": {
+                "t": "s",
+                "max": 80
+              },
+              "lead": {
+                "t": "s",
+                "max": 200
+              },
+              "cards": {
+                "t": "list",
+                "of": {
+                  "t": "obj",
+                  "f": {
+                    "title": {
+                      "t": "s",
+                      "max": 80
+                    },
+                    "body": {
+                      "t": "s",
+                      "max": 200
+                    }
+                  },
+                  "opt": []
+                },
+                "min": 1,
+                "max": 7
+              }
+            },
+            "opt": []
+          },
+          "work": {
+            "t": "obj",
+            "f": {
+              "eyebrow": {
+                "t": "text",
+                "max": 80
+              },
+              "heading": {
+                "t": "text",
+                "max": 80
+              },
+              "lead": {
+                "t": "text",
+                "max": 200
+              },
+              "caseStudy": {
+                "t": "s",
+                "max": 500
+              },
+              "related": {
+                "t": "obj",
+                "f": {
+                  "title": {
+                    "t": "s",
+                    "max": 80
+                  },
+                  "body": {
+                    "t": "s",
+                    "max": 200
+                  },
+                  "href": {
+                    "t": "href"
+                  }
+                },
+                "opt": []
+              }
+            },
+            "opt": []
+          },
+          "faq": {
+            "t": "obj",
+            "f": {
+              "eyebrow": {
+                "t": "s",
+                "max": 80
+              },
+              "heading": {
+                "t": "text",
+                "max": 80
+              },
+              "lead": {
+                "t": "text",
+                "max": 200
+              },
+              "cards": {
+                "t": "list",
+                "of": {
+                  "t": "obj",
+                  "f": {
+                    "title": {
+                      "t": "s",
+                      "max": 80
+                    },
+                    "body": {
+                      "t": "s",
+                      "max": 500
+                    }
+                  },
+                  "opt": []
+                },
+                "min": 1,
+                "max": 7
+              }
+            },
+            "opt": []
+          },
+          "cta": {
+            "t": "obj",
+            "f": {
+              "eyebrow": {
+                "t": "s",
+                "max": 80
+              },
+              "heading": {
+                "t": "s",
+                "max": 80
+              },
+              "lead": {
+                "t": "s",
+                "max": 200
+              }
+            },
+            "opt": []
+          }
+        },
+        "opt": []
+      }
+    },
+    "service-data-and-ai-automation": {
+      "label": "Service: Data & AI Automation",
+      "path": "/services/data-and-ai-automation",
+      "spec": {
+        "t": "obj",
+        "f": {
+          "hero": {
+            "t": "obj",
+            "f": {
+              "eyebrow": {
+                "t": "s",
+                "max": 80
+              },
+              "title": {
+                "t": "s",
+                "max": 80
+              },
+              "actions": {
+                "t": "list",
+                "of": {
+                  "t": "obj",
+                  "f": {
+                    "label": {
+                      "t": "s",
+                      "max": 80
+                    },
+                    "href": {
+                      "t": "href"
+                    },
+                    "variant": {
+                      "t": "enum",
+                      "values": [
+                        "secondary"
+                      ]
+                    }
+                  },
+                  "opt": [
+                    "variant"
+                  ]
+                },
+                "min": 1,
+                "max": 6
+              }
+            },
+            "opt": []
+          },
+          "outcomes": {
+            "t": "obj",
+            "f": {
+              "eyebrow": {
+                "t": "s",
+                "max": 80
+              },
+              "heading": {
+                "t": "s",
+                "max": 80
+              }
+            },
+            "opt": []
+          },
+          "scope": {
+            "t": "obj",
+            "f": {
+              "id": {
+                "t": "enum",
+                "values": [
+                  "deliverables"
+                ]
+              },
+              "eyebrow": {
+                "t": "s",
+                "max": 80
+              },
+              "heading": {
+                "t": "text",
+                "max": 80
+              },
+              "lead": {
+                "t": "s",
+                "max": 200
+              }
+            },
+            "opt": []
+          },
+          "process": {
+            "t": "obj",
+            "f": {
+              "eyebrow": {
+                "t": "text",
+                "max": 80
+              },
+              "heading": {
+                "t": "s",
+                "max": 80
+              },
+              "lead": {
+                "t": "s",
+                "max": 200
+              },
+              "cards": {
+                "t": "list",
+                "of": {
+                  "t": "obj",
+                  "f": {
+                    "title": {
+                      "t": "s",
+                      "max": 80
+                    },
+                    "body": {
+                      "t": "s",
+                      "max": 200
+                    }
+                  },
+                  "opt": []
+                },
+                "min": 1,
+                "max": 7
+              }
+            },
+            "opt": []
+          },
+          "work": {
+            "t": "obj",
+            "f": {
+              "eyebrow": {
+                "t": "text",
+                "max": 80
+              },
+              "heading": {
+                "t": "text",
+                "max": 80
+              },
+              "lead": {
+                "t": "text",
+                "max": 200
+              },
+              "caseStudy": {
+                "t": "s",
+                "max": 200
+              },
+              "related": {
+                "t": "obj",
+                "f": {
+                  "title": {
+                    "t": "s",
+                    "max": 80
+                  },
+                  "body": {
+                    "t": "s",
+                    "max": 200
+                  },
+                  "href": {
+                    "t": "href"
+                  }
+                },
+                "opt": []
+              }
+            },
+            "opt": []
+          },
+          "faq": {
+            "t": "obj",
+            "f": {
+              "eyebrow": {
+                "t": "s",
+                "max": 80
+              },
+              "heading": {
+                "t": "text",
+                "max": 80
+              },
+              "lead": {
+                "t": "text",
+                "max": 200
+              },
+              "cards": {
+                "t": "list",
+                "of": {
+                  "t": "obj",
+                  "f": {
+                    "title": {
+                      "t": "s",
+                      "max": 80
+                    },
+                    "body": {
+                      "t": "s",
+                      "max": 500
+                    }
+                  },
+                  "opt": []
+                },
+                "min": 1,
+                "max": 7
+              }
+            },
+            "opt": []
+          },
+          "cta": {
+            "t": "obj",
+            "f": {
+              "eyebrow": {
+                "t": "s",
+                "max": 80
+              },
+              "heading": {
+                "t": "s",
+                "max": 80
+              },
+              "lead": {
+                "t": "s",
+                "max": 200
+              }
+            },
+            "opt": []
+          }
+        },
+        "opt": []
+      }
+    },
+    "service-training-and-consultancy": {
+      "label": "Service: Training & Consultancy",
+      "path": "/services/training-and-consultancy",
+      "spec": {
+        "t": "obj",
+        "f": {
+          "hero": {
+            "t": "obj",
+            "f": {
+              "eyebrow": {
+                "t": "s",
+                "max": 80
+              },
+              "title": {
+                "t": "s",
+                "max": 80
+              },
+              "actions": {
+                "t": "list",
+                "of": {
+                  "t": "obj",
+                  "f": {
+                    "label": {
+                      "t": "s",
+                      "max": 80
+                    },
+                    "href": {
+                      "t": "href"
+                    },
+                    "variant": {
+                      "t": "enum",
+                      "values": [
+                        "secondary"
+                      ]
+                    }
+                  },
+                  "opt": [
+                    "variant"
+                  ]
+                },
+                "min": 1,
+                "max": 6
+              }
+            },
+            "opt": []
+          },
+          "outcomes": {
+            "t": "obj",
+            "f": {
+              "eyebrow": {
+                "t": "s",
+                "max": 80
+              },
+              "heading": {
+                "t": "s",
+                "max": 80
+              }
+            },
+            "opt": []
+          },
+          "scope": {
+            "t": "obj",
+            "f": {
+              "id": {
+                "t": "enum",
+                "values": [
+                  "deliverables"
+                ]
+              },
+              "eyebrow": {
+                "t": "s",
+                "max": 80
+              },
+              "heading": {
+                "t": "text",
+                "max": 80
+              },
+              "lead": {
+                "t": "s",
+                "max": 200
+              }
+            },
+            "opt": []
+          },
+          "process": {
+            "t": "obj",
+            "f": {
+              "eyebrow": {
+                "t": "text",
+                "max": 80
+              },
+              "heading": {
+                "t": "s",
+                "max": 80
+              },
+              "lead": {
+                "t": "s",
+                "max": 200
+              },
+              "cards": {
+                "t": "list",
+                "of": {
+                  "t": "obj",
+                  "f": {
+                    "title": {
+                      "t": "s",
+                      "max": 80
+                    },
+                    "body": {
+                      "t": "s",
+                      "max": 200
+                    }
+                  },
+                  "opt": []
+                },
+                "min": 1,
+                "max": 7
+              }
+            },
+            "opt": []
+          },
+          "work": {
+            "t": "obj",
+            "f": {
+              "eyebrow": {
+                "t": "text",
+                "max": 80
+              },
+              "heading": {
+                "t": "text",
+                "max": 80
+              },
+              "lead": {
+                "t": "text",
+                "max": 200
+              },
+              "caseStudy": {
+                "t": "s",
+                "max": 200
+              },
+              "related": {
+                "t": "obj",
+                "f": {
+                  "title": {
+                    "t": "s",
+                    "max": 80
+                  },
+                  "body": {
+                    "t": "s",
+                    "max": 200
+                  },
+                  "href": {
+                    "t": "href"
+                  }
+                },
+                "opt": []
+              }
+            },
+            "opt": []
+          },
+          "faq": {
+            "t": "obj",
+            "f": {
+              "eyebrow": {
+                "t": "s",
+                "max": 80
+              },
+              "heading": {
+                "t": "text",
+                "max": 80
+              },
+              "lead": {
+                "t": "text",
+                "max": 200
+              },
+              "cards": {
+                "t": "list",
+                "of": {
+                  "t": "obj",
+                  "f": {
+                    "title": {
+                      "t": "s",
+                      "max": 80
+                    },
+                    "body": {
+                      "t": "s",
+                      "max": 500
+                    }
+                  },
+                  "opt": []
+                },
+                "min": 1,
+                "max": 7
+              }
+            },
+            "opt": []
+          },
+          "cta": {
+            "t": "obj",
+            "f": {
+              "eyebrow": {
+                "t": "s",
+                "max": 80
+              },
+              "heading": {
+                "t": "s",
+                "max": 80
+              },
+              "lead": {
+                "t": "s",
+                "max": 200
+              }
+            },
+            "opt": []
+          }
+        },
+        "opt": []
+      }
+    },
+    "services": {
+      "label": "Services",
+      "path": "/services",
+      "spec": {
+        "t": "obj",
+        "f": {
+          "hero": {
+            "t": "obj",
+            "f": {
+              "eyebrow": {
+                "t": "s",
+                "max": 80
+              },
+              "title": {
+                "t": "s",
+                "max": 80
+              },
+              "lead": {
+                "t": "s",
+                "max": 200
+              },
+              "actions": {
+                "t": "list",
+                "of": {
+                  "t": "obj",
+                  "f": {
+                    "label": {
+                      "t": "s",
+                      "max": 80
+                    },
+                    "href": {
+                      "t": "href"
+                    },
+                    "variant": {
+                      "t": "enum",
+                      "values": [
+                        "secondary"
+                      ]
+                    }
+                  },
+                  "opt": [
+                    "variant"
+                  ]
+                },
+                "min": 1,
+                "max": 6
+              }
+            },
+            "opt": []
+          },
+          "overview": {
+            "t": "obj",
+            "f": {
+              "eyebrow": {
+                "t": "s",
+                "max": 80
+              },
+              "heading": {
+                "t": "s",
+                "max": 200
+              },
+              "lead": {
+                "t": "s",
+                "max": 200
+              }
+            },
+            "opt": []
+          },
+          "engagement": {
+            "t": "obj",
+            "f": {
+              "id": {
+                "t": "enum",
+                "values": [
+                  "how-it-works"
+                ]
+              },
+              "eyebrow": {
+                "t": "s",
+                "max": 80
+              },
+              "heading": {
+                "t": "s",
+                "max": 200
+              },
+              "lead": {
+                "t": "s",
+                "max": 200
+              },
+              "cards": {
+                "t": "list",
+                "of": {
+                  "t": "obj",
+                  "f": {
+                    "title": {
+                      "t": "s",
+                      "max": 80
+                    },
+                    "body": {
+                      "t": "s",
+                      "max": 200
+                    }
+                  },
+                  "opt": []
+                },
+                "min": 1,
+                "max": 7
+              }
+            },
+            "opt": []
+          },
+          "pathways": {
+            "t": "obj",
+            "f": {
+              "eyebrow": {
+                "t": "s",
+                "max": 80
+              },
+              "heading": {
+                "t": "s",
+                "max": 200
+              },
+              "lead": {
+                "t": "s",
+                "max": 500
+              },
+              "cards": {
+                "t": "list",
+                "of": {
+                  "t": "obj",
+                  "f": {
+                    "tag": {
+                      "t": "s",
+                      "max": 80
+                    },
+                    "title": {
+                      "t": "s",
+                      "max": 80
+                    },
+                    "body": {
+                      "t": "s",
+                      "max": 500
+                    }
+                  },
+                  "opt": []
+                },
+                "min": 1,
+                "max": 6
+              }
+            },
+            "opt": []
+          },
+          "faq": {
+            "t": "obj",
+            "f": {
+              "eyebrow": {
+                "t": "s",
+                "max": 80
+              },
+              "heading": {
+                "t": "s",
+                "max": 80
+              },
+              "lead": {
+                "t": "s",
+                "max": 200
+              },
+              "cards": {
+                "t": "list",
+                "of": {
+                  "t": "obj",
+                  "f": {
+                    "title": {
+                      "t": "s",
+                      "max": 80
+                    },
+                    "body": {
+                      "t": "s",
+                      "max": 200
+                    }
+                  },
+                  "opt": []
+                },
+                "min": 1,
+                "max": 7
+              }
+            },
+            "opt": []
+          },
+          "cta": {
+            "t": "obj",
+            "f": {
+              "eyebrow": {
+                "t": "s",
+                "max": 80
+              },
+              "heading": {
+                "t": "s",
+                "max": 80
+              },
+              "lead": {
+                "t": "s",
+                "max": 200
+              }
+            },
+            "opt": []
+          }
+        },
+        "opt": []
+      }
+    },
+    "start-a-business": {
+      "label": "Start a Business",
+      "path": "/start-a-business",
+      "spec": {
+        "t": "obj",
+        "f": {
+          "hero": {
+            "t": "obj",
+            "f": {
+              "eyebrow": {
+                "t": "s",
+                "max": 80
+              },
+              "title": {
+                "t": "s",
+                "max": 80
+              },
+              "intro": {
+                "t": "s",
+                "max": 200
+              },
+              "lead": {
+                "t": "s",
+                "max": 500
+              },
+              "actions": {
+                "t": "list",
+                "of": {
+                  "t": "obj",
+                  "f": {
+                    "label": {
+                      "t": "s",
+                      "max": 80
+                    },
+                    "href": {
+                      "t": "href"
+                    },
+                    "variant": {
+                      "t": "enum",
+                      "values": [
+                        "secondary"
+                      ]
+                    }
+                  },
+                  "opt": [
+                    "variant"
+                  ]
+                },
+                "min": 1,
+                "max": 6
+              }
+            },
+            "opt": []
+          },
+          "foundation": {
+            "t": "obj",
+            "f": {
+              "eyebrow": {
+                "t": "s",
+                "max": 80
+              },
+              "heading": {
+                "t": "s",
+                "max": 80
+              },
+              "cards": {
+                "t": "list",
+                "of": {
+                  "t": "obj",
+                  "f": {
+                    "title": {
+                      "t": "s",
+                      "max": 80
+                    },
+                    "body": {
+                      "t": "s",
+                      "max": 500
+                    },
+                    "tag": {
+                      "t": "s",
+                      "max": 80
+                    },
+                    "href": {
+                      "t": "href"
+                    }
+                  },
+                  "opt": [
+                    "href",
+                    "tag"
+                  ]
+                },
+                "min": 1,
+                "max": 14
+              }
+            },
+            "opt": []
+          },
+          "how": {
+            "t": "obj",
+            "f": {
+              "id": {
+                "t": "enum",
+                "values": [
+                  "how-it-works"
+                ]
+              },
+              "eyebrow": {
+                "t": "s",
+                "max": 80
+              },
+              "heading": {
+                "t": "s",
+                "max": 80
+              },
+              "cards": {
+                "t": "list",
+                "of": {
+                  "t": "obj",
+                  "f": {
+                    "title": {
+                      "t": "s",
+                      "max": 80
+                    },
+                    "body": {
+                      "t": "s",
+                      "max": 200
+                    }
+                  },
+                  "opt": []
+                },
+                "min": 1,
+                "max": 10
+              },
+              "cta": {
+                "t": "obj",
+                "f": {
+                  "label": {
+                    "t": "s",
+                    "max": 80
+                  },
+                  "href": {
+                    "t": "href"
+                  }
+                },
+                "opt": []
+              }
+            },
+            "opt": []
+          },
+          "trust": {
+            "t": "s",
+            "max": 500
+          },
+          "form": {
+            "t": "obj",
+            "f": {
+              "eyebrow": {
+                "t": "s",
+                "max": 80
+              },
+              "heading": {
+                "t": "s",
+                "max": 80
+              },
+              "lead": {
+                "t": "s",
+                "max": 200
+              },
+              "submit": {
+                "t": "s",
+                "max": 80
+              },
+              "privacy": {
+                "t": "s",
+                "max": 500
+              },
+              "groups": {
+                "t": "obj",
+                "f": {
+                  "aboutYou": {
+                    "t": "s",
+                    "max": 80
+                  },
+                  "stage": {
+                    "t": "s",
+                    "max": 80
+                  },
+                  "business": {
+                    "t": "s",
+                    "max": 80
+                  },
+                  "help": {
+                    "t": "s",
+                    "max": 80
+                  },
+                  "plans": {
+                    "t": "s",
+                    "max": 80
+                  }
+                },
+                "opt": []
+              },
+              "fields": {
+                "t": "obj",
+                "f": {
+                  "name": {
+                    "t": "obj",
+                    "f": {
+                      "label": {
+                        "t": "s",
+                        "max": 80
+                      },
+                      "placeholder": {
+                        "t": "s",
+                        "max": 80
+                      }
+                    },
+                    "opt": []
+                  },
+                  "email": {
+                    "t": "obj",
+                    "f": {
+                      "label": {
+                        "t": "s",
+                        "max": 80
+                      },
+                      "placeholder": {
+                        "t": "s",
+                        "max": 80
+                      }
+                    },
+                    "opt": []
+                  },
+                  "phone": {
+                    "t": "obj",
+                    "f": {
+                      "label": {
+                        "t": "s",
+                        "max": 80
+                      },
+                      "placeholder": {
+                        "t": "s",
+                        "max": 80
+                      },
+                      "hint": {
+                        "t": "s",
+                        "max": 80
+                      }
+                    },
+                    "opt": []
+                  },
+                  "contactMethod": {
+                    "t": "obj",
+                    "f": {
+                      "label": {
+                        "t": "s",
+                        "max": 80
+                      }
+                    },
+                    "opt": []
+                  },
+                  "businessName": {
+                    "t": "obj",
+                    "f": {
+                      "label": {
+                        "t": "s",
+                        "max": 80
+                      },
+                      "placeholder": {
+                        "t": "s",
+                        "max": 80
+                      }
+                    },
+                    "opt": []
+                  },
+                  "industry": {
+                    "t": "obj",
+                    "f": {
+                      "label": {
+                        "t": "s",
+                        "max": 80
+                      },
+                      "placeholder": {
+                        "t": "s",
+                        "max": 80
+                      }
+                    },
+                    "opt": []
+                  },
+                  "idea": {
+                    "t": "obj",
+                    "f": {
+                      "label": {
+                        "t": "s",
+                        "max": 80
+                      },
+                      "placeholder": {
+                        "t": "s",
+                        "max": 200
+                      }
+                    },
+                    "opt": []
+                  },
+                  "services": {
+                    "t": "obj",
+                    "f": {
+                      "hint": {
+                        "t": "s",
+                        "max": 80
+                      }
+                    },
+                    "opt": []
+                  },
+                  "budget": {
+                    "t": "obj",
+                    "f": {
+                      "label": {
+                        "t": "s",
+                        "max": 80
+                      },
+                      "placeholder": {
+                        "t": "s",
+                        "max": 80
+                      }
+                    },
+                    "opt": []
+                  },
+                  "launchDate": {
+                    "t": "obj",
+                    "f": {
+                      "label": {
+                        "t": "s",
+                        "max": 80
+                      }
+                    },
+                    "opt": []
+                  },
+                  "message": {
+                    "t": "obj",
+                    "f": {
+                      "label": {
+                        "t": "s",
+                        "max": 80
+                      },
+                      "placeholder": {
+                        "t": "s",
+                        "max": 80
+                      }
+                    },
+                    "opt": []
+                  }
+                },
+                "opt": []
+              },
+              "consent": {
+                "t": "s",
+                "max": 200
+              },
+              "privacyLink": {
+                "t": "obj",
+                "f": {
+                  "before": {
+                    "t": "s",
+                    "max": 80
+                  },
+                  "label": {
+                    "t": "s",
+                    "max": 80
+                  }
+                },
+                "opt": []
+              },
+              "options": {
+                "t": "obj",
+                "f": {
+                  "contactMethods": {
+                    "t": "obj",
+                    "f": {
+                      "email": {
+                        "t": "s",
+                        "max": 80
+                      },
+                      "phone": {
+                        "t": "s",
+                        "max": 80
+                      },
+                      "whatsapp": {
+                        "t": "s",
+                        "max": 80
+                      }
+                    },
+                    "opt": []
+                  },
+                  "stages": {
+                    "t": "obj",
+                    "f": {
+                      "idea": {
+                        "t": "s",
+                        "max": 80
+                      },
+                      "preparing": {
+                        "t": "s",
+                        "max": 80
+                      },
+                      "registered": {
+                        "t": "s",
+                        "max": 80
+                      },
+                      "operating": {
+                        "t": "s",
+                        "max": 80
+                      }
+                    },
+                    "opt": []
+                  },
+                  "services": {
+                    "t": "obj",
+                    "f": {
+                      "business-planning": {
+                        "t": "s",
+                        "max": 80
+                      },
+                      "cac-registration": {
+                        "t": "s",
+                        "max": 80
+                      },
+                      "domain-hosting": {
+                        "t": "s",
+                        "max": 80
+                      },
+                      "branding": {
+                        "t": "s",
+                        "max": 80
+                      },
+                      "website-app": {
+                        "t": "s",
+                        "max": 80
+                      },
+                      "digital-marketing": {
+                        "t": "s",
+                        "max": 80
+                      },
+                      "business-tools": {
+                        "t": "s",
+                        "max": 80
+                      },
+                      "consultancy-other": {
+                        "t": "s",
+                        "max": 80
+                      }
+                    },
+                    "opt": []
+                  }
+                },
+                "opt": []
+              }
+            },
+            "opt": []
+          },
+          "confirmation": {
+            "t": "obj",
+            "f": {
+              "eyebrow": {
+                "t": "s",
+                "max": 80
+              },
+              "heading": {
+                "t": "s",
+                "max": 200
+              },
+              "body": {
+                "t": "s",
+                "max": 500
+              },
+              "note": {
+                "t": "s",
+                "max": 500
+              }
+            },
+            "opt": []
+          },
+          "thanks": {
+            "t": "obj",
+            "f": {
+              "addSomething": {
+                "t": "s",
+                "max": 80
+              },
+              "links": {
+                "t": "list",
+                "of": {
+                  "t": "obj",
+                  "f": {
+                    "label": {
+                      "t": "s",
+                      "max": 80
+                    },
+                    "href": {
+                      "t": "href"
+                    }
+                  },
+                  "opt": []
+                },
+                "min": 1,
+                "max": 7
+              }
+            },
+            "opt": []
+          }
+        },
+        "opt": []
+      }
+    },
+    "packages": {
+      "label": "Packages",
+      "path": "/packages",
+      "spec": {
+        "t": "obj",
+        "f": {
+          "hero": {
+            "t": "obj",
+            "f": {
+              "eyebrow": {
+                "t": "s",
+                "max": 80
+              },
+              "title": {
+                "t": "s",
+                "max": 80
+              },
+              "lead": {
+                "t": "s",
+                "max": 200
+              },
+              "actions": {
+                "t": "list",
+                "of": {
+                  "t": "obj",
+                  "f": {
+                    "label": {
+                      "t": "s",
+                      "max": 80
+                    },
+                    "href": {
+                      "t": "href"
+                    },
+                    "variant": {
+                      "t": "enum",
+                      "values": [
+                        "secondary"
+                      ]
+                    }
+                  },
+                  "opt": [
+                    "variant"
+                  ]
+                },
+                "min": 1,
+                "max": 6
+              }
+            },
+            "opt": []
+          },
+          "find": {
+            "t": "obj",
+            "f": {
+              "heading": {
+                "t": "s",
+                "max": 80
+              },
+              "lead": {
+                "t": "s",
+                "max": 200
+              }
+            },
+            "opt": []
+          },
+          "how": {
+            "t": "obj",
+            "f": {
+              "id": {
+                "t": "enum",
+                "values": [
+                  "how-it-works"
+                ]
+              },
+              "heading": {
+                "t": "s",
+                "max": 80
+              },
+              "lead": {
+                "t": "s",
+                "max": 200
+              },
+              "cards": {
+                "t": "list",
+                "of": {
+                  "t": "obj",
+                  "f": {
+                    "title": {
+                      "t": "s",
+                      "max": 80
+                    },
+                    "body": {
+                      "t": "s",
+                      "max": 200
+                    },
+                    "icon": {
+                      "t": "enum",
+                      "values": [
+                        "filter",
+                        "message",
+                        "shield"
+                      ]
+                    }
+                  },
+                  "opt": []
+                },
+                "min": 1,
+                "max": 7
+              }
+            },
+            "opt": []
+          },
+          "packages": {
+            "t": "obj",
+            "f": {
+              "fast-service": {
+                "t": "obj",
+                "f": {
+                  "name": {
+                    "t": "s",
+                    "max": 80
+                  },
+                  "details": {
+                    "t": "s",
+                    "max": 200
+                  }
+                },
+                "opt": []
+              },
+              "brand-and-content": {
+                "t": "obj",
+                "f": {
+                  "name": {
+                    "t": "s",
+                    "max": 80
+                  },
+                  "details": {
+                    "t": "s",
+                    "max": 200
+                  }
+                },
+                "opt": []
+              },
+              "web-and-software": {
+                "t": "obj",
+                "f": {
+                  "name": {
+                    "t": "s",
+                    "max": 80
+                  },
+                  "details": {
+                    "t": "s",
+                    "max": 200
+                  }
+                },
+                "opt": []
+              },
+              "business-set-up": {
+                "t": "obj",
+                "f": {
+                  "name": {
+                    "t": "s",
+                    "max": 80
+                  },
+                  "details": {
+                    "t": "s",
+                    "max": 1500
+                  },
+                  "partner": {
+                    "t": "s",
+                    "max": 200
+                  }
+                },
+                "opt": []
+              }
+            },
+            "opt": []
+          },
+          "terms": {
+            "t": "obj",
+            "f": {
+              "price": {
+                "t": "s",
+                "max": 80
+              },
+              "delivery": {
+                "t": "s",
+                "max": 500
+              }
+            },
+            "opt": []
+          },
+          "filters": {
+            "t": "obj",
+            "f": {
+              "groupLabel": {
+                "t": "s",
+                "max": 80
+              },
+              "duration": {
+                "t": "obj",
+                "f": {
+                  "label": {
+                    "t": "s",
+                    "max": 80
+                  },
+                  "all": {
+                    "t": "s",
+                    "max": 80
+                  }
+                },
+                "opt": []
+              },
+              "category": {
+                "t": "obj",
+                "f": {
+                  "label": {
+                    "t": "s",
+                    "max": 80
+                  },
+                  "all": {
+                    "t": "s",
+                    "max": 80
+                  }
+                },
+                "opt": []
+              },
+              "service": {
+                "t": "obj",
+                "f": {
+                  "label": {
+                    "t": "s",
+                    "max": 80
+                  },
+                  "all": {
+                    "t": "s",
+                    "max": 80
+                  }
+                },
+                "opt": []
+              },
+              "none": {
+                "t": "s",
+                "max": 80
+              }
+            },
+            "opt": []
+          },
+          "requestQuote": {
+            "t": "s",
+            "max": 80
+          },
+          "empty": {
+            "t": "obj",
+            "f": {
+              "before": {
+                "t": "s",
+                "max": 200
+              },
+              "link": {
+                "t": "s",
+                "max": 80
+              },
+              "after": {
+                "t": "s",
+                "max": 80
+              }
+            },
+            "opt": []
+          }
+        },
+        "opt": []
+      }
+    },
+    "work": {
+      "label": "Work (Selected Work)",
+      "path": "/work",
+      "spec": {
+        "t": "obj",
+        "f": {
+          "section": {
+            "t": "obj",
+            "f": {
+              "eyebrow": {
+                "t": "s",
+                "max": 80
+              },
+              "heading": {
+                "t": "s",
+                "max": 200
+              },
+              "lead": {
+                "t": "s",
+                "max": 500
+              }
+            },
+            "opt": []
+          },
+          "labels": {
+            "t": "obj",
+            "f": {
+              "challenge": {
+                "t": "s",
+                "max": 80
+              },
+              "approach": {
+                "t": "s",
+                "max": 80
+              },
+              "outcome": {
+                "t": "s",
+                "max": 80
+              },
+              "services": {
+                "t": "s",
+                "max": 80
+              },
+              "visit": {
+                "t": "s",
+                "max": 80
+              },
+              "readMore": {
+                "t": "s",
+                "max": 80
+              },
+              "back": {
+                "t": "s",
+                "max": 80
+              }
+            },
+            "opt": []
+          }
+        },
+        "opt": []
+      }
+    },
+    "ready-cta": {
+      "label": "Shared: “Ready to move forward?” block",
+      "path": "",
+      "spec": {
+        "t": "obj",
+        "f": {
+          "heading": {
+            "t": "s",
+            "max": 80
+          },
+          "lead": {
+            "t": "s",
+            "max": 200
+          },
+          "card": {
+            "t": "obj",
+            "f": {
+              "title": {
+                "t": "s",
+                "max": 80
+              },
+              "body": {
+                "t": "s",
+                "max": 200
+              },
+              "href": {
+                "t": "href"
+              }
+            },
+            "opt": []
+          }
+        },
+        "opt": []
+      }
+    },
+    "about": {
+      "label": "About",
+      "path": "/about",
+      "spec": {
+        "t": "obj",
+        "f": {
+          "hero": {
+            "t": "obj",
+            "f": {
+              "eyebrow": {
+                "t": "s",
+                "max": 80
+              },
+              "title": {
+                "t": "s",
+                "max": 80
+              },
+              "lead": {
+                "t": "s",
+                "max": 500
+              },
+              "actions": {
+                "t": "list",
+                "of": {
+                  "t": "obj",
+                  "f": {
+                    "label": {
+                      "t": "s",
+                      "max": 80
+                    },
+                    "href": {
+                      "t": "href"
+                    },
+                    "variant": {
+                      "t": "enum",
+                      "values": [
+                        "secondary"
+                      ]
+                    }
+                  },
+                  "opt": [
+                    "variant"
+                  ]
+                },
+                "min": 1,
+                "max": 6
+              }
+            },
+            "opt": []
+          },
+          "story": {
+            "t": "obj",
+            "f": {
+              "heading": {
+                "t": "s",
+                "max": 80
+              },
+              "story": {
+                "t": "s",
+                "max": 1500
+              },
+              "mission": {
+                "t": "obj",
+                "f": {
+                  "title": {
+                    "t": "s",
+                    "max": 80
+                  },
+                  "body": {
+                    "t": "s",
+                    "max": 500
+                  }
+                },
+                "opt": []
+              },
+              "vision": {
+                "t": "obj",
+                "f": {
+                  "title": {
+                    "t": "s",
+                    "max": 80
+                  },
+                  "body": {
+                    "t": "s",
+                    "max": 500
+                  }
+                },
+                "opt": []
+              },
+              "how": {
+                "t": "obj",
+                "f": {
+                  "title": {
+                    "t": "s",
+                    "max": 80
+                  },
+                  "body": {
+                    "t": "s",
+                    "max": 200
+                  }
+                },
+                "opt": []
+              }
+            },
+            "opt": []
+          },
+          "values": {
+            "t": "obj",
+            "f": {
+              "heading": {
+                "t": "s",
+                "max": 80
+              },
+              "cards": {
+                "t": "list",
+                "of": {
+                  "t": "obj",
+                  "f": {
+                    "title": {
+                      "t": "s",
+                      "max": 80
+                    },
+                    "body": {
+                      "t": "s",
+                      "max": 200
+                    }
+                  },
+                  "opt": []
+                },
+                "min": 1,
+                "max": 8
+              }
+            },
+            "opt": []
+          },
+          "facts": {
+            "t": "obj",
+            "f": {
+              "heading": {
+                "t": "s",
+                "max": 80
+              },
+              "lead": {
+                "t": "s",
+                "max": 80
+              },
+              "line": {
+                "t": "s",
+                "max": 200
+              },
+              "labels": {
+                "t": "obj",
+                "f": {
+                  "email": {
+                    "t": "s",
+                    "max": 80
+                  },
+                  "legalName": {
+                    "t": "s",
+                    "max": 80
+                  },
+                  "founded": {
+                    "t": "s",
+                    "max": 80
+                  },
+                  "location": {
+                    "t": "s",
+                    "max": 80
+                  },
+                  "phone": {
+                    "t": "s",
+                    "max": 80
+                  }
+                },
+                "opt": []
+              }
+            },
+            "opt": []
+          },
+          "bring": {
+            "t": "obj",
+            "f": {
+              "heading": {
+                "t": "s",
+                "max": 80
+              },
+              "cards": {
+                "t": "list",
+                "of": {
+                  "t": "obj",
+                  "f": {
+                    "title": {
+                      "t": "s",
+                      "max": 80
+                    },
+                    "body": {
+                      "t": "s",
+                      "max": 200
+                    }
+                  },
+                  "opt": []
+                },
+                "min": 1,
+                "max": 7
+              }
+            },
+            "opt": []
+          },
+          "team": {
+            "t": "obj",
+            "f": {
+              "heading": {
+                "t": "s",
+                "max": 80
+              },
+              "lead": {
+                "t": "s",
+                "max": 200
+              }
+            },
+            "opt": []
+          }
+        },
+        "opt": []
+      }
+    },
+    "careers": {
+      "label": "Careers",
+      "path": "/careers",
+      "spec": {
+        "t": "obj",
+        "f": {
+          "hero": {
+            "t": "obj",
+            "f": {
+              "eyebrow": {
+                "t": "s",
+                "max": 80
+              },
+              "title": {
+                "t": "s",
+                "max": 80
+              },
+              "lead": {
+                "t": "s",
+                "max": 200
+              },
+              "actions": {
+                "t": "list",
+                "of": {
+                  "t": "obj",
+                  "f": {
+                    "label": {
+                      "t": "s",
+                      "max": 80
+                    },
+                    "href": {
+                      "t": "href"
+                    },
+                    "variant": {
+                      "t": "enum",
+                      "values": [
+                        "secondary"
+                      ]
+                    }
+                  },
+                  "opt": [
+                    "variant"
+                  ]
+                },
+                "min": 1,
+                "max": 6
+              }
+            },
+            "opt": []
+          },
+          "roles": {
+            "t": "obj",
+            "f": {
+              "heading": {
+                "t": "s",
+                "max": 80
+              },
+              "lead": {
+                "t": "s",
+                "max": 200
+              },
+              "empty": {
+                "t": "obj",
+                "f": {
+                  "tag": {
+                    "t": "s",
+                    "max": 80
+                  },
+                  "title": {
+                    "t": "s",
+                    "max": 80
+                  },
+                  "body": {
+                    "t": "s",
+                    "max": 200
+                  }
+                },
+                "opt": []
+              }
+            },
+            "opt": []
+          },
+          "apply": {
+            "t": "obj",
+            "f": {
+              "heading": {
+                "t": "s",
+                "max": 80
+              },
+              "lead": {
+                "t": "s",
+                "max": 200
+              },
+              "card": {
+                "t": "obj",
+                "f": {
+                  "title": {
+                    "t": "s",
+                    "max": 80
+                  },
+                  "body": {
+                    "t": "s",
+                    "max": 200
+                  }
+                },
+                "opt": []
+              }
+            },
+            "opt": []
+          },
+          "listing": {
+            "t": "obj",
+            "f": {
+              "aboutTheRole": {
+                "t": "s",
+                "max": 80
+              },
+              "howToApply": {
+                "t": "s",
+                "max": 80
+              }
+            },
+            "opt": []
+          }
+        },
+        "opt": []
+      }
+    },
+    "faq": {
+      "label": "FAQ",
+      "path": "/faq",
+      "spec": {
+        "t": "obj",
+        "f": {
+          "hero": {
+            "t": "obj",
+            "f": {
+              "eyebrow": {
+                "t": "s",
+                "max": 80
+              },
+              "title": {
+                "t": "s",
+                "max": 80
+              },
+              "lead": {
+                "t": "s",
+                "max": 200
+              },
+              "actions": {
+                "t": "list",
+                "of": {
+                  "t": "obj",
+                  "f": {
+                    "label": {
+                      "t": "s",
+                      "max": 80
+                    },
+                    "href": {
+                      "t": "href"
+                    },
+                    "variant": {
+                      "t": "enum",
+                      "values": [
+                        "secondary"
+                      ]
+                    }
+                  },
+                  "opt": [
+                    "variant"
+                  ]
+                },
+                "min": 1,
+                "max": 6
+              }
+            },
+            "opt": []
+          },
+          "groups": {
+            "t": "obj",
+            "f": {
+              "bimanage": {
+                "t": "obj",
+                "f": {
+                  "heading": {
+                    "t": "s",
+                    "max": 80
+                  },
+                  "lead": {
+                    "t": "s",
+                    "max": 200
+                  }
+                },
+                "opt": []
+              },
+              "services": {
+                "t": "obj",
+                "f": {
+                  "heading": {
+                    "t": "s",
+                    "max": 80
+                  },
+                  "lead": {
+                    "t": "s",
+                    "max": 200
+                  }
+                },
+                "opt": []
+              }
+            },
+            "opt": []
+          }
+        },
+        "opt": []
+      }
+    },
+    "privacy": {
+      "label": "Privacy Policy",
+      "path": "/privacy",
+      "spec": {
+        "t": "obj",
+        "f": {
+          "eyebrow": {
+            "t": "s",
+            "max": 80
+          },
+          "name": {
+            "t": "s",
+            "max": 80
+          },
+          "lead": {
+            "t": "s",
+            "max": 200
+          },
+          "updated": {
+            "t": "s",
+            "max": 80
+          },
+          "updatedLabel": {
+            "t": "s",
+            "max": 80
+          },
+          "markdown": {
+            "t": "md",
+            "max": 20000
+          }
+        },
+        "opt": []
+      }
+    },
+    "terms": {
+      "label": "Terms of Use",
+      "path": "/terms",
+      "spec": {
+        "t": "obj",
+        "f": {
+          "eyebrow": {
+            "t": "s",
+            "max": 80
+          },
+          "name": {
+            "t": "s",
+            "max": 80
+          },
+          "lead": {
+            "t": "s",
+            "max": 200
+          },
+          "updated": {
+            "t": "s",
+            "max": 80
+          },
+          "updatedLabel": {
+            "t": "s",
+            "max": 80
+          },
+          "markdown": {
+            "t": "md",
+            "max": 20000
+          }
+        },
+        "opt": []
+      }
+    },
+    "products": {
+      "label": "Products",
+      "path": "/products",
+      "spec": {
+        "t": "obj",
+        "f": {
+          "intro": {
+            "t": "obj",
+            "f": {
+              "eyebrow": {
+                "t": "s",
+                "max": 80
+              },
+              "heading": {
+                "t": "s",
+                "max": 200
+              },
+              "body": {
+                "t": "s",
+                "max": 500
+              }
+            },
+            "opt": []
+          },
+          "next": {
+            "t": "obj",
+            "f": {
+              "eyebrow": {
+                "t": "s",
+                "max": 80
+              },
+              "heading": {
+                "t": "s",
+                "max": 80
+              },
+              "lead": {
+                "t": "s",
+                "max": 500
+              },
+              "cards": {
+                "t": "list",
+                "of": {
+                  "t": "obj",
+                  "f": {
+                    "title": {
+                      "t": "s",
+                      "max": 80
+                    },
+                    "body": {
+                      "t": "s",
+                      "max": 200
+                    },
+                    "href": {
+                      "t": "href"
+                    }
+                  },
+                  "opt": []
+                },
+                "min": 1,
+                "max": 6
+              }
+            },
+            "opt": []
+          }
+        },
+        "opt": []
+      }
+    },
+    "contact": {
+      "label": "Contact",
+      "path": "/contact",
+      "spec": {
+        "t": "obj",
+        "f": {
+          "hero": {
+            "t": "obj",
+            "f": {
+              "eyebrow": {
+                "t": "s",
+                "max": 80
+              },
+              "title": {
+                "t": "s",
+                "max": 80
+              },
+              "lead": {
+                "t": "s",
+                "max": 500
+              },
+              "actions": {
+                "t": "list",
+                "of": {
+                  "t": "obj",
+                  "f": {
+                    "label": {
+                      "t": "s",
+                      "max": 80
+                    },
+                    "href": {
+                      "t": "href"
+                    },
+                    "variant": {
+                      "t": "enum",
+                      "values": [
+                        "secondary"
+                      ]
+                    }
+                  },
+                  "opt": [
+                    "variant"
+                  ]
+                },
+                "min": 1,
+                "max": 6
+              }
+            },
+            "opt": []
+          },
+          "touch": {
+            "t": "obj",
+            "f": {
+              "heading": {
+                "t": "s",
+                "max": 80
+              },
+              "email": {
+                "t": "s",
+                "max": 80
+              },
+              "phone": {
+                "t": "s",
+                "max": 80
+              },
+              "whatsapp": {
+                "t": "s",
+                "max": 80
+              },
+              "location": {
+                "t": "s",
+                "max": 80
+              },
+              "follow": {
+                "t": "s",
+                "max": 80
+              }
+            },
+            "opt": []
+          },
+          "form": {
+            "t": "obj",
+            "f": {
+              "heading": {
+                "t": "s",
+                "max": 80
+              },
+              "how": {
+                "t": "s",
+                "max": 500
+              },
+              "progress": {
+                "t": "s",
+                "max": 80
+              },
+              "step1": {
+                "t": "obj",
+                "f": {
+                  "legend": {
+                    "t": "s",
+                    "max": 200
+                  },
+                  "title": {
+                    "t": "s",
+                    "max": 200
+                  },
+                  "intro": {
+                    "t": "s",
+                    "max": 200
+                  }
+                },
+                "opt": []
+              },
+              "step2": {
+                "t": "obj",
+                "f": {
+                  "legend": {
+                    "t": "s",
+                    "max": 80
+                  },
+                  "title": {
+                    "t": "s",
+                    "max": 80
+                  },
+                  "intro": {
+                    "t": "s",
+                    "max": 200
+                  }
+                },
+                "opt": []
+              },
+              "fields": {
+                "t": "obj",
+                "f": {
+                  "type": {
+                    "t": "obj",
+                    "f": {
+                      "label": {
+                        "t": "s",
+                        "max": 80
+                      }
+                    },
+                    "opt": []
+                  },
+                  "name": {
+                    "t": "obj",
+                    "f": {
+                      "label": {
+                        "t": "s",
+                        "max": 80
+                      },
+                      "placeholder": {
+                        "t": "s",
+                        "max": 80
+                      }
+                    },
+                    "opt": []
+                  },
+                  "email": {
+                    "t": "obj",
+                    "f": {
+                      "label": {
+                        "t": "s",
+                        "max": 80
+                      },
+                      "placeholder": {
+                        "t": "s",
+                        "max": 80
+                      }
+                    },
+                    "opt": []
+                  },
+                  "phone": {
+                    "t": "obj",
+                    "f": {
+                      "label": {
+                        "t": "s",
+                        "max": 80
+                      },
+                      "placeholder": {
+                        "t": "s",
+                        "max": 80
+                      }
+                    },
+                    "opt": []
+                  },
+                  "category": {
+                    "t": "obj",
+                    "f": {
+                      "label": {
+                        "t": "s",
+                        "max": 80
+                      },
+                      "empty": {
+                        "t": "s",
+                        "max": 80
+                      },
+                      "hint": {
+                        "t": "s",
+                        "max": 200
+                      }
+                    },
+                    "opt": []
+                  },
+                  "service": {
+                    "t": "obj",
+                    "f": {
+                      "label": {
+                        "t": "s",
+                        "max": 80
+                      },
+                      "empty": {
+                        "t": "s",
+                        "max": 80
+                      }
+                    },
+                    "opt": []
+                  },
+                  "idea": {
+                    "t": "obj",
+                    "f": {
+                      "label": {
+                        "t": "s",
+                        "max": 80
+                      },
+                      "placeholder": {
+                        "t": "s",
+                        "max": 200
+                      }
+                    },
+                    "opt": []
+                  },
+                  "budget": {
+                    "t": "obj",
+                    "f": {
+                      "label": {
+                        "t": "s",
+                        "max": 80
+                      }
+                    },
+                    "opt": []
+                  },
+                  "duration": {
+                    "t": "obj",
+                    "f": {
+                      "label": {
+                        "t": "s",
+                        "max": 80
+                      },
+                      "empty": {
+                        "t": "s",
+                        "max": 80
+                      }
+                    },
+                    "opt": []
+                  },
+                  "message": {
+                    "t": "obj",
+                    "f": {
+                      "label": {
+                        "t": "s",
+                        "max": 80
+                      },
+                      "placeholder": {
+                        "t": "s",
+                        "max": 200
+                      }
+                    },
+                    "opt": []
+                  }
+                },
+                "opt": []
+              },
+              "consent": {
+                "t": "s",
+                "max": 200
+              },
+              "privacyLink": {
+                "t": "obj",
+                "f": {
+                  "before": {
+                    "t": "s",
+                    "max": 80
+                  },
+                  "label": {
+                    "t": "s",
+                    "max": 80
+                  }
+                },
+                "opt": []
+              },
+              "next": {
+                "t": "s",
+                "max": 80
+              },
+              "back": {
+                "t": "s",
+                "max": 80
+              },
+              "submit": {
+                "t": "s",
+                "max": 80
+              },
+              "options": {
+                "t": "obj",
+                "f": {
+                  "types": {
+                    "t": "obj",
+                    "f": {
+                      "contact": {
+                        "t": "s",
+                        "max": 80
+                      },
+                      "quote": {
+                        "t": "s",
+                        "max": 80
+                      },
+                      "start-a-business": {
+                        "t": "s",
+                        "max": 80
+                      }
+                    },
+                    "opt": []
+                  },
+                  "categories": {
+                    "t": "obj",
+                    "f": {
+                      "retail": {
+                        "t": "s",
+                        "max": 80
+                      },
+                      "service": {
+                        "t": "s",
+                        "max": 80
+                      },
+                      "food": {
+                        "t": "s",
+                        "max": 80
+                      },
+                      "freelance": {
+                        "t": "s",
+                        "max": 80
+                      },
+                      "consulting": {
+                        "t": "s",
+                        "max": 80
+                      },
+                      "technology": {
+                        "t": "s",
+                        "max": 80
+                      },
+                      "health": {
+                        "t": "s",
+                        "max": 80
+                      },
+                      "finance": {
+                        "t": "s",
+                        "max": 80
+                      },
+                      "education": {
+                        "t": "s",
+                        "max": 80
+                      },
+                      "hospitality": {
+                        "t": "s",
+                        "max": 80
+                      },
+                      "other": {
+                        "t": "s",
+                        "max": 80
+                      }
+                    },
+                    "opt": []
+                  },
+                  "services": {
+                    "t": "obj",
+                    "f": {
+                      "software-and-web": {
+                        "t": "s",
+                        "max": 80
+                      },
+                      "digital-marketing-and-content": {
+                        "t": "s",
+                        "max": 80
+                      },
+                      "business-setup-and-development": {
+                        "t": "s",
+                        "max": 80
+                      },
+                      "data-and-ai-automation": {
+                        "t": "s",
+                        "max": 80
+                      },
+                      "training-and-consultancy": {
+                        "t": "s",
+                        "max": 80
+                      },
+                      "not-sure": {
+                        "t": "s",
+                        "max": 80
+                      }
+                    },
+                    "opt": []
+                  },
+                  "budgets": {
+                    "t": "obj",
+                    "f": {
+                      "under-300k": {
+                        "t": "s",
+                        "max": 80
+                      },
+                      "300k-1m": {
+                        "t": "s",
+                        "max": 80
+                      },
+                      "1m-3m": {
+                        "t": "s",
+                        "max": 80
+                      },
+                      "3m-plus": {
+                        "t": "s",
+                        "max": 80
+                      },
+                      "not-sure": {
+                        "t": "s",
+                        "max": 80
+                      }
+                    },
+                    "opt": []
+                  },
+                  "durations": {
+                    "t": "obj",
+                    "f": {
+                      "under-1-month": {
+                        "t": "s",
+                        "max": 80
+                      },
+                      "1-3-months": {
+                        "t": "s",
+                        "max": 80
+                      },
+                      "3-6-months": {
+                        "t": "s",
+                        "max": 80
+                      },
+                      "6-months-plus": {
+                        "t": "s",
+                        "max": 80
+                      },
+                      "not-sure": {
+                        "t": "s",
+                        "max": 80
+                      }
+                    },
+                    "opt": []
+                  }
+                },
+                "opt": []
+              }
+            },
+            "opt": []
+          },
+          "talk": {
+            "t": "obj",
+            "f": {
+              "heading": {
+                "t": "s",
+                "max": 80
+              },
+              "lead": {
+                "t": "s",
+                "max": 200
+              },
+              "card": {
+                "t": "obj",
+                "f": {
+                  "title": {
+                    "t": "s",
+                    "max": 80
+                  },
+                  "body": {
+                    "t": "s",
+                    "max": 200
+                  },
+                  "href": {
+                    "t": "href"
+                  }
+                },
+                "opt": []
+              }
+            },
+            "opt": []
+          }
+        },
+        "opt": []
+      }
+    },
+    "contact-thanks": {
+      "label": "Contact: thank you",
+      "path": "/contact/thanks",
+      "spec": {
+        "t": "obj",
+        "f": {
+          "eyebrow": {
+            "t": "s",
+            "max": 80
+          },
+          "heading": {
+            "t": "s",
+            "max": 80
+          },
+          "body": {
+            "t": "obj",
+            "f": {
+              "before": {
+                "t": "s",
+                "max": 80
+              },
+              "email": {
+                "t": "s",
+                "max": 80
+              },
+              "after": {
+                "t": "s",
+                "max": 200
+              }
+            },
+            "opt": []
+          },
+          "addSomething": {
+            "t": "s",
+            "max": 80
+          },
+          "links": {
+            "t": "list",
+            "of": {
+              "t": "obj",
+              "f": {
+                "label": {
+                  "t": "s",
+                  "max": 80
+                },
+                "href": {
+                  "t": "href"
+                }
+              },
+              "opt": []
+            },
+            "min": 1,
+            "max": 7
+          }
+        },
+        "opt": []
+      }
+    },
+    "review": {
+      "label": "Leave a review",
+      "path": "/review",
+      "spec": {
+        "t": "obj",
+        "f": {
+          "hero": {
+            "t": "obj",
+            "f": {
+              "eyebrow": {
+                "t": "s",
+                "max": 80
+              },
+              "title": {
+                "t": "s",
+                "max": 80
+              },
+              "lead": {
+                "t": "s",
+                "max": 200
+              }
+            },
+            "opt": []
+          },
+          "form": {
+            "t": "obj",
+            "f": {
+              "heading": {
+                "t": "s",
+                "max": 80
+              },
+              "intro": {
+                "t": "s",
+                "max": 200
+              },
+              "fields": {
+                "t": "obj",
+                "f": {
+                  "name": {
+                    "t": "obj",
+                    "f": {
+                      "label": {
+                        "t": "s",
+                        "max": 80
+                      },
+                      "placeholder": {
+                        "t": "s",
+                        "max": 80
+                      }
+                    },
+                    "opt": []
+                  },
+                  "company": {
+                    "t": "obj",
+                    "f": {
+                      "label": {
+                        "t": "s",
+                        "max": 80
+                      },
+                      "placeholder": {
+                        "t": "s",
+                        "max": 80
+                      },
+                      "hint": {
+                        "t": "s",
+                        "max": 80
+                      }
+                    },
+                    "opt": []
+                  },
+                  "service": {
+                    "t": "obj",
+                    "f": {
+                      "label": {
+                        "t": "s",
+                        "max": 80
+                      },
+                      "empty": {
+                        "t": "s",
+                        "max": 80
+                      }
+                    },
+                    "opt": []
+                  },
+                  "rating": {
+                    "t": "obj",
+                    "f": {
+                      "label": {
+                        "t": "s",
+                        "max": 80
+                      },
+                      "none": {
+                        "t": "s",
+                        "max": 80
+                      }
+                    },
+                    "opt": []
+                  },
+                  "text": {
+                    "t": "obj",
+                    "f": {
+                      "label": {
+                        "t": "s",
+                        "max": 80
+                      },
+                      "placeholder": {
+                        "t": "s",
+                        "max": 200
+                      }
+                    },
+                    "opt": []
+                  },
+                  "photo": {
+                    "t": "obj",
+                    "f": {
+                      "label": {
+                        "t": "s",
+                        "max": 80
+                      },
+                      "remove": {
+                        "t": "s",
+                        "max": 80
+                      },
+                      "hint": {
+                        "t": "s",
+                        "max": 200
+                      }
+                    },
+                    "opt": []
+                  }
+                },
+                "opt": []
+              },
+              "privacyLink": {
+                "t": "obj",
+                "f": {
+                  "before": {
+                    "t": "s",
+                    "max": 80
+                  },
+                  "label": {
+                    "t": "s",
+                    "max": 80
+                  }
+                },
+                "opt": []
+              },
+              "submit": {
+                "t": "s",
+                "max": 80
+              }
+            },
+            "opt": []
+          },
+          "done": {
+            "t": "obj",
+            "f": {
+              "eyebrow": {
+                "t": "s",
+                "max": 80
+              },
+              "heading": {
+                "t": "s",
+                "max": 200
+              },
+              "home": {
+                "t": "s",
+                "max": 80
+              }
+            },
+            "opt": []
+          }
+        },
+        "opt": []
+      }
+    },
+    "review-thanks": {
+      "label": "Leave a review: thank you",
+      "path": "/review/thanks",
+      "spec": {
+        "t": "obj",
+        "f": {
+          "eyebrow": {
+            "t": "s",
+            "max": 80
+          },
+          "heading": {
+            "t": "s",
+            "max": 200
+          },
+          "photoNote": {
+            "t": "s",
+            "max": 200
+          },
+          "links": {
+            "t": "list",
+            "of": {
+              "t": "obj",
+              "f": {
+                "label": {
+                  "t": "s",
+                  "max": 80
+                },
+                "href": {
+                  "t": "href"
+                }
+              },
+              "opt": []
+            },
+            "min": 1,
+            "max": 6
+          }
+        },
+        "opt": []
+      }
+    },
+    "reviews": {
+      "label": "Reviews",
+      "path": "/reviews",
+      "spec": {
+        "t": "obj",
+        "f": {
+          "hero": {
+            "t": "obj",
+            "f": {
+              "eyebrow": {
+                "t": "s",
+                "max": 80
+              },
+              "title": {
+                "t": "s",
+                "max": 80
+              },
+              "lead": {
+                "t": "s",
+                "max": 200
+              },
+              "actions": {
+                "t": "list",
+                "of": {
+                  "t": "obj",
+                  "f": {
+                    "label": {
+                      "t": "s",
+                      "max": 80
+                    },
+                    "href": {
+                      "t": "href"
+                    }
+                  },
+                  "opt": []
+                },
+                "min": 1,
+                "max": 5
+              }
+            },
+            "opt": []
+          },
+          "leaveLink": {
+            "t": "s",
+            "max": 80
+          }
+        },
+        "opt": []
+      }
+    },
+    "not-found": {
+      "label": "Page not found (404)",
+      "path": "/404",
+      "spec": {
+        "t": "obj",
+        "f": {
+          "eyebrow": {
+            "t": "s",
+            "max": 80
+          },
+          "heading": {
+            "t": "s",
+            "max": 80
+          },
+          "body": {
+            "t": "s",
+            "max": 200
+          },
+          "links": {
+            "t": "list",
+            "of": {
+              "t": "obj",
+              "f": {
+                "label": {
+                  "t": "s",
+                  "max": 80
+                },
+                "href": {
+                  "t": "href"
+                }
+              },
+              "opt": []
+            },
+            "min": 1,
+            "max": 6
+          }
+        },
+        "opt": []
+      }
+    }
+  },
+  "productPage": {
+    "t": "obj",
+    "f": {
+      "index": {
+        "t": "obj",
+        "f": {
+          "tag": {
+            "t": "s",
+            "max": 80
+          },
+          "readMoreLabel": {
+            "t": "s",
+            "max": 80
+          },
+          "side": {
+            "t": "obj",
+            "f": {
+              "tag": {
+                "t": "s",
+                "max": 80
+              },
+              "heading": {
+                "t": "s",
+                "max": 80
+              },
+              "body": {
+                "t": "s",
+                "max": 200
+              }
+            },
+            "opt": []
+          },
+          "preview": {
+            "t": "obj",
+            "f": {
+              "tag": {
+                "t": "s",
+                "max": 80
+              },
+              "body": {
+                "t": "s",
+                "max": 200
+              }
+            },
+            "opt": []
+          },
+          "modules": {
+            "t": "obj",
+            "f": {
+              "eyebrow": {
+                "t": "s",
+                "max": 80
+              },
+              "heading": {
+                "t": "s",
+                "max": 80
+              },
+              "lead": {
+                "t": "s",
+                "max": 200
+              },
+              "cards": {
+                "t": "list",
+                "of": {
+                  "t": "obj",
+                  "f": {
+                    "title": {
+                      "t": "s",
+                      "max": 80
+                    },
+                    "body": {
+                      "t": "s",
+                      "max": 200
+                    }
+                  },
+                  "opt": []
+                },
+                "min": 1,
+                "max": 16
+              }
+            },
+            "opt": []
+          }
+        },
+        "opt": []
+      },
+      "intro": {
+        "t": "obj",
+        "f": {
+          "heading": {
+            "t": "s",
+            "max": 200
+          },
+          "body": {
+            "t": "s",
+            "max": 500
+          }
+        },
+        "opt": []
+      },
+      "showcase": {
+        "t": "obj",
+        "f": {
+          "eyebrow": {
+            "t": "s",
+            "max": 80
+          },
+          "heading": {
+            "t": "s",
+            "max": 80
+          },
+          "body": {
+            "t": "s",
+            "max": 200
+          }
+        },
+        "opt": []
+      },
+      "audience": {
+        "t": "obj",
+        "f": {
+          "eyebrow": {
+            "t": "s",
+            "max": 80
+          },
+          "heading": {
+            "t": "s",
+            "max": 80
+          },
+          "items": {
+            "t": "list",
+            "of": {
+              "t": "obj",
+              "f": {
+                "title": {
+                  "t": "s",
+                  "max": 80
+                },
+                "body": {
+                  "t": "s",
+                  "max": 200
+                }
+              },
+              "opt": []
+            },
+            "min": 1,
+            "max": 7
+          }
+        },
+        "opt": []
+      },
+      "features": {
+        "t": "obj",
+        "f": {
+          "eyebrow": {
+            "t": "s",
+            "max": 80
+          },
+          "heading": {
+            "t": "s",
+            "max": 80
+          },
+          "lead": {
+            "t": "s",
+            "max": 200
+          }
+        },
+        "opt": []
+      },
+      "faq": {
+        "t": "obj",
+        "f": {
+          "eyebrow": {
+            "t": "s",
+            "max": 80
+          },
+          "heading": {
+            "t": "s",
+            "max": 80
+          },
+          "lead": {
+            "t": "s",
+            "max": 80
+          },
+          "fallback": {
+            "t": "s",
+            "max": 80
+          }
+        },
+        "opt": []
+      },
+      "decision": {
+        "t": "obj",
+        "f": {
+          "eyebrow": {
+            "t": "s",
+            "max": 80
+          },
+          "heading": {
+            "t": "s",
+            "max": 80
+          },
+          "body": {
+            "t": "s",
+            "max": 200
+          }
+        },
+        "opt": []
+      },
+      "related": {
+        "t": "obj",
+        "f": {
+          "eyebrow": {
+            "t": "s",
+            "max": 80
+          },
+          "heading": {
+            "t": "s",
+            "max": 80
+          },
+          "lead": {
+            "t": "s",
+            "max": 500
+          },
+          "cards": {
+            "t": "list",
+            "of": {
+              "t": "obj",
+              "f": {
+                "tag": {
+                  "t": "s",
+                  "max": 80
+                },
+                "title": {
+                  "t": "s",
+                  "max": 80
+                },
+                "body": {
+                  "t": "s",
+                  "max": 200
+                },
+                "href": {
+                  "t": "href"
+                }
+              },
+              "opt": []
+            },
+            "min": 1,
+            "max": 6
+          },
+          "more": {
+            "t": "obj",
+            "f": {
+              "tag": {
+                "t": "s",
+                "max": 80
+              },
+              "title": {
+                "t": "s",
+                "max": 80
+              },
+              "body": {
+                "t": "s",
+                "max": 200
+              },
+              "href": {
+                "t": "href"
+              }
+            },
+            "opt": []
+          }
+        },
+        "opt": []
+      }
+    },
+    "opt": []
+  },
+  "routes": [
+    "/",
+    "/about",
+    "/services",
+    "/packages",
+    "/products",
+    "/contact",
+    "/contact/thanks",
+    "/careers",
+    "/faq",
+    "/privacy",
+    "/terms",
+    "/start-a-business",
+    "/start-a-business/thanks",
+    "/review",
+    "/review/thanks",
+    "/services/software-and-web",
+    "/services/digital-marketing-and-content",
+    "/services/business-setup-and-development",
+    "/services/data-and-ai-automation",
+    "/services/training-and-consultancy"
+  ]
+}

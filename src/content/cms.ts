@@ -10,7 +10,47 @@ export type CmsTeam = { name: string; role: string; photo: { url: string; alt: s
 export type CmsService = { slug: string; title: string; number: string; summary: string; heroLead: string; heroLeadPhone: string; outcomes: CmsCard[]; scope: CmsCard[]; icon: string; featured: boolean };
 export type CmsFaq = { question: string; answer: string; category: "services" | "bimanage"; help: string };
 export type CmsJob = { slug: string; title: string; type: string; location: string; summary: string; description: string; apply: { label: string; href: string }; closingDate: string };
-export type CmsSections = Partial<{ team: CmsTeam[]; services: CmsService[]; faqs: CmsFaq[]; careers: CmsJob[] }>;
+export type CmsSeo = { title: string; description: string; image: { url: string; width: number; height: number; alt: string } | null; noindex: boolean };
+export type CmsRedirect = { from: string; to: string; status: 301 | 302 };
+export type CmsCaseStudy = { slug: string; client: string; title: string; summary: string; challenge: string; approach: string; outcome: string; images: { url: string; alt: string; width: number; height: number }[]; services: string[]; link: string };
+export type CmsProduct = {
+  slug: string;
+  name: string;
+  status: "live" | "beta" | "coming-soon";
+  featuredOnHome: boolean;
+  description: string;
+  url: string;
+  visitLabel: string;
+  links: { label: string; href: string }[];
+  claims: { tag: string; title: string; body: string }[];
+  screenshots: { url: string; alt: string; width: number; height: number; demoData: boolean }[];
+  page: Record<string, unknown>;
+};
+export type CmsSettings = {
+  legalName: string;
+  slogan: string;
+  email: string;
+  phone: { display: string; tel: string; whatsapp: string };
+  location: string;
+  cacLine: string;
+  enquiryLabel: string;
+  socials: { label: string; handle: string; href: string; icon: string }[];
+  nav: { label: string; href: string }[];
+  footer: { columns: { heading: string; links: { label: string; href: string }[] }[]; contactHeading: string; contactCopy: string; whatsappLabel: string };
+};
+/** Phase 2 sections are null (or absent) until that content type is imported into the admin: the committed content is used. */
+export type CmsSections = Partial<{
+  team: CmsTeam[];
+  services: CmsService[];
+  faqs: CmsFaq[];
+  careers: CmsJob[];
+  pages: Record<string, unknown> | null;
+  seo: Record<string, CmsSeo> | null;
+  redirects: CmsRedirect[] | null;
+  caseStudies: CmsCaseStudy[];
+  products: CmsProduct[] | null;
+  settings: CmsSettings | null;
+}>;
 
 /** Never on the website (decision 2026-12-08), whatever the feed says. */
 export const NOT_TEAM = [/precious\s+adeniyi/i, /temilade/i];

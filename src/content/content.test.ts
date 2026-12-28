@@ -144,7 +144,8 @@ describe("company pages", () => {
       ["Facebook", "https://www.facebook.com/bitechteam"],
       ["TikTok", "https://www.tiktok.com/@bitechteam"],
     ]);
-    for (const s of all) for (const m of s.match(/[\w.+-]+@[\w-]+\.[\w.]+/g) ?? []) expect(m.replace(/\.$/, "")).toBe(site.CONTACT_EMAIL);
+    // "you@example.com" is the form fields' placeholder (now page content), not a contact address.
+    for (const s of all) for (const m of s.match(/[\w.+-]+@[\w-]+\.[\w.]+/g) ?? []) if (m !== "you@example.com") expect(m.replace(/\.$/, "")).toBe(site.CONTACT_EMAIL);
   });
 
   it("shows the no-open-roles state by default", () => {

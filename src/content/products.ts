@@ -1,11 +1,14 @@
-import type { Card, Section, Text } from "./types";
+import type { Card, Section } from "./types";
+import { definePage } from "./pages";
 
-export const intro = {
+const intro = {
   eyebrow: "Products",
   heading: "Software we build and run for businesses.",
   body: "Our products turn practical business needs into simple, connected digital tools. BiManage is a business management platform developed by BiTechTeam.",
 };
 
+// The featured block and "Inside BiManage" cards are part of the BiManage
+// product (src/content/product-pages.ts, admin "Products").
 // Every BiManage statement here was checked against the BiManage code (Dec
 // 2026): see the claims table in the content-update PR. Plan-dependent
 // features say so; nothing that is "coming soon" in BiManage is listed.
@@ -42,7 +45,7 @@ export const modules: Section & { cards: Card[] } = {
   ],
 };
 
-export const next: Section & { cards: Card[] } = {
+const next: Section & { cards: Card[] } = {
   eyebrow: "Explore the product",
   heading: "See the platform in context.",
   lead: "BiManage is a BiTechTeam product. Explore its dedicated page for a closer look at the confirmed workflows, or contact the team with a product question.",
@@ -51,3 +54,6 @@ export const next: Section & { cards: Card[] } = {
     { title: "Talk to us", body: "Discuss fit, onboarding questions or product information with the team.", href: "/contact" },
   ],
 };
+
+/** /products intro and next-step block (admin "Pages" → Products). Products themselves: admin "Products". */
+export const productsPage = definePage("products", { label: "Products", path: "/products" }, { intro, next });

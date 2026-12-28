@@ -5,6 +5,8 @@
 // rest.
 import type { Card, Needed, Section, Text } from "./types";
 import { CMS, mergeServices } from "./cms";
+import { definePage } from "./pages";
+import { CONTACT_METHODS, START_SERVICES, START_STAGES } from "../lib/enquiry/schema";
 
 export type Link = { label: string; href: string };
 export type Action = Link & { variant?: "primary" | "secondary" };
@@ -244,15 +246,32 @@ export const COMMITTED_SERVICE_LINES: ServiceLine[] = [
   ),
 ];
 
+const sectionWords = ({ cards: _cards, ...rest }: CardSection) => rest;
+
+/** A service page's words beyond the admin's "Services" type (admin "Pages" → Service: …): hero, section headings, process, work, questions and closing call to action. */
+function servicePage(slug: string) {
+  const c = COMMITTED_SERVICE_LINES.find((x) => x.slug === slug)!;
+  return definePage(
+    `service-${slug}`,
+    { label: `Service: ${c.name}`, path: `/services/${slug}` },
+    { hero: { eyebrow: c.hero.eyebrow, title: c.hero.title, actions: c.hero.actions }, outcomes: sectionWords(c.outcomes), scope: sectionWords(c.scope), process: c.process, work: c.work, faq: c.faq, cta: c.cta },
+  );
+}
+const withPage = (s: ServiceLine): ServiceLine => {
+  if (!COMMITTED_SERVICE_LINES.some((x) => x.slug === s.slug)) return s;
+  const w = servicePage(s.slug);
+  return { ...s, hero: { ...s.hero, ...w.hero }, outcomes: { ...w.outcomes, cards: s.outcomes.cards }, scope: { ...w.scope, cards: s.scope.cards }, process: w.process, work: w.work, faq: w.faq, cta: w.cta };
+};
+
 /** Service lines with the words published in the admin when available. */
-export const SERVICE_LINES: ServiceLine[] = mergeServices(COMMITTED_SERVICE_LINES, CMS.services);
+export const SERVICE_LINES: ServiceLine[] = mergeServices(COMMITTED_SERVICE_LINES, CMS.services).map(withPage);
 
 export const serviceBySlug = (slug: string) => SERVICE_LINES.find((s) => s.slug === slug);
 
 // ---------------------------------------------------------------------------
 // /services
 
-export const servicesPage = {
+export const servicesPage = definePage("services", { label: "Services", path: "/services" }, {
   hero: {
     eyebrow: "Services",
     title: "Services that move businesses forward",
@@ -298,7 +317,7 @@ export const servicesPage = {
     heading: "Tell us what you are trying to achieve.",
     lead: "Start with one enquiry. The team will help identify the right service and next step.",
   } satisfies Section,
-};
+});
 
 // ---------------------------------------------------------------------------
 // /start-a-business
@@ -316,7 +335,7 @@ export const STAGES = [
 const PARTNER = "Partner-coordinated";
 
 /** /start-a-business copy: the approved handoff wording (Dec 2026, section 3). */
-export const startPage = {
+export const startPage = definePage("start-a-business", { label: "Start a Business", path: "/start-a-business" }, {
   hero: {
     eyebrow: "Start a Business",
     title: "Start Your Business with BiTechTeam",
@@ -360,6 +379,28 @@ export const startPage = {
     lead: "A few details help our team guide you. Fields marked * are required.",
     submit: "Send My Business Setup Enquiry",
     privacy: "Please do not upload or send identity documents here. If CAC registration goes ahead, the team arranges a separate, secure process for documents.",
+    /** Field labels, hints and options (values and routing stay in code). */
+    groups: { aboutYou: "About you", stage: "Business stage *", business: "Your business", help: "What help do you need? *", plans: "Your plans" },
+    fields: {
+      name: { label: "Full name *", placeholder: "Your name" },
+      email: { label: "Email *", placeholder: "you@example.com" },
+      phone: { label: "Phone / WhatsApp", placeholder: "+234…", hint: "Needed if you prefer a call or WhatsApp." },
+      contactMethod: { label: "Preferred contact method *" },
+      businessName: { label: "Business name (optional)", placeholder: "Leave empty if not chosen yet" },
+      industry: { label: "Business type / industry *", placeholder: "For example: fashion retail, catering" },
+      idea: { label: "Brief description of the idea *", placeholder: "What will the business do, and who is it for?" },
+      services: { hint: "Choose all that apply." },
+      budget: { label: "Preferred budget range (optional)", placeholder: "Any range you have in mind" },
+      launchDate: { label: "Target launch date (optional)" },
+      message: { label: "Additional details (optional)", placeholder: "Anything else we should know" },
+    },
+    consent: "I agree that BiTechTeam may contact me about this enquiry. *",
+    privacyLink: { before: "Read our", label: "Privacy Policy" },
+    options: {
+      contactMethods: Object.fromEntries(CONTACT_METHODS.map((o) => [o.value, o.label])) as Record<string, string>,
+      stages: Object.fromEntries(START_STAGES.map((o) => [o.value, o.label])) as Record<string, string>,
+      services: Object.fromEntries(START_SERVICES.map((o) => [o.value, o.label])) as Record<string, string>,
+    },
   },
   /** Shown after a successful submission (and on /start-a-business/thanks without JavaScript). */
   confirmation: {
@@ -368,7 +409,9 @@ export const startPage = {
     body: "Our team will review your business setup enquiry and contact you using your preferred contact method to discuss the next steps.",
     note: "Nothing has been registered or purchased yet. Before any work begins, we explain the scope, costs and any partner-led steps for you to approve.",
   },
-};
+  /** /start-a-business/thanks (no JavaScript): the confirmation above plus these. */
+  thanks: { addSomething: "Need to add something? Email", links: [{ label: "Home", href: "/" }, { label: "Services", href: "/services" }, { label: "Packages", href: "/packages" }] },
+});
 
 // ---------------------------------------------------------------------------
 // /packages
@@ -390,7 +433,7 @@ export type Package = {
 };
 
 /** Every package: no published prices or delivery ranges yet (none approved). */
-export const PACKAGE_TERMS = {
+const PACKAGE_TERMS_COMMITTED = {
   price: "Price: request a quote",
   delivery: `Scope, timeline and price in naira are confirmed with you before work begins. Delivery range, revision limits and what you need to provide are set out in your quote.`,
 };
@@ -398,7 +441,7 @@ export const PACKAGE_TERMS = {
 /** Said once under the package list (not on every card, so the sentence isn't repeated). */
 export const CONFIRM = "Scope, timeline and price in naira are confirmed with you before work begins.";
 
-export const PACKAGES: Package[] = [
+const PACKAGES_COMMITTED: Package[] = [
   { slug: "fast-service", name: "Fast service", category: "fast-service", icon: "calendar", details: `Quick, well-defined tasks such as a website update, a design or a document, turned around fast.` },
   { slug: "brand-and-content", name: "Brand and content", category: "brand-and-content", serviceLine: "digital-marketing-and-content", icon: "pencil", details: `Brand identity basics, graphic design and content for your launch, social media or campaign.` },
   { slug: "web-and-software", name: "Web and software", category: "web-and-software", serviceLine: "software-and-web", icon: "home", details: `A website or web application built to an agreed scope, from planning and design to launch.` },
@@ -416,14 +459,7 @@ export const PACKAGES: Package[] = [
 
 export const PACKAGE_REQUEST = (slug: string) => `/contact?type=quote&package=${slug}`;
 
-export const PACKAGE_FILTERS = {
-  /** Duration buckets are not confirmed yet; the filter lists them once packages have durations. */
-  duration: [] as { value: string; label: string }[],
-  category: PACKAGES.map((p) => ({ value: p.category, label: p.name })),
-  serviceLine: SERVICE_LINES.map((s) => ({ value: s.slug, label: s.name })),
-};
-
-export const packagesPage = {
+const packagesCommitted = {
   hero: {
     eyebrow: "Packages",
     title: "Packages built around your next step",
@@ -447,4 +483,35 @@ export const packagesPage = {
       { title: "Confirm", body: "BiTechTeam confirms scope, availability and pricing.", icon: "shield" },
     ],
   },
+  /** Each package's words, by package (the package itself, its filters and quote link stay in code). */
+  packages: Object.fromEntries(PACKAGES_COMMITTED.map((p) => [p.slug, { name: p.name, details: p.details, ...(p.partner ? { partner: p.partner } : {}) }])) as Record<string, { name: string; details: string; partner?: string }>,
+  terms: PACKAGE_TERMS_COMMITTED,
+  filters: {
+    groupLabel: "Filter packages",
+    duration: { label: "Duration", all: "Any duration" },
+    category: { label: "Category", all: "All categories" },
+    service: { label: "Service line", all: "All service lines" },
+    none: "To be confirmed",
+  },
+  requestQuote: "Request a quote",
+  empty: { before: "No package matches these filters. Clear a filter or", link: "talk to us", after: "about what you need." },
 };
+
+/** /packages (admin "Pages" → Packages). */
+export const packagesPage = definePage("packages", { label: "Packages", path: "/packages" }, packagesCommitted);
+
+export const PACKAGES: Package[] = PACKAGES_COMMITTED.map((p) => {
+  const w = packagesPage.packages[p.slug];
+  if (!w) return p;
+  const { partner: _partner, ...rest } = p;
+  return { ...rest, name: w.name, details: w.details, ...(w.partner ? { partner: w.partner } : {}) };
+});
+export const PACKAGE_TERMS = packagesPage.terms;
+
+export const PACKAGE_FILTERS = {
+  /** Duration buckets are not confirmed yet; the filter lists them once packages have durations. */
+  duration: [] as { value: string; label: string }[],
+  category: PACKAGES.map((p) => ({ value: p.category, label: p.name })),
+  serviceLine: SERVICE_LINES.map((s) => ({ value: s.slug, label: s.name })),
+};
+

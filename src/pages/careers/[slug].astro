@@ -4,7 +4,7 @@
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import PageHero from "../../components/PageHero.astro";
 import PageSection from "../../components/PageSection.astro";
-import { type Job, openJobs } from "../../content/company";
+import { type Job, careersPage, openJobs } from "../../content/company";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { markdownToHtml } from "../../lib/markdown";
 
@@ -34,7 +34,7 @@ const path = `/careers/${job.slug}`;
     <div class="mt-8 flex flex-col gap-8 lg:mt-[34px] lg:gap-[34px]">
       {
         job.description ? (
-          <PageSection id="about-the-role" size="plain" heading="About the role">
+          <PageSection id="about-the-role" size="plain" heading={careersPage.listing.aboutTheRole}>
             <div class="cms-md text-[15px] leading-[1.5] text-muted lg:text-[14px]" set:html={markdownToHtml(job.description)} />
           </PageSection>
         ) : (
@@ -52,7 +52,7 @@ const path = `/careers/${job.slug}`;
           </>
         )
       }
-      <PageSection id="how-to-apply" size="plain" heading="How to apply">
+      <PageSection id="how-to-apply" size="plain" heading={careersPage.listing.howToApply}>
         <a href={job.apply.href} class="inline-flex h-11 items-center self-start rounded-lg bg-primary px-4 text-[13px] font-semibold text-white hover:bg-primary-dark">
           {job.apply.label}
         </a>

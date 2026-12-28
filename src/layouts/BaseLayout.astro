@@ -21,7 +21,9 @@ interface Props {
   /** schema.org structured data for this page. */
   jsonLd?: JsonLd[];
 }
-const { page, noindex = false, seo: override, jsonLd = [] } = Astro.props;
+const { page, noindex: noindexProp = false, seo: override, jsonLd = [] } = Astro.props;
+// The admin can keep any page out of search results (SEO "noindex").
+const noindex = noindexProp || SEO[page]?.noindex === true;
 const seo = override ?? SEO[page] ?? { title: SITE_NAME, description: "" };
 const url = canonical(page);
 const image: ShareImage = SEO[page]?.image ?? DEFAULT_SHARE_IMAGE;
