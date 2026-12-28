@@ -16,3 +16,13 @@ describe("admin proxy rewrites", () => {
     expect(by["/admin/:path+"]).toBe(`${ADMIN}/admin/:path+`);
   });
 });
+
+// /index.html is a real built file, so the catch-all redirect function never sees it
+// (rewrites only run after real files). Its 301 to / has to live in vercel.json.
+import { describe as describeIndex, it as itIndex, expect as expectIndex } from "vitest";
+import vercelIndex from "../../vercel.json";
+describeIndex("/index.html", () => {
+  itIndex("301s to / before the file is served", () => {
+    expectIndex((vercelIndex as { redirects?: unknown[] }).redirects).toContainEqual({ source: "/index.html", destination: "/", statusCode: 301 });
+  });
+});

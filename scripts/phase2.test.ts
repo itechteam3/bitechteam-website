@@ -104,7 +104,8 @@ describe("redirects", () => {
   });
   it("vercel.json: no redirects (Vercel reads it before the build), the /admin rewrites first, the catch-all to api/go.ts last", () => {
     const v = JSON.parse(readFileSync("vercel.json", "utf8"));
-    expect(v.redirects).toBeUndefined();
+    // Only /index.html: it is a real built file, so the catch-all function never sees it.
+    expect(v.redirects).toEqual([{ source: "/index.html", destination: "/", statusCode: 301 }]);
     expect(v.rewrites.slice(0, 3).map((r: { source: string }) => r.source)).toEqual(["/admin", "/admin/", "/admin/:path+"]);
     expect(v.rewrites.at(-1)).toEqual({ source: "/:path*", destination: "/api/go?p=/:path*" });
     expect(readFileSync(".gitignore", "utf8")).toMatch(/^\/public\/redirects\.json$/m);
