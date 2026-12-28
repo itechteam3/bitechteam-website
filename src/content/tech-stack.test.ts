@@ -5,7 +5,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { experimental_AstroContainer as AstroContainer } from "astro/container";
 import { describe, expect, it } from "vitest";
 import Marquee from "../components/Marquee.astro";
-import { TECH_STACK, TYPING_WORDS } from "./tech-stack";
+import { TECH_STACK, TYPING_SENTENCE, TYPING_WORDS } from "./tech-stack";
 import { projectsForService, type Project } from "./work";
 
 describe("tech stack", () => {
@@ -28,7 +28,8 @@ describe("tech stack", () => {
 });
 
 describe("hero typing", () => {
-  it("uses the approved words", () => expect(TYPING_WORDS).toEqual(["software", "websites", "AI tools", "products"]));
+  it("uses the approved words", () => expect(TYPING_WORDS).toEqual(["start a business", "register with CAC", "build your brand", "get online", "build websites and apps", "manage your business", "grow with AI and data"]));
+  it("gives screen readers one static sentence", () => expect(TYPING_SENTENCE).toBe("We help you start, build and grow your business."));
 });
 
 describe("service 'Related work'", () => {
