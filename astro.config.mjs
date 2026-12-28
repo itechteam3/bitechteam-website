@@ -7,7 +7,11 @@ import tailwindcss from "@tailwindcss/vite";
 // while it is hidden (it is not built then, but stay safe if it is half-enabled).
 import { blogVisible } from "./src/content/blog.ts";
 import { workVisible } from "./src/content/work.ts";
-const EXCLUDE = [/\/404\/?$/, /\/contact\/thanks\/?$/, /\/review\/thanks\/?$/, /\/start-a-business\/thanks\/?$/, ...(blogVisible() ? [] : [/\/blog(\/|$)/]), ...(workVisible() ? [] : [/\/work(\/|$)/])];
+// Pages added in the admin with "hide from search engines" ticked (from the fetched feed).
+import { existsSync, readFileSync } from "node:fs";
+const fed = existsSync(".cms/content.json") ? (JSON.parse(readFileSync(".cms/content.json", "utf8")).sections ?? {}) : {};
+const hiddenAdded = (fed.customPages ?? []).filter((/** @type {any} */ p) => p.seo?.noindex).map((/** @type {any} */ p) => new RegExp(`/${p.slug}/?$`));
+const EXCLUDE = [/\/404\/?$/, /\/contact\/thanks\/?$/, /\/review\/thanks\/?$/, /\/start-a-business\/thanks\/?$/, ...(blogVisible() ? [] : [/\/blog(\/|$)/]), ...(workVisible() ? [] : [/\/work(\/|$)/]), ...hiddenAdded];
 
 // Static site. Deployed on Vercel (framework preset: Astro, output: dist/).
 export default defineConfig({

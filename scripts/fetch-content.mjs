@@ -90,6 +90,8 @@ const productPage = zodOf(SPECS.productPage);
 const https = z.string().url().startsWith("https://");
 const sitePath = z.string().regex(/^\/[^\s?#]*$/).max(300);
 const link = z.object({ label: text(80).min(1), href: z.string().max(300).regex(/^(\/|#|https:\/\/|mailto:|tel:)/) }).strict();
+const ymd = z.string().regex(/^(\d{4}-\d{2}-\d{2})?$/);
+const hhmm = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/);
 const image = z.object({ url: z.union([z.string().url().startsWith("https://res.cloudinary.com/"), sitePath]), alt: text(300), width: z.number().int().positive(), height: z.number().int().positive() }).strict();
 
 export const OPTIONAL_SECTIONS = {
@@ -142,8 +144,36 @@ export const OPTIONAL_SECTIONS = {
       footer: z
         .object({ columns: z.array(z.object({ heading: text(60).min(1), links: z.array(link).max(12) }).strict()).min(1).max(4), contactHeading: text(160).min(1), contactCopy: text(300), whatsappLabel: text(60).min(1) })
         .strict(),
+      // Site extras: present only when switched on / set in the admin.
+      announcement: z.object({ text: text(140).min(1), link: link.nullable(), start: ymd, end: ymd }).strict().optional(),
+      hours: z
+        .object({ mode: z.enum(["hours", "appointment"]), days: z.array(z.object({ day: z.enum(["mon", "tue", "wed", "thu", "fri", "sat", "sun"]), open: hhmm, close: hhmm }).strict()).max(7), note: text(160) })
+        .strict()
+        .optional(),
     })
     .strict(),
+  // Pages added in the admin (Pages → Add page), rendered at /slug.
+  customPages: z.array(
+    z
+      .object({
+        slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/).max(60),
+        title: text(120).min(1),
+        intro: text(400),
+        sections: z
+          .array(
+            z.discriminatedUnion("type", [
+              z.object({ type: z.literal("text"), heading: text(160), body: text(4000).min(1) }).strict(),
+              z.object({ type: z.literal("imageText"), heading: text(160), body: text(4000).min(1), image, imageSide: z.enum(["left", "right"]) }).strict(),
+              z.object({ type: z.literal("cta"), heading: text(160).min(1), body: text(600), button: link }).strict(),
+              z.object({ type: z.literal("faq"), heading: text(160), items: z.array(z.object({ question: text(200).min(1), answer: text(2000).min(1) }).strict()).min(1).max(20) }).strict(),
+            ])
+          )
+          .min(1)
+          .max(20),
+        seo: z.object({ title: text(70).min(1), description: text(200).min(1), noindex: z.boolean() }).strict(),
+      })
+      .strict()
+  ).max(200),
 };
 
 /** pages: { [key]: content }. Each page is checked against its spec; pages this site doesn't know are ignored. */
