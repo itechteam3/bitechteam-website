@@ -1,0 +1,11 @@
+---
+// After the confirmation link (double opt-in step 2).
+import NewsletterState from "../../components/NewsletterState.astro";
+---
+
+<NewsletterState
+  page="/newsletter/confirmed"
+  pill="Confirmed"
+  heading="You're subscribed."
+  body={["Thanks for confirming. We'll email you now and then with product updates, practical guides and new resources.", "Changed your mind? Each email has a one-click unsubscribe link at the bottom."]}
+/>

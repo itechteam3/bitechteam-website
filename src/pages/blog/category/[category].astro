@@ -1,0 +1,12 @@
+---
+// /blog/category/<slug>: articles in one category (only while the blog is visible).
+import TermPage from "../../../components/blog/TermPage.astro";
+import { categoriesOf, categoryPaths, type Term } from "../../../content/blog";
+
+export function getStaticPaths() {
+  return categoryPaths();
+}
+const { term } = Astro.props as { term: Term };
+---
+
+<TermPage term={term} kind="category" all={categoriesOf()} />

@@ -50,6 +50,23 @@ export type CmsSection =
   | { type: "faq"; heading: string; items: { question: string; answer: string }[] };
 /** A page added in the admin (Pages → Add page), rendered at /slug. */
 export type CmsCustomPage = { slug: string; title: string; intro: string; sections: CmsSection[]; seo: { title: string; description: string; noindex: boolean } };
+/** Phase 3: a blog post (admin "Blog"). The admin sends only posts whose publishAt has passed; the site filters again at build time. Never an author email. */
+export type CmsImage = { url: string; alt: string; width: number; height: number };
+export type CmsPost = {
+  slug: string;
+  title: string;
+  summary: string;
+  /** Markdown subset (src/lib/blog-markdown.ts). */
+  body: string;
+  cover: CmsImage;
+  category: { slug: string; name: string };
+  tags: { slug: string; name: string }[];
+  author: { name: string; photoUrl: string | null };
+  /** ISO date-time. */
+  publishAt: string;
+  updatedAt: string;
+  seo: { title: string; description: string; image: CmsImage | null };
+};
 /** Phase 2 sections are null (or absent) until that content type is imported into the admin: the committed content is used. */
 export type CmsSections = Partial<{
   team: CmsTeam[];
@@ -63,6 +80,7 @@ export type CmsSections = Partial<{
   products: CmsProduct[] | null;
   settings: CmsSettings | null;
   customPages: CmsCustomPage[] | null;
+  posts: CmsPost[] | null;
 }>;
 
 /** Never on the website (decision 2026-12-08), whatever the feed says. */

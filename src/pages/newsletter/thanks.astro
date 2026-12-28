@@ -1,0 +1,11 @@
+---
+// No-JS landing after the footer newsletter form (double opt-in step 1).
+import NewsletterState from "../../components/NewsletterState.astro";
+---
+
+<NewsletterState
+  page="/newsletter/thanks"
+  pill="Double opt in"
+  heading="Check your inbox."
+  body={["We've sent a confirmation link to the address you entered. Open it to finish signing up; it works for 48 hours.", "Nothing is sent to you until you confirm. Can't see the email? Check your spam or promotions folder."]}
+/>

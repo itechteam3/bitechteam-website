@@ -100,10 +100,25 @@ real screenshots; the floating cards are HTML.
 
 ## Blog and careers
 
-The blog is built but hidden: `/blog` and `/blog/[slug]` are only generated, and
-the footer only links to them, when `BLOG.enabled` is true **and** at least 3
-posts in `src/content/blog.ts` are published (`blogVisible()`, covered by
-tests). While hidden, `/blog` returns the 404 page.
+Blog posts are written in the admin ("Blog", CMS Phase 3) and arrive in the
+content feed as `posts` (validated by `POST_SCHEMA` in `scripts/fetch-content.mjs`;
+a missing or null field means no posts). Nothing is committed. The blog (`/blog`,
+`/blog/page/N` beyond 12 posts, `/blog/[slug]`, `/blog/category/[slug]`,
+`/blog/tag/[slug]`, `/blog/rss.xml`, sitemap entries, BlogPosting JSON-LD, and
+the Blog link in the nav before Contact and in the footer) is built only once
+`BLOG_MIN_POSTS` (3) posts are live (`src/content/blog.ts`). Below that, `/blog`
+returns the 404 page and nothing links to it. Post bodies use the safe markdown
+subset in `src/lib/blog-markdown.ts` (no raw HTML). Authors show name and photo
+only (initials without a photo), never an email.
+
+**Scheduled posts.** The admin sends only posts whose publish time has passed,
+and the build filters again (`visiblePosts()`), so a post never shows early.
+Going live needs a website build after that time. The admin starts one when it
+notices a due post: on every feed request, when it wakes up, while it is awake,
+and when the daily Vercel cron calls `api/blog-wake` (07:xx UTC; the Hobby plan
+allows one cron run a day). Limitation: the admin runs on Render's free plan,
+which sleeps; if it is asleep at the scheduled time, the post goes live at the
+next build or wake (at the latest after the next daily cron run).
 
 Job listings come from `JOBS` in `src/content/company.ts`. Empty (the default)
 shows the "no open roles" state; each role gets its own `/careers/[slug]` page.
@@ -111,6 +126,30 @@ shows the "no open roles" state; each role gets its own `/careers/[slug]` page.
 To check the blog and job templates, build with sample content:
 `CONTENT_PREVIEW=1 npx astro build && npm run layout`. Never set
 `CONTENT_PREVIEW` in production.
+
+## Newsletter (footer form)
+
+The footer of every page has a newsletter sign-up (`src/components/NewsletterSignup.astro`):
+email, a required consent box, a hidden honeypot, and Cloudflare Turnstile (loaded
+when someone starts using the form). Double opt-in: `POST /api/newsletter` stores a
+**pending** subscriber in `bitechteam_site.newsletter_subscribers` and emails a
+confirmation link (signed, 48 hours). The link opens `/api/newsletter-confirm`,
+which confirms in one click and sends a welcome email. Every email has an
+unsubscribe link (`/api/newsletter-unsubscribe`, signed, never expires) plus
+`List-Unsubscribe` / `List-Unsubscribe-Post` headers for one-click unsubscribe
+in mail apps. Result pages: `/newsletter/thanks`, `/newsletter/confirmed`,
+`/newsletter/unsubscribed` (noindex, not in the sitemap). Limits: 5 sign-ups per
+IP an hour (per serverless instance), 3 confirmation emails per address a day.
+Stored per address: email, status, consent time and wording, source page, a
+salted IP hash, status times and history. The admin lists, exports and
+unsubscribes or deletes subscribers. There is no sending feature yet.
+
+Vercel environment variables: `NEWSLETTER_TOKEN_SECRET` (new, 32+ characters,
+keep it stable) and `CRON_SECRET` (new, for `api/blog-wake`), plus the existing
+`MONGODB_URI`, `RESEND_API_KEY`, `ENQUIRY_FROM`, `ENQUIRY_IP_SALT`,
+`PUBLIC_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY`, `PUBLIC_SITE_URL`,
+`CONTENT_API_URL` and `CONTENT_READ_TOKEN` (the last two are now also read at
+runtime by `api/blog-wake`).
 
 ## Layout check
 

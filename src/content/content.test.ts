@@ -11,7 +11,7 @@ import * as services from "./services";
 const strings = (v: unknown): string[] =>
   typeof v === "string" ? [v] : Array.isArray(v) ? v.flatMap(strings) : v && typeof v === "object" ? Object.values(v).flatMap(strings) : [];
 
-const all = strings([home, products, bimanage, services, company, blog.BLOG_TOPICS, blog.blogPage, site.FOOTER, site.MAIN_NAV, site.SEO]);
+const all = strings([home, products, bimanage, services, company, blog.blogPage, site.FOOTER, site.MAIN_NAV, site.SEO]);
 
 describe("site copy", () => {
   it("has no double spaces or space before punctuation", () => {
@@ -85,26 +85,40 @@ describe("services and packages", () => {
 });
 
 describe("blog visibility", () => {
-  const post = (n: number, published = true): blog.Post => ({ slug: `p${n}`, title: `P${n}`, summary: "", topic: "business-set-up", date: `2027-01-0${n}`, published, body: [] });
+  const post = (n: number, publishAt = `2026-12-0${n}T09:00:00.000Z`): blog.Post => ({
+    slug: `p${n}`,
+    title: `P${n}`,
+    summary: "S",
+    body: "B",
+    cover: { url: "https://res.cloudinary.com/x/image/upload/a.jpg", alt: "A", width: 10, height: 10 },
+    category: { slug: "c", name: "C" },
+    tags: [],
+    author: { name: "N", photoUrl: null },
+    publishAt,
+    updatedAt: publishAt,
+    seo: { title: "", description: "", image: null },
+  });
+  const now = new Date("2026-12-28T12:00:00Z");
 
-  it("stays hidden with fewer than 3 published posts", () => {
+  it(`stays hidden with fewer than ${blog.BLOG_MIN_POSTS} live posts`, () => {
+    expect(blog.BLOG_MIN_POSTS).toBe(3);
     expect(blog.blogVisible([])).toBe(false);
-    expect(blog.blogVisible([post(1), post(2)])).toBe(false);
-    expect(blog.blogVisible([post(1), post(2), post(3, false)])).toBe(false);
-    expect(blog.blogPostPaths([post(1), post(2)])).toEqual([]);
+    expect(blog.blogVisible(blog.publishedPosts([post(1), post(2)], now))).toBe(false);
+    // A scheduled post doesn't count until its time.
+    expect(blog.blogVisible(blog.publishedPosts([post(1), post(2), post(3, "2027-01-05T09:00:00.000Z")], now))).toBe(false);
+    expect(blog.blogPostPaths(blog.publishedPosts([post(1), post(2)], now))).toEqual([]);
   });
 
-  it("shows with 3 published posts, but only when switched on", () => {
-    const three = [post(1), post(2), post(3)];
+  it("shows with 3 live posts, newest first", () => {
+    const three = blog.publishedPosts([post(1), post(2), post(3)], now);
     expect(blog.blogVisible(three)).toBe(true);
-    expect(blog.blogPostPaths(three).map((p) => p.params.slug)).toEqual(["p1", "p2", "p3"]);
-    expect(blog.blogVisible(three, { enabled: false, minPosts: 3 })).toBe(false);
+    expect(blog.blogPostPaths(three).map((p) => p.params.slug)).toEqual(["p3", "p2", "p1"]);
   });
 
-  it("is hidden on the live site today and the footer has no Blog link", () => {
-    expect(blog.POSTS.filter((p) => p.published).length).toBeLessThan(3);
+  it("is hidden on the live site today: no posts committed, no Blog link", () => {
+    expect(blog.publishedPosts().length).toBeLessThan(3);
     expect(site.BLOG_ENABLED).toBe(false);
-    expect([...site.FOOTER.explore, ...site.FOOTER.resources].map((l) => l.href)).not.toContain("/blog");
+    expect([...site.FOOTER.columns.flatMap((c) => c.links), ...site.MAIN_NAV].map((l) => l.href)).not.toContain("/blog");
   });
 });
 

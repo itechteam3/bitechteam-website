@@ -7,6 +7,17 @@
       "statusCode": 301
     }
   ],
+  "functions": {
+    "api/blog-wake.ts": {
+      "maxDuration": 60
+    }
+  },
+  "crons": [
+    {
+      "path": "/api/blog-wake",
+      "schedule": "0 7 * * *"
+    }
+  ],
   "rewrites": [
     {
       "source": "/admin",

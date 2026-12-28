@@ -1,0 +1,25 @@
+---
+// The newsletter result pages (/newsletter/thanks, /confirmed, /unsubscribed):
+// one card in the Figma "Check your inbox." style. noindex, not in the sitemap.
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+interface Props {
+  page: "/newsletter/thanks" | "/newsletter/confirmed" | "/newsletter/unsubscribed";
+  pill: string;
+  heading: string;
+  body: string[];
+  tone?: "success" | "neutral";
+}
+const { page, pill, heading, body, tone = "success" } = Astro.props;
+---
+
+<BaseLayout page={page} noindex>
+  <div class="container-site flex flex-col pt-8 pb-12 max-md:!px-4 lg:pt-16 lg:pb-24">
+    <section aria-labelledby="page-title" class="max-w-[680px] rounded-card border border-line bg-white p-6 lg:p-10">
+      <span class:list={["inline-flex items-center rounded-full px-3 py-1 text-[11px] font-semibold tracking-[0.02em] uppercase", tone === "success" ? "bg-green-50 text-success" : "bg-primary-soft text-primary"]}>{pill}</span>
+      <h1 id="page-title" class="mt-4 text-[28px] leading-[34px] font-bold text-ink lg:text-[36px] lg:leading-[44px]">{heading}</h1>
+      {body.map((b) => <p class="mt-4 text-[15px] leading-[1.6] text-muted">{b}</p>)}
+      <a href="/" class="mt-6 inline-flex h-12 items-center justify-center rounded-lg bg-primary px-6 text-[14px] font-semibold text-white hover:bg-primary-dark">Back to the home page</a>
+    </section>
+  </div>
+</BaseLayout>
