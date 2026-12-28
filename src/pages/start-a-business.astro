@@ -1,73 +1,228 @@
 ---
-// Start a business (Figma "Sitemap / Start a business"). The stage picker is a
-// plain GET form: "Talk to us" sends the chosen stage to the central enquiry
-// page (/contact?type=start-a-business&stage=…). The full guided form arrives
-// with the enquiry flow (PR 4).
-import Arrow from "../components/Arrow.astro";
+// Start a Business (Dec 2026 handoff, sections 3 and 4): the approved page
+// copy and the dedicated Start a Business enquiry form. Without JavaScript the
+// form posts to /api/enquiry and lands on /start-a-business/thanks; with it
+// (src/scripts/start-form.ts) errors show inline and the confirmation replaces
+// the form. Saved as type "start-a-business", tag "Start a Business".
 import CardGrid from "../components/CardGrid.astro";
 import PageHero from "../components/PageHero.astro";
 import PageSection from "../components/PageSection.astro";
-import T from "../components/T.astro";
-import { ENQUIRY_LABEL } from "../config/site";
-import { STAGES, startPage as p } from "../content/services";
+import Arrow from "../components/Arrow.astro";
+import { startPage as p } from "../content/services";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { CONTACT_METHODS, LIMITS, START_FORM, START_LIMITS, START_SERVICES, START_STAGES } from "../lib/enquiry/schema";
+
+const turnstileKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY as string | undefined;
+
+const label = "text-[11px] leading-[14px] font-semibold tracking-[0.02em] text-ink-soft uppercase";
+const control =
+  "h-11 w-full rounded-lg border border-line bg-surface px-3 text-[14px] text-ink placeholder:text-subtle hover:border-line-strong aria-invalid:border-red-600 aria-invalid:bg-red-50/40 lg:text-[13px]";
+const area =
+  "w-full rounded-lg border border-line bg-surface px-3 py-2.5 text-[14px] leading-[1.45] text-ink placeholder:text-subtle hover:border-line-strong aria-invalid:border-red-600 aria-invalid:bg-red-50/40 lg:text-[13px]";
+const errorCls = "field-error text-[13px] leading-[1.4] font-medium text-red-700";
+const pill =
+  "flex min-h-11 cursor-pointer items-center justify-center rounded-full border border-line bg-primary-soft/60 px-3 text-center text-[13px] leading-4 font-medium text-primary-deep has-checked:border-primary has-checked:bg-primary has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-primary lg:text-[12px]";
+const groupTitle = "text-[17px] leading-[22px] font-semibold text-ink";
 ---
 
 <BaseLayout page="/start-a-business">
-  <div class="container-site flex flex-col pt-5 pb-6 max-md:!px-4 lg:pt-[38px] lg:pb-[26px]">
-    <PageHero {...p.hero} phoneSecondary />
+  <div class="container-site flex flex-col pt-5 pb-8 max-md:!px-4 lg:pt-[38px] lg:pb-[70px]">
+    <PageHero eyebrow={p.hero.eyebrow} title={p.hero.title} actions={p.hero.actions} phoneSecondary>
+      <p class="mt-3 max-w-[1000px] text-[18px] leading-[1.35] font-semibold text-white lg:mt-[18px] lg:text-[22px]">{p.hero.intro}</p>
+      <p class="mt-3 max-w-[1080px] text-[14px] leading-[1.45] text-on-dark lg:mt-[14px] lg:text-[17px] lg:leading-[1.35]">{p.hero.lead}</p>
+    </PageHero>
 
-    <!-- The form wraps the picker; its submit button sits in the closing panel. -->
-    <form id="start-enquiry" action="/contact" method="get" class="mt-8 flex flex-col lg:mt-[34px]">
-      <input type="hidden" name="type" value="start-a-business" />
+    <div class="mt-8 flex flex-col lg:mt-[34px]">
+      <PageSection id="foundation" tint {...p.foundation}>
+        <CardGrid cards={p.foundation.cards} cols={4} />
+      </PageSection>
 
-      <PageSection id="stage" tint {...p.stage}>
-        <fieldset>
-          <legend class="sr-only">Your business stage</legend>
-          <ul class="grid gap-[9px] md:grid-cols-3 lg:gap-3">
-            {
-              STAGES.map((st) => (
-                <li class="flex">
-                  <label class="relative flex w-full cursor-pointer flex-col gap-2 rounded-card border border-line bg-white p-[18px] pr-12 transition-colors hover:border-primary/50 has-checked:border-primary has-checked:bg-primary-soft has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-primary max-lg:rounded-[11px] max-lg:p-4 max-lg:pr-12">
-                    <input type="radio" name="stage" value={st.value} class="peer sr-only" />
-                    <span class="text-[15px] leading-[18px] font-semibold text-ink">{st.title}</span>
-                    <span class="text-[14px] leading-[1.45] text-muted lg:text-[13px]">
-                      <T v={st.body} />
-                    </span>
-                    <span
-                      aria-hidden="true"
-                      class="absolute top-4 right-4 size-5 rounded-full border-2 border-line-strong bg-white peer-checked:border-[6px] peer-checked:border-primary"
-                    />
+      <PageSection id={p.how.id} eyebrow={p.how.eyebrow} heading={p.how.heading}>
+        <ol class="grid gap-[9px] md:grid-cols-2 lg:grid-cols-5 lg:gap-3">
+          {p.how.cards.map((c) => <li class="flex"><div class="flex w-full flex-col gap-2 rounded-card border border-line bg-white p-[18px]"><h3 class="text-[15px] leading-[18px] font-semibold text-ink">{c.title}</h3><p class="text-[14px] leading-[1.45] text-muted lg:text-[13px]">{c.body}</p></div></li>)}
+        </ol>
+        <p class="max-w-[1000px] rounded-card border border-line bg-tint p-4 text-[14px] leading-[1.5] text-ink lg:text-[13px]">{p.trust}</p>
+        <a href={p.how.cta.href} class="btn-glow inline-flex h-11 items-center gap-2 self-start rounded-lg bg-primary px-5 text-[13px] leading-4 font-semibold text-white hover:bg-primary-dark">
+          {p.how.cta.label} <Arrow />
+        </a>
+      </PageSection>
+
+      <section id="enquire" aria-labelledby="enquire-title" class="scroll-mt-4 bg-tint px-4 py-[23px] lg:px-12 lg:py-[34px]">
+        <div id="start-form-wrap">
+          <p class="eyebrow">{p.form.eyebrow}</p>
+          <h2 id="enquire-title" class="mt-[9px] text-[20px] leading-[24px] font-bold tracking-[-0.01em] text-ink lg:mt-3 lg:text-[25px] lg:leading-[30px]">{p.form.heading}</h2>
+          <p class="mt-[9px] max-w-[1000px] text-[14px] leading-[1.45] text-muted lg:mt-3 lg:text-[13px]">{p.form.lead}</p>
+
+          <form
+            id="start-form"
+            action="/api/enquiry"
+            method="post"
+            class="mt-[14px] rounded-card border border-line bg-white p-4 lg:mt-6 lg:rounded-panel lg:p-6"
+            data-turnstile={turnstileKey ? "on" : undefined}
+          >
+            <div id="start-status" role="alert" tabindex="-1" class="mb-4 hidden rounded-lg border border-red-200 bg-red-50 p-3 text-[14px] leading-[1.45] text-red-800"></div>
+
+            <input type="hidden" name="form" value={START_FORM} />
+            <input type="hidden" name="source" value="/start-a-business" />
+            <input type="hidden" name="elapsed" value="" />
+            <div class="sr-only" aria-hidden="true">
+              <label>Leave this field empty <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+            </div>
+
+            <div class="flex flex-col gap-6">
+              <fieldset class="flex min-w-0 flex-col gap-4">
+                <legend class:list={[groupTitle, "mb-1"]}>About you</legend>
+                <div class="grid gap-4 md:grid-cols-2 md:gap-x-[18px]">
+                  <div class="flex flex-col gap-2">
+                    <label for="s-name" class={label}>Full name *</label>
+                    <input id="s-name" name="name" type="text" required minlength={LIMITS.name.min} maxlength={LIMITS.name.max} autocomplete="name" placeholder="Your name" class={control} aria-describedby="err-name" />
+                    <p id="err-name" class={errorCls} hidden></p>
+                  </div>
+                  <div class="flex flex-col gap-2">
+                    <label for="s-email" class={label}>Email *</label>
+                    <input id="s-email" name="email" type="email" required maxlength={LIMITS.email.max} autocomplete="email" inputmode="email" placeholder="you@example.com" class={control} aria-describedby="err-email" />
+                    <p id="err-email" class={errorCls} hidden></p>
+                  </div>
+                  <div class="flex flex-col gap-2">
+                    <label for="s-phone" class={label}>Phone / WhatsApp</label>
+                    <input id="s-phone" name="phone" type="tel" maxlength={LIMITS.phone.max} autocomplete="tel" inputmode="tel" placeholder="+234…" class={control} aria-describedby="hint-phone err-phone" />
+                    <p id="hint-phone" class="text-[12px] leading-[1.4] text-muted">Needed if you prefer a call or WhatsApp.</p>
+                    <p id="err-phone" class={errorCls} hidden></p>
+                  </div>
+                  <fieldset class="flex min-w-0 flex-col gap-2" aria-describedby="err-contactMethod">
+                    <legend class={label}>Preferred contact method *</legend>
+                    <div class="mt-2 grid grid-cols-3 gap-2">
+                      {
+                        CONTACT_METHODS.map((o, i) => (
+                          <label class={pill}>
+                            <input type="radio" name="contactMethod" value={o.value} checked={i === 0} class="sr-only" />
+                            {o.label}
+                          </label>
+                        ))
+                      }
+                    </div>
+                    <p id="err-contactMethod" class={errorCls} hidden></p>
+                  </fieldset>
+                </div>
+              </fieldset>
+
+              <hr class="border-line" />
+              <fieldset class="flex min-w-0 flex-col gap-3" aria-describedby="err-stage">
+                <legend class:list={[groupTitle, "mb-1"]}>Business stage *</legend>
+                <div class="grid gap-[9px] sm:grid-cols-2 lg:grid-cols-4 lg:gap-3">
+                  {
+                    START_STAGES.map((o) => (
+                      <label class="relative flex min-h-[60px] cursor-pointer items-center rounded-card border border-line bg-white p-4 pr-12 text-[15px] leading-[19px] font-semibold text-ink transition-colors hover:border-primary/50 has-checked:border-primary has-checked:bg-primary-soft has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-primary">
+                        <input type="radio" name="stage" value={o.value} required class="peer sr-only" />
+                        {o.label}
+                        <span aria-hidden="true" class="absolute top-1/2 right-4 size-5 -translate-y-1/2 rounded-full border-2 border-line-strong bg-white peer-checked:border-[6px] peer-checked:border-primary" />
+                      </label>
+                    ))
+                  }
+                </div>
+                <p id="err-stage" class={errorCls} hidden></p>
+              </fieldset>
+
+              <hr class="border-line" />
+              <fieldset class="flex min-w-0 flex-col gap-4">
+                <legend class:list={[groupTitle, "mb-1"]}>Your business</legend>
+                <div class="grid gap-4 md:grid-cols-2 md:gap-x-[18px]">
+                  <div class="flex flex-col gap-2">
+                    <label for="s-businessName" class={label}>Business name (optional)</label>
+                    <input id="s-businessName" name="businessName" type="text" maxlength={START_LIMITS.businessName.max} autocomplete="organization" placeholder="Leave empty if not chosen yet" class={control} aria-describedby="err-businessName" />
+                    <p id="err-businessName" class={errorCls} hidden></p>
+                  </div>
+                  <div class="flex flex-col gap-2">
+                    <label for="s-industry" class={label}>Business type / industry *</label>
+                    <input id="s-industry" name="industry" type="text" required minlength={START_LIMITS.industry.min} maxlength={START_LIMITS.industry.max} placeholder="For example: fashion retail, catering" class={control} aria-describedby="err-industry" />
+                    <p id="err-industry" class={errorCls} hidden></p>
+                  </div>
+                  <div class="flex flex-col gap-2 md:col-span-2">
+                    <label for="s-idea" class={label}>Brief description of the idea *</label>
+                    <textarea id="s-idea" name="idea" rows="4" required minlength={START_LIMITS.idea.min} maxlength={START_LIMITS.idea.max} placeholder="What will the business do, and who is it for?" class={area} aria-describedby="err-idea"></textarea>
+                    <p id="err-idea" class={errorCls} hidden></p>
+                  </div>
+                </div>
+              </fieldset>
+
+              <hr class="border-line" />
+              <fieldset class="flex min-w-0 flex-col gap-3" aria-describedby="hint-services err-services">
+                <legend class:list={[groupTitle, "mb-1"]}>What help do you need? *</legend>
+                <p id="hint-services" class="text-[13px] leading-[1.45] text-muted">Choose all that apply.</p>
+                <div class="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
+                  {
+                    START_SERVICES.map((o) => (
+                      <label class:list={[pill, "!justify-start gap-2 !rounded-lg px-4 !text-left"]}>
+                        <input type="checkbox" name="services" value={o.value} class="size-4 shrink-0 accent-primary" />
+                        {o.label}
+                      </label>
+                    ))
+                  }
+                </div>
+                <p id="err-services" class={errorCls} hidden></p>
+              </fieldset>
+
+              <hr class="border-line" />
+              <fieldset class="flex min-w-0 flex-col gap-4">
+                <legend class:list={[groupTitle, "mb-1"]}>Your plans</legend>
+                <div class="grid gap-4 md:grid-cols-2 md:gap-x-[18px]">
+                  <div class="flex flex-col gap-2">
+                    <label for="s-budget" class={label}>Preferred budget range (optional)</label>
+                    <input id="s-budget" name="budget" type="text" maxlength={START_LIMITS.budget.max} placeholder="Any range you have in mind" class={control} aria-describedby="err-budget" />
+                    <p id="err-budget" class={errorCls} hidden></p>
+                  </div>
+                  <div class="flex flex-col gap-2">
+                    <label for="s-launchDate" class={label}>Target launch date (optional)</label>
+                    <input id="s-launchDate" name="launchDate" type="date" class={control} aria-describedby="err-launchDate" />
+                    <p id="err-launchDate" class={errorCls} hidden></p>
+                  </div>
+                  <div class="flex flex-col gap-2 md:col-span-2">
+                    <label for="s-message" class={label}>Additional details (optional)</label>
+                    <textarea id="s-message" name="message" rows="3" maxlength={START_LIMITS.message.max} placeholder="Anything else we should know" class={area} aria-describedby="err-message"></textarea>
+                    <p id="err-message" class={errorCls} hidden></p>
+                  </div>
+                </div>
+              </fieldset>
+
+              <hr class="border-line" />
+              <div class="flex flex-col gap-3">
+                <p class="text-[13px] leading-[1.45] text-muted">{p.form.privacy}</p>
+                <div class="flex flex-col gap-2">
+                  <label class="flex min-h-11 cursor-pointer items-start gap-3 py-1 text-[14px] leading-[1.45] text-ink lg:text-[13px]">
+                    <input id="s-consent" type="checkbox" name="consent" value="yes" required class="mt-0.5 size-5 shrink-0 accent-primary" aria-describedby="err-consent" />
+                    <span>I agree that BiTechTeam may contact me about this enquiry. *</span>
                   </label>
-                </li>
-              ))
-            }
-          </ul>
-        </fieldset>
-      </PageSection>
-
-      <PageSection {...p.steps}>
-        <CardGrid cards={p.steps.cards} cols={4} ordered />
-      </PageSection>
-
-      <PageSection id="next" tint {...p.next}>
-        <CardGrid cards={p.next.cards} ordered />
-      </PageSection>
-
-      <PageSection id="care" {...p.trust}>
-        <CardGrid cards={p.trust.cards} />
-      </PageSection>
-
-      <PageSection id="enquire" tint {...p.confirm}>
-        <div class="flex flex-col gap-2 rounded-card border border-line bg-white p-4 lg:max-w-[380px] lg:border-0 lg:bg-tint lg:px-5 lg:py-[18px]">
-          <p class="eyebrow">{p.confirm.box.eyebrow}</p>
-          <h3 class="text-[16px] leading-5 font-semibold text-ink lg:text-[17px] lg:leading-[21px]">{p.confirm.box.heading}</h3>
-          <p class="text-[14px] leading-[1.45] text-muted lg:text-[13px]"><T v={p.confirm.box.body} /></p>
-          <button type="submit" class="mt-1 inline-flex h-11 cursor-pointer items-center gap-2 self-start rounded-lg bg-primary px-4 text-[13px] leading-4 font-semibold text-white hover:bg-primary-dark">
-            {ENQUIRY_LABEL} <Arrow />
-          </button>
+                  <p class="pl-8 text-[13px] text-muted">
+                    Read our <a href="/privacy" class="inline-flex min-h-11 items-center font-semibold text-primary-dark underline">Privacy Policy</a>
+                  </p>
+                  <p id="err-consent" class={errorCls} hidden></p>
+                </div>
+                {
+                  turnstileKey && (
+                    <div class="flex flex-col gap-2">
+                      <div class="cf-turnstile" data-sitekey={turnstileKey} data-theme="light" />
+                      <p id="err-turnstile" class={errorCls} hidden />
+                    </div>
+                  )
+                }
+                <button type="submit" data-submit class="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-primary px-5 py-3 text-[14px] leading-4 font-semibold text-white hover:bg-primary-dark disabled:cursor-wait disabled:opacity-70 sm:w-auto sm:self-start">{p.form.submit}</button>
+              </div>
+            </div>
+          </form>
         </div>
-      </PageSection>
-    </form>
+
+        <!-- Confirmation: shown by the script after a successful submit. -->
+        <div id="start-confirmation" hidden class="on-dark rounded-[18px] bg-brand-deep px-[22px] py-8 text-white lg:rounded-[22px] lg:px-[52px] lg:py-12">
+          <p class="text-[10px] leading-3 font-bold tracking-[0.02em] text-on-dark-accent uppercase">{p.confirmation.eyebrow}</p>
+          <h3 id="start-confirmation-title" tabindex="-1" class="mt-3 text-[24px] leading-[30px] font-bold focus:outline-none lg:text-[32px] lg:leading-[39px]">{p.confirmation.heading}</h3>
+          <p class="mt-3 max-w-[760px] text-[15px] leading-[1.5] text-on-dark lg:text-[17px]">{p.confirmation.body}</p>
+          <p class="mt-3 max-w-[760px] text-[14px] leading-[1.45] text-on-dark">{p.confirmation.note}</p>
+        </div>
+      </section>
+    </div>
   </div>
+  {turnstileKey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
+  <script>
+    import "../scripts/start-form.ts";
+  </script>
 </BaseLayout>

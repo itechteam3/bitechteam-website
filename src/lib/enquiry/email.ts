@@ -11,8 +11,13 @@ import {
   PACKAGES,
   SERVICES,
   STAGES,
+  CONTACT_METHODS,
+  START_SERVICES,
+  START_STAGES,
+  START_TAG,
   labelOf,
   type Enquiry,
+  type StartEnquiry,
 } from "./schema.js";
 import { EMAIL_COLOR } from "../../styles/tokens.js";
 
@@ -425,6 +430,208 @@ ${detailRows(contactRows)}
       base,
       body,
       footerNote: "You received this email because you submitted the enquiry form on the BiTechTeam website.",
+    }),
+    text,
+  };
+}
+
+// ---------------------------------------------------------------------------
+// Start a Business enquiry (/start-a-business): the same branded layout.
+// Team email: Reply-To is the visitor. Auto-reply: Reply-To is the company
+// inbox. Neither says registration has started or a service was bought.
+
+const servicesText = (e: StartEnquiry) => e.services.map((v) => labelOf(START_SERVICES, v)).join(", ");
+
+/** "12 March 2027" from YYYY-MM-DD (no time zone shift). */
+export function friendlyDate(d: string): string {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d);
+  if (!m) return d;
+  const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  return `${Number(m[3])} ${months[Number(m[2]) - 1] ?? m[2]} ${m[1]}`;
+}
+
+function startPairs(e: StartEnquiry): [string, string][] {
+  const rows: [string, string][] = [
+    ["Name", e.name],
+    ["Email", e.email],
+    ["Phone / WhatsApp", e.phone],
+    ["Preferred contact", labelOf(CONTACT_METHODS, e.contactMethod)],
+    ["Business stage", labelOf(START_STAGES, e.stage)],
+    ["Business name", e.businessName || "Not chosen yet"],
+    ["Business type / industry", e.industry],
+    ["Help needed", servicesText(e)],
+    ["Budget range", e.budget || "Not given"],
+    ["Target launch date", e.launchDate ? friendlyDate(e.launchDate) : "Not given"],
+  ];
+  return rows.filter(([, v]) => v);
+}
+
+const TEAM_NEXT =
+  "Assign an owner in the admin leads inbox and set the status. Any partner handoff (CAC registration, domain or hosting) is manual: record it in the enquiry notes.";
+
+export function startTeamEmail(e: StartEnquiry, env: EmailEnv, sourcePage: string, now: number = Date.now()): Email {
+  const base = siteUrl(env);
+  const when = lagosTime(now);
+  const wa = whatsappNumber(e.phone);
+  const sourceUrl = sourcePage ? `${base}${sourcePage.split("/").map(encodeURIComponent).join("/")}` : "";
+  const consent = e.consent ? "Yes, agreed to be contacted about this enquiry" : "No";
+  const stage = labelOf(START_STAGES, e.stage);
+
+  const htmlValue = (k: string, v: string): string => {
+    if (k === "Email") return link(mailtoReply(e.email), esc(v));
+    if (k === "Phone / WhatsApp") return wa ? link(`tel:+${wa}`, esc(v)) : esc(v);
+    return esc(v);
+  };
+  const rows: [string, string][] = startPairs(e).map(([k, v]) => [k, htmlValue(k, v)]);
+  if (sourcePage) rows.push(["Source page", link(sourceUrl, esc(sourcePage))]);
+  rows.push(["Received", esc(when)]);
+  rows.push(["Consent", esc(consent)]);
+
+  const buttons = `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin-top:20px;"><tr>
+<td class="btn-cell" style="padding:0 10px 0 0;">${button(mailtoReply(e.email), "Reply by email", "primary", 180)}</td>
+${wa ? `<td class="btn-cell" style="padding:0;">${button(`https://wa.me/${wa}`, "WhatsApp them", "secondary", 180)}</td>` : ""}
+</tr></table>`;
+
+  const pill = (text: string, bg: string, fg: string, border: string) =>
+    `<span style="display:inline-block;background-color:${bg};color:${fg};border:1px solid ${border};border-radius:999px;padding:4px 12px;margin:0 6px 6px 0;font-family:${FONT};font-size:13px;line-height:18px;font-weight:700;">${esc(text)}</span>`;
+
+  const titleCard = card(
+    `<p class="t-label" style="margin:0 0 6px 0;font-family:${FONT};font-size:12px;line-height:16px;letter-spacing:0.6px;text-transform:uppercase;font-weight:700;color:${C.label};">Website enquiry</p>
+<h1 class="t-ink title" style="margin:0 0 8px 0;font-family:${FONT};font-size:22px;line-height:30px;font-weight:800;color:${C.ink};">New business setup enquiry</h1>
+<p class="t-label" style="margin:0 0 14px 0;font-family:${FONT};font-size:14px;line-height:20px;color:${C.label};">Received ${esc(when)}</p>
+${pill(START_TAG, C.brand, C.white, C.brand)}${pill(stage, C.tint, C.brand, C.accent)}
+${buttons}`,
+  );
+
+  const extra = e.message
+    ? `<p class="t-label" style="margin:14px 0 8px 0;font-family:${FONT};font-size:13px;line-height:20px;color:${C.label};">Additional details</p>${quoteBlock(escBr(e.message))}`
+    : "";
+
+  const body = [
+    titleCard,
+    card(`${h2("Details")}${detailRows(rows)}`),
+    card(`${h2("Business idea")}${quoteBlock(escBr(e.idea))}${extra}
+<p class="t-label" style="margin:14px 0 0 0;font-family:${FONT};font-size:13px;line-height:19px;color:${C.label};">Replying to this email goes straight to ${esc(e.email)}.</p>`),
+    card(`${h2("Next step for the team")}${p(esc(TEAM_NEXT), "margin:0;font-size:14px;line-height:21px;")}`),
+  ].join("\n");
+
+  const textRows = startPairs(e);
+  if (sourcePage) textRows.push(["Source page", sourceUrl]);
+  textRows.push(["Received", when]);
+  textRows.push(["Consent", consent]);
+
+  const text = [
+    "New business setup enquiry",
+    `Tag: ${START_TAG}`,
+    "",
+    textBlock(textRows),
+    "",
+    "Business idea:",
+    e.idea,
+    ...(e.message ? ["", "Additional details:", e.message] : []),
+    "",
+    `Next step: ${TEAM_NEXT}`,
+    "",
+    `Reply by email: just reply to this message (it goes to ${e.email}).`,
+    ...(wa ? [`WhatsApp them: https://wa.me/${wa}`, `Call: +${wa}`] : []),
+    "",
+    "--",
+    COMPANY_LINE,
+    base,
+  ].join("\n");
+
+  return {
+    from: env.ENQUIRY_FROM!,
+    to: env.ENQUIRY_TO || CONTACT_EMAIL,
+    replyTo: e.email,
+    subject: oneLine(`New enquiry: ${START_TAG} from ${oneLine(e.name, 60)} (${stage})`, 120),
+    html: layout({
+      title: "New business setup enquiry",
+      preheader: oneLine(`${e.name} · ${stage} · ${servicesText(e)}`, 140),
+      base,
+      body,
+      footerNote: "Sent by the Start a Business form on the BiTechTeam website.",
+    }),
+    text,
+  };
+}
+
+const START_NEXT =
+  "Our team will review your enquiry and contact you to discuss your business and the next steps. Nothing has been registered or purchased yet: before any work begins we explain the scope, costs and any partner-led steps, and you approve them.";
+
+export function startAutoReply(e: StartEnquiry, env: EmailEnv): Email {
+  const base = siteUrl(env);
+  const first = firstName(e.name);
+  const summary: [string, string][] = [
+    ["Enquiry", "Business setup (Start a Business)"],
+    ["Business stage", labelOf(START_STAGES, e.stage)],
+    ["Help needed", servicesText(e)],
+    ["Preferred contact", labelOf(CONTACT_METHODS, e.contactMethod)],
+  ];
+  const desc = truncate(e.idea.trim(), 300);
+  const contactRows: [string, string][] = [
+    ["Phone", link(`tel:${OUR_PHONE.tel}`, esc(OUR_PHONE.display))],
+    ["WhatsApp", link(OUR_PHONE.wa, esc(OUR_PHONE.display))],
+    ["Email", link(`mailto:${CONTACT_EMAIL}`, esc(CONTACT_EMAIL))],
+  ];
+
+  const body = [
+    card(
+      `<h1 class="t-ink title" style="margin:0 0 12px 0;font-family:${FONT};font-size:22px;line-height:30px;font-weight:800;color:${C.ink};">Thanks ${esc(first)}, we've received your business setup enquiry</h1>
+${p("Thank you for starting with BiTechTeam. Here is a short summary of what you sent us.")}
+${detailRows(summary.map(([k, v]) => [k, esc(v)]))}
+<p class="t-label" style="margin:12px 0 8px 0;font-family:${FONT};font-size:13px;line-height:20px;color:${C.label};">Your business idea</p>
+${quoteBlock(escBr(desc))}`,
+    ),
+    card(
+      `${h2("What happens next")}
+${p(esc(START_NEXT))}
+${p("Need to add something? Just reply to this email, or reach us directly:", "margin-bottom:8px;")}
+${detailRows(contactRows)}
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin-top:16px;"><tr>
+<td class="btn-cell" style="padding:0 10px 0 0;">${button(OUR_PHONE.wa, "Chat on WhatsApp", "primary", 190)}</td>
+<td class="btn-cell" style="padding:0;">${button(base, "Visit our website", "secondary", 190)}</td>
+</tr></table>`,
+    ),
+  ].join("\n");
+
+  const text = [
+    `Thanks ${first}, we've received your business setup enquiry`,
+    "",
+    "Thank you for starting with BiTechTeam. Here is a short summary of what you sent us:",
+    "",
+    textBlock(summary),
+    "Your business idea:",
+    desc,
+    "",
+    "What happens next",
+    START_NEXT,
+    "",
+    "Need to add something? Just reply to this email, or reach us directly:",
+    `Phone: ${OUR_PHONE.display}`,
+    `WhatsApp: ${OUR_PHONE.wa}`,
+    `Email: ${CONTACT_EMAIL}`,
+    `Website: ${base}`,
+    "",
+    "Follow us:",
+    ...EMAIL_SOCIALS.map((s) => `${s.label}: ${s.href}`),
+    "",
+    "--",
+    COMPANY_LINE,
+    "You received this email because you submitted the Start a Business form on the BiTechTeam website.",
+  ].join("\n");
+
+  return {
+    from: env.ENQUIRY_FROM!,
+    to: e.email,
+    replyTo: CONTACT_EMAIL,
+    subject: "We've received your business setup enquiry — BiTechTeam",
+    html: layout({
+      title: "We've received your business setup enquiry",
+      preheader: `Thanks ${first}. Our team will review your enquiry and contact you about the next steps.`,
+      base,
+      body,
+      footerNote: "You received this email because you submitted the Start a Business form on the BiTechTeam website.",
     }),
     text,
   };

@@ -8,7 +8,7 @@ import SocialLinks from "../../components/SocialLinks.astro";
 import InfoCard from "../../components/InfoCard.astro";
 import PageHero from "../../components/PageHero.astro";
 import PageSection from "../../components/PageSection.astro";
-import { LOCATION, CAC_LINE, CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_TEL, ENQUIRY_LABEL, WHATSAPP_URL } from "../../config/site";
+import { LOCATION, CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_TEL, ENQUIRY_LABEL, WHATSAPP_URL } from "../../config/site";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { BUDGETS, BUSINESS_CATEGORIES, DURATIONS, ENQUIRY_TYPES, LIMITS, SERVICES } from "../../lib/enquiry/schema";
 
@@ -29,7 +29,7 @@ const btn = "inline-flex h-11 items-center justify-center rounded-lg px-5 text-[
     <PageHero
       eyebrow="Contact"
       title="Let’s talk about what you’re building"
-      lead="One smart enquiry form for general contact, project quotes and starting a business."
+      lead="One smart enquiry form for general contact and project quotes. Starting a business? The Start a Business page has its own form."
       actions={[
         { label: ENQUIRY_LABEL, href: "#enquiry" },
         { label: "See how it works", href: "#enquiry-how", variant: "secondary" },
@@ -69,7 +69,6 @@ const btn = "inline-flex h-11 items-center justify-center rounded-lg px-5 text-[
           <p class="text-[13px] leading-[1.45] font-semibold text-ink">Follow BiTechTeam</p>
           <SocialLinks tone="light" />
         </div>
-        <p class="text-[13px] leading-[1.45] text-muted">{CAC_LINE}</p>
       </PageSection>
 
       <section id="enquiry" aria-labelledby="enquiry-title" class="scroll-mt-4 lg:py-[10px]">

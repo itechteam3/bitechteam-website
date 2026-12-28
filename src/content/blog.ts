@@ -22,7 +22,7 @@ export const BLOG = {
 };
 
 export const BLOG_TOPICS = [
-  { id: "business-set-up", title: "Business set up", body: "Planning and practical start up guides." },
+  { id: "business-set-up", title: "Business Setup", body: "Planning and practical start up guides." },
   { id: "digital-products", title: "Digital products", body: "Web, software and business tools." },
   { id: "growth-and-marketing", title: "Growth and marketing", body: "Brand, content and customer growth." },
 ];

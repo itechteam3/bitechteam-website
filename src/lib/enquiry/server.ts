@@ -2,10 +2,10 @@
 // be tested without MongoDB, Resend or Cloudflare. api/enquiry.ts wires in the
 // real ones. Imports use ".js" so the Vercel Node build (native ESM) resolves them.
 import { COLOR } from "../../styles/tokens.js";
-import { CONTACT_EMAIL, autoReply, escapeHtml, teamEmail, type Email } from "./email.js";
-import { cleanContext, normalise, validate, type Enquiry, type FieldError } from "./schema.js";
+import { CONTACT_EMAIL, autoReply, escapeHtml, startAutoReply, startTeamEmail, teamEmail, type Email } from "./email.js";
+import { START_FORM, START_TAG, cleanContext, normalise, normaliseStart, validate, validateStart, type Enquiry, type FieldError, type StartEnquiry } from "./schema.js";
 
-export { CONTACT_EMAIL, autoReply, escapeHtml, teamEmail, type Email };
+export { CONTACT_EMAIL, autoReply, escapeHtml, startAutoReply, startTeamEmail, teamEmail, type Email };
 /** Fastest believable time (ms) between the form loading and being sent. */
 export const MIN_FILL_MS = 3000;
 export const RATE_LIMIT = { max: 5, windowMs: 60 * 60 * 1000 };
@@ -22,7 +22,7 @@ export type Env = {
   PUBLIC_SITE_URL?: string;
 };
 
-export type EnquiryRecord = Enquiry & {
+type RecordMeta = {
   status: "new";
   createdAt: Date;
   updatedAt: Date;
@@ -32,6 +32,12 @@ export type EnquiryRecord = Enquiry & {
   ipHash: string | null;
   emails: { team: boolean; autoReply: boolean };
 };
+
+/** The /contact form's record. A "start-a-business" enquiry from it also gets the Start a Business tag. */
+export type ContactRecord = Enquiry & RecordMeta & { tag?: typeof START_TAG };
+/** The /start-a-business form's record (handoff section 4): stage, selected services, tag, source page, timestamp. */
+export type StartRecord = StartEnquiry & RecordMeta;
+export type EnquiryRecord = ContactRecord | StartRecord;
 
 export type Deps = {
   env: Env;
@@ -48,7 +54,7 @@ export type Deps = {
 };
 
 export type Result =
-  | { status: 200; body: { ok: true } }
+  | { status: 200; body: { ok: true }; start?: boolean }
   | { status: 400 | 413 | 415 | 429 | 500 | 502; body: { message: string; field?: string; errors: FieldError[] } };
 
 // ---------------------------------------------------------------------------
@@ -99,7 +105,12 @@ export async function readBody(req: Request): Promise<Record<string, unknown> | 
     const fd = await req.formData().catch(() => null);
     if (!fd) return null;
     const out: Record<string, unknown> = {};
-    fd.forEach((v, k) => { if (typeof v === "string") out[k] = v; });
+    // Repeated names (the Start a Business services checkboxes) become a list.
+    fd.forEach((v, k) => {
+      if (typeof v !== "string") return;
+      const prev = out[k];
+      out[k] = prev === undefined ? v : Array.isArray(prev) ? [...prev, v] : [prev, v];
+    });
     return out;
   }
   return null;
@@ -121,11 +132,12 @@ export async function handleEnquiry(req: Request, deps: Deps): Promise<Result> {
   const tooFast = raw.elapsed !== undefined && raw.elapsed !== "" && (!Number.isFinite(elapsed) || elapsed < MIN_FILL_MS);
   if (honeypot || tooFast) {
     deps.log(`enquiry: dropped as spam (${honeypot ? "honeypot" : "too fast"})`);
-    return { status: 200, body: { ok: true } };
+    return { status: 200, body: { ok: true }, ...(raw.form === START_FORM ? { start: true } : {}) };
   }
 
-  const enquiry = cleanContext(normalise(raw));
-  const errors = validate(enquiry);
+  const isStart = raw.form === START_FORM;
+  const enquiry: Enquiry | StartEnquiry = isStart ? normaliseStart(raw) : cleanContext(normalise(raw));
+  const errors = isStart ? validateStart(enquiry as StartEnquiry) : validate(enquiry as Enquiry);
   if (errors.length) return fail(400, "Please check the highlighted fields.", errors);
 
   if (env.TURNSTILE_SECRET_KEY) {
@@ -137,19 +149,21 @@ export async function handleEnquiry(req: Request, deps: Deps): Promise<Result> {
   if (!deps.rateLimiter.take(ipKey, deps.now()))
     return fail(429, `You've sent several enquiries in a short time. Please wait a while and try again, or email us at ${CONTACT_EMAIL}.`);
 
-  const sourcePage = typeof raw.source === "string" && raw.source.startsWith("/") ? raw.source.slice(0, 200) : "/contact";
+  const sourcePage = typeof raw.source === "string" && raw.source.startsWith("/") ? raw.source.slice(0, 200) : isStart ? "/start-a-business" : "/contact";
   const emails = { team: false, autoReply: false };
+  const team = () => (isStart ? startTeamEmail(enquiry as StartEnquiry, env, sourcePage, deps.now()) : teamEmail(enquiry as Enquiry, env, sourcePage, deps.now()));
+  const reply = () => (isStart ? startAutoReply(enquiry as StartEnquiry, env) : autoReply(enquiry as Enquiry, env));
 
   if (env.RESEND_API_KEY && env.ENQUIRY_FROM) {
     try {
-      await deps.sendEmail(teamEmail(enquiry, env, sourcePage, deps.now()));
+      await deps.sendEmail(team());
       emails.team = true;
     } catch (err) {
       deps.log(`enquiry: team email failed (${errName(err)})`);
     }
     if (emails.team) {
       try {
-        await deps.sendEmail(autoReply(enquiry, env));
+        await deps.sendEmail(reply());
         emails.autoReply = true;
       } catch (err) {
         deps.log(`enquiry: auto-reply failed (${errName(err)})`);
@@ -160,18 +174,21 @@ export async function handleEnquiry(req: Request, deps: Deps): Promise<Result> {
   let saved = false;
   if (env.MONGODB_URI) {
     const now = new Date(deps.now());
+    const meta: RecordMeta = {
+      status: "new",
+      createdAt: now,
+      updatedAt: now,
+      consentAt: now,
+      sourcePage,
+      userAgent: (req.headers.get("user-agent") ?? "").slice(0, 300),
+      ipHash: env.ENQUIRY_IP_SALT ? ipKey : null,
+      emails,
+    };
+    const record: EnquiryRecord = isStart
+      ? { ...(enquiry as StartEnquiry), ...meta }
+      : { ...(enquiry as Enquiry), ...((enquiry as Enquiry).type === "start-a-business" ? { tag: START_TAG } : {}), ...meta };
     try {
-      await deps.save({
-        ...enquiry,
-        status: "new",
-        createdAt: now,
-        updatedAt: now,
-        consentAt: now,
-        sourcePage,
-        userAgent: (req.headers.get("user-agent") ?? "").slice(0, 300),
-        ipHash: env.ENQUIRY_IP_SALT ? ipKey : null,
-        emails,
-      });
+      await deps.save(record);
       saved = true;
     } catch (err) {
       deps.log(`enquiry: save failed (${errName(err)})`);
@@ -179,7 +196,7 @@ export async function handleEnquiry(req: Request, deps: Deps): Promise<Result> {
   } else deps.log("enquiry: storage not configured (MONGODB_URI)");
 
   // Success when the team has the enquiry somewhere: their inbox or the database.
-  if (emails.team || saved) return { status: 200, body: { ok: true } };
+  if (emails.team || saved) return { status: 200, body: { ok: true }, ...(isStart ? { start: true } : {}) };
   return fail(502, SEND_FAILED);
 }
 
@@ -200,7 +217,7 @@ export const wantsJson = (req: Request) =>
 export function toResponse(req: Request, result: Result): Response {
   const headers = { "cache-control": "no-store" };
   if (wantsJson(req)) return Response.json(result.body, { status: result.status, headers });
-  if (result.status === 200) return new Response(null, { status: 303, headers: { ...headers, location: "/contact/thanks" } });
+  if (result.status === 200) return new Response(null, { status: 303, headers: { ...headers, location: result.start ? "/start-a-business/thanks" : "/contact/thanks" } });
   const b = result.body;
   const list = b.errors.length ? `<ul>${b.errors.map((e) => `<li>${escapeHtml(e.message)}</li>`).join("")}</ul>` : "";
   const html = `<!doctype html><html lang="en-NG"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Your enquiry was not sent | BiTechTeam</title><style>body{font:16px/1.5 system-ui,sans-serif;color:${COLOR.ink};max-width:640px;margin:40px auto;padding:0 16px}a{color:${COLOR.brand};font-weight:600}</style></head><body><h1>Your enquiry was not sent yet</h1><p>${escapeHtml(b.message)}</p>${list}<p><a href="javascript:history.back()">Go back to the form</a> (your answers are kept) or email us at <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.</p></body></html>`;

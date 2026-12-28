@@ -1,39 +1,30 @@
 ---
-// Renders copy that may differ between the phone and desktop designs.
-// The phone wording shows below 1024px, the desktop wording from 1024px.
+// Renders one piece of copy. Older content (and the admin's optional "phone"
+// fields) can hold a phone and a desktop wording; only ONE is rendered (the
+// desktop wording), so the page text never carries two versions of a sentence
+// (Dec 2026 handoff, section 5: no hidden duplicates in the DOM).
 // `words` wraps each word in an inline-block span so headings can reveal word
 // by word (motion.css); the text and its spaces stay as they are, so screen
 // readers read the sentence normally and nothing shifts.
-import type { Text } from "../content/types";
+import { desktopText, type Text } from "../content/types";
 
 interface Props {
   v: Text;
-  /** Keep line breaks written into the desktop copy ("\n"). */
+  /** Keep line breaks written into the copy ("\n"). */
   breaks?: boolean;
   words?: boolean;
 }
 const { v, breaks = false, words = false } = Astro.props;
+const text = desktopText(v);
 const split = (s: string) => s.split(/(\s+)/).map((part, i) => ({ part, word: i % 2 === 0 && part !== "", i: Math.floor(i / 2) }));
 ---
 
 {
   words ? (
-    typeof v === "string" || v.phone === v.desktop ? (
-      split(typeof v === "string" ? v : v.phone).map((t) => (t.word ? <span class="word" style={`--w:${Math.min(t.i, 12)}`}>{t.part}</span> : t.part))
-    ) : (
-      <Fragment>
-        <span class="lg:hidden">{split(v.phone).map((t) => (t.word ? <span class="word" style={`--w:${Math.min(t.i, 12)}`}>{t.part}</span> : t.part))}</span>
-        <span class="hidden lg:inline">{split(v.desktop).map((t) => (t.word ? <span class="word" style={`--w:${Math.min(t.i, 12)}`}>{t.part}</span> : t.part))}</span>
-      </Fragment>
-    )
-  ) : typeof v === "string" ? (
-    <Fragment>{v}</Fragment>
-  ) : v.phone === v.desktop ? (
-    <Fragment>{v.phone}</Fragment>
+    split(text).map((t) => (t.word ? <span class="word" style={`--w:${Math.min(t.i, 12)}`}>{t.part}</span> : t.part))
+  ) : breaks && text.includes("\n") ? (
+    <span class="lg:whitespace-pre-line">{text}</span>
   ) : (
-    <Fragment>
-      <span class="lg:hidden">{v.phone}</span>
-      <span class:list={["hidden lg:inline", breaks && "whitespace-pre-line"]}>{v.desktop}</span>
-    </Fragment>
+    <Fragment>{text}</Fragment>
   )
 }

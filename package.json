@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "node scripts/fetch-content.mjs && astro build && node scripts/placeholders-report.mjs",
+    "build": "node scripts/fetch-content.mjs && astro build && node scripts/placeholders-report.mjs && node scripts/duplicate-text.mjs",
     "preview": "astro preview --port 4679",
     "check": "astro check",
     "test": "vitest run --maxWorkers=2 --minWorkers=1",

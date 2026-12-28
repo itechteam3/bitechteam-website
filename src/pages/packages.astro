@@ -7,7 +7,7 @@ import InfoCard from "../components/InfoCard.astro";
 import PageHero from "../components/PageHero.astro";
 import PageSection from "../components/PageSection.astro";
 import ReadyCta from "../components/ReadyCta.astro";
-import { PACKAGE_FILTERS, PACKAGE_REQUEST, PACKAGES, packagesPage as p } from "../content/services";
+import { PACKAGE_FILTERS, PACKAGE_REQUEST, PACKAGE_TERMS, PACKAGES, packagesPage as p } from "../content/services";
 import BaseLayout from "../layouts/BaseLayout.astro";
 
 const filters = [
@@ -50,17 +50,20 @@ const filters = [
                 <InfoCard size="pkg" class="w-full" card={{ title: pkg.name }}>
                   <Icon slot="icon" name={pkg.icon} />
                   <p class="text-[14px] leading-[1.45] text-muted lg:text-[13px]">{pkg.details}</p>
+                  {pkg.partner && <p class="text-[13px] leading-[1.45] font-medium text-primary-dark lg:text-[12px]">{pkg.partner}</p>}
+                  <p class="text-[13px] leading-[1.45] font-semibold text-ink lg:text-[12px]">{PACKAGE_TERMS.price}</p>
                   <a
                     href={PACKAGE_REQUEST(pkg.slug)}
                     class="flex h-11 w-[212px] items-center rounded-lg bg-primary px-4 text-[12px] leading-[15px] font-semibold text-white hover:bg-primary-dark lg:h-9 lg:w-[222px] lg:text-[11px]"
                   >
-                    Request this package<span class="sr-only">: {pkg.name}</span>
+                    Request a quote<span class="sr-only">: {pkg.name}</span>
                   </a>
                 </InfoCard>
               </li>
             ))
           }
         </ul>
+        <p class="text-[13px] leading-[1.45] text-muted">{PACKAGE_TERMS.delivery}</p>
         <p id="package-empty" hidden class="rounded-card border border-line bg-tint p-4 text-[14px] text-muted" role="status">
           No package matches these filters. Clear a filter or <a href="/contact" class="font-semibold text-primary underline">talk to us</a> about what you need.
         </p>

@@ -296,6 +296,11 @@
 .typing-reserve {
   visibility: hidden;
 }
+/* The reserved words are drawn from data-word, so they are not page text:
+   the sentence is in the page once (the sr-only line). */
+.typing-reserve::before {
+  content: attr(data-word);
+}
 .typing-reserve.is-first {
   visibility: visible;
 }

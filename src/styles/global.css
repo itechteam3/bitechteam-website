@@ -138,6 +138,10 @@
   .btn-on-dark {
     @apply bg-white text-brand hover:bg-brand-tint;
   }
+  /* "Demo data" label on BiManage screenshots (handoff section 5). */
+  .demo-badge {
+    @apply pointer-events-none absolute top-2 right-2 z-10 rounded-full bg-brand-darkest/85 px-2 py-[3px] text-[10px] leading-3 font-semibold tracking-[0.02em] text-white uppercase;
+  }
   .btn-ghost-dark {
     @apply border border-on-brand-accent bg-transparent text-white hover:bg-white/10;
   }
