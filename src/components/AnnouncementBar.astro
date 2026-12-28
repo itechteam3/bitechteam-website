@@ -1,0 +1,71 @@
+---
+// Site-wide announcement bar (admin: Site settings → Announcement bar). Above
+// the header on every page, only when switched on. Optional start/end dates
+// (Lagos dates): an ended one isn't built; one that hasn't started is built
+// hidden and shown in the browser from its start date. The visitor can
+// dismiss it; that is remembered in localStorage per announcement text (and
+// forgotten if storage isn't available). Brand colours only.
+import { ANNOUNCEMENT } from "../content/site-extras";
+
+const a = ANNOUNCEMENT;
+---
+
+{
+  a && (
+    <section
+      id="announcement"
+      aria-label="Announcement"
+      class="announcement on-dark border-b border-divider-dark bg-brand-darkest text-white"
+      data-text={a.text}
+      data-start={a.start}
+      data-end={a.end}
+      hidden={a.upcoming}
+    >
+      <div class="container-site flex min-h-11 items-center gap-2 py-1.5 max-md:!px-4">
+        <p class="flex min-w-0 flex-1 flex-wrap items-center justify-center gap-x-3 gap-y-0.5 text-center text-[13px] leading-[1.4] lg:text-[14px]">
+          <span>{a.text}</span>
+          {a.link && (
+            <a href={a.link.href} class="inline-flex min-h-11 items-center font-semibold text-on-dark-accent underline underline-offset-4 hover:text-white">
+              {a.link.label}
+            </a>
+          )}
+        </p>
+        <button type="button" data-announcement-close hidden aria-label="Dismiss announcement" class="flex size-11 shrink-0 items-center justify-center rounded-lg text-on-dark-accent hover:bg-white/10 hover:text-white">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+        </button>
+      </div>
+    </section>
+  )
+}
+{
+  a && (
+    <script is:inline>
+      (function () {
+        var bar = document.getElementById("announcement");
+        if (!bar) return;
+        var key = "bt-announcement-dismissed";
+        var text = bar.getAttribute("data-text") || "";
+        var today = new Date(Date.now() + 3600e3).toISOString().slice(0, 10); // Lagos (UTC+1)
+        var start = bar.getAttribute("data-start");
+        var end = bar.getAttribute("data-end");
+        var dismissed = false;
+        try {
+          dismissed = localStorage.getItem(key) === text;
+        } catch (e) {}
+        var live = (!start || start <= today) && (!end || end >= today);
+        bar.hidden = dismissed || !live;
+        var close = bar.querySelector("[data-announcement-close]");
+        if (!close) return;
+        close.hidden = false;
+        close.addEventListener("click", function () {
+          try {
+            localStorage.setItem(key, text);
+          } catch (e) {}
+          bar.hidden = true;
+          var main = document.getElementById("main");
+          if (main) main.focus({ preventScroll: true });
+        });
+      })();
+    </script>
+  )
+}

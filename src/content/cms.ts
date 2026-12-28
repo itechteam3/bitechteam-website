@@ -37,7 +37,19 @@ export type CmsSettings = {
   socials: { label: string; handle: string; href: string; icon: string }[];
   nav: { label: string; href: string }[];
   footer: { columns: { heading: string; links: { label: string; href: string }[] }[]; contactHeading: string; contactCopy: string; whatsappLabel: string };
+  /** Site extras: only in the feed when switched on / set in the admin. */
+  announcement?: CmsAnnouncement;
+  hours?: CmsHours;
 };
+export type CmsAnnouncement = { text: string; link: { label: string; href: string } | null; start: string; end: string };
+export type CmsHours = { mode: "hours" | "appointment"; days: { day: "mon" | "tue" | "wed" | "thu" | "fri" | "sat" | "sun"; open: string; close: string }[]; note: string };
+export type CmsSection =
+  | { type: "text"; heading: string; body: string }
+  | { type: "imageText"; heading: string; body: string; image: { url: string; alt: string; width: number; height: number }; imageSide: "left" | "right" }
+  | { type: "cta"; heading: string; body: string; button: { label: string; href: string } }
+  | { type: "faq"; heading: string; items: { question: string; answer: string }[] };
+/** A page added in the admin (Pages → Add page), rendered at /slug. */
+export type CmsCustomPage = { slug: string; title: string; intro: string; sections: CmsSection[]; seo: { title: string; description: string; noindex: boolean } };
 /** Phase 2 sections are null (or absent) until that content type is imported into the admin: the committed content is used. */
 export type CmsSections = Partial<{
   team: CmsTeam[];
@@ -50,6 +62,7 @@ export type CmsSections = Partial<{
   caseStudies: CmsCaseStudy[];
   products: CmsProduct[] | null;
   settings: CmsSettings | null;
+  customPages: CmsCustomPage[] | null;
 }>;
 
 /** Never on the website (decision 2026-12-08), whatever the feed says. */

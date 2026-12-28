@@ -1,0 +1,75 @@
+---
+// Pages added in the admin (Pages → Add page), one per slug: a hero with the
+// title and introduction, then the sections in order (text block, image +
+// text, call to action, FAQ list). Not built at all while there are none.
+// They are in the sitemap unless "hide from search engines" is ticked
+// (astro.config.mjs). Nav and footer links are optional: Site settings.
+import Arrow from "../components/Arrow.astro";
+import PageHero from "../components/PageHero.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { CUSTOM_PAGES } from "../content/site-extras";
+import type { CmsCustomPage } from "../content/cms";
+
+export function getStaticPaths() {
+  return CUSTOM_PAGES.map((page) => ({ params: { slug: page.slug }, props: { page } }));
+}
+
+const { page } = Astro.props as { page: CmsCustomPage };
+const paras = (text: string) => text.split(/\n{2,}/).map((p) => p.trim()).filter(Boolean);
+const h2 = "text-[21px] leading-[25px] font-bold tracking-[-0.01em] text-ink lg:text-[26px] lg:leading-[32px]";
+const body = "text-[15px] leading-[1.55] text-muted lg:text-[16px]";
+---
+
+<BaseLayout page={`/${page.slug}`} seo={{ title: page.seo.title, description: page.seo.description }} noindex={page.seo.noindex}>
+  <div class="container-site flex flex-col pt-5 pb-10 max-md:!px-4 lg:pt-[38px] lg:pb-[70px]">
+    <PageHero eyebrow="BiTechTeam" title={page.title} lead={page.intro || undefined} />
+    <div class="mt-8 flex flex-col gap-10 lg:mt-12 lg:gap-14">
+      {
+        page.sections.map((s, i) => {
+          const id = `section-${i + 1}`;
+          if (s.type === "text")
+            return (
+              <section aria-labelledby={s.heading ? `${id}-title` : undefined} aria-label={s.heading ? undefined : `Section ${i + 1}`} class="max-w-[860px]">
+                {s.heading && <h2 id={`${id}-title`} class={h2}>{s.heading}</h2>}
+                <div class:list={["flex flex-col gap-3", s.heading && "mt-3"]}>{paras(s.body).map((p) => <p class={body}>{p}</p>)}</div>
+              </section>
+            );
+          if (s.type === "imageText")
+            return (
+              <section aria-labelledby={s.heading ? `${id}-title` : undefined} aria-label={s.heading ? undefined : `Section ${i + 1}`} class="grid items-center gap-5 md:grid-cols-2 lg:gap-12">
+                <img src={s.image.url} alt={s.image.alt} width={s.image.width} height={s.image.height} loading="lazy" decoding="async" class:list={["h-auto w-full rounded-card object-cover", s.imageSide === "right" && "md:order-2"]} />
+                <div class="min-w-0">
+                  {s.heading && <h2 id={`${id}-title`} class={h2}>{s.heading}</h2>}
+                  <div class:list={["flex flex-col gap-3", s.heading && "mt-3"]}>{paras(s.body).map((p) => <p class={body}>{p}</p>)}</div>
+                </div>
+              </section>
+            );
+          if (s.type === "cta")
+            return (
+              <section aria-labelledby={`${id}-title`} class="on-dark rounded-card bg-brand-deep px-5 py-7 text-white lg:rounded-[22px] lg:px-12 lg:py-11">
+                <h2 id={`${id}-title`} class="text-[21px] leading-[25px] font-bold tracking-[-0.01em] lg:text-[26px] lg:leading-[32px]">{s.heading}</h2>
+                {s.body && <p class="mt-3 max-w-[760px] text-[15px] leading-[1.5] text-on-dark">{s.body}</p>}
+                <a href={s.button.href} class="btn-on-dark mt-5 inline-flex h-11 items-center gap-2 rounded-lg px-5 text-[13px] leading-4 font-semibold lg:h-12 lg:text-[14px]">{s.button.label} <Arrow /></a>
+              </section>
+            );
+          return (
+            <section aria-labelledby={s.heading ? `${id}-title` : undefined} aria-label={s.heading ? undefined : "Questions and answers"} class="max-w-[860px]">
+              {s.heading && <h2 id={`${id}-title`} class={h2}>{s.heading}</h2>}
+              <div class:list={["flex flex-col gap-2", s.heading && "mt-4"]}>
+                {s.items.map((q) => (
+                  <details class="group rounded-card border border-line bg-white px-4 lg:px-5">
+                    <summary class="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 py-3 text-[15px] leading-[1.4] font-semibold text-ink">
+                      {q.question}
+                      <span aria-hidden="true" class="text-primary-dark transition-transform group-open:rotate-45">+</span>
+                    </summary>
+                    <div class="flex flex-col gap-2 pb-4">{paras(q.answer).map((p) => <p class={body}>{p}</p>)}</div>
+                  </details>
+                ))}
+              </div>
+            </section>
+          );
+        })
+      }
+    </div>
+  </div>
+</BaseLayout>

@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import AnnouncementBar from "../components/AnnouncementBar.astro";
 import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
 import { SEO, SITE_LANG, SITE_NAME, SITE_URL, canonical, type ShareImage, DEFAULT_SHARE_IMAGE } from "../config/site";
@@ -71,6 +72,7 @@ const googleVerification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION as st
       class="sr-only z-50 rounded-lg bg-white font-semibold text-ink focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:px-4 focus:py-3"
       >Skip to content</a
     >
+    <AnnouncementBar />
     <Header />
     <main id="main" tabindex="-1" class="flex-1 focus:outline-none">
       <slot />

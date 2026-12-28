@@ -1,0 +1,37 @@
+---
+// Business hours from the admin (Site settings → Business hours). Renders
+// nothing unless they are set: no hours are known today and none are made up.
+import { HOURS, HOURS_ROWS } from "../content/site-extras";
+
+interface Props {
+  tone: "dark" | "light";
+  class?: string;
+  /** Heading id (must be unique on the page). */
+  id: string;
+  /** Show the note under the hours (Contact). The footer leaves it out, so no page has the same sentence twice. */
+  note?: boolean;
+}
+const { tone, class: className, id, note = false } = Astro.props;
+const dark = tone === "dark";
+---
+
+{
+  HOURS_ROWS.length > 0 && (
+    <div class:list={["flex flex-col", className]} aria-labelledby={id} role="group">
+      <h3 id={id} class:list={["text-[13px] leading-5 font-semibold", dark ? "text-white" : "text-ink"]}>Opening hours</h3>
+      {HOURS?.mode === "appointment" ? (
+        <p class:list={["mt-1 text-[13px] leading-[21px]", dark ? "text-on-dark" : "text-muted"]}>By appointment</p>
+      ) : (
+        <dl class:list={["mt-1 grid grid-cols-[auto_1fr] gap-x-3 gap-y-0.5 text-[13px] leading-[21px]", dark ? "text-on-dark" : "text-muted"]}>
+          {HOURS_ROWS.map((r) => (
+            <>
+              <dt>{r.days}</dt>
+              <dd class="tabular-nums">{r.time}</dd>
+            </>
+          ))}
+        </dl>
+      )}
+      {note && HOURS?.note && <p class:list={["mt-1 text-[12px] leading-[18px]", dark ? "text-on-dark" : "text-muted"]}>{HOURS.note}</p>}
+    </div>
+  )
+}
