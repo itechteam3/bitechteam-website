@@ -77,7 +77,7 @@ export const aboutPage = {
   hero: {
     eyebrow: "About BiTechTeam",
     title: "Business thinking. Digital craft.",
-    lead: "BiTechTeam brings strategy, design and technology together to help businesses start, run and grow.",
+    lead: "BiTechTeam is a technology-powered business development company helping individuals and businesses turn ideas into structured ventures, establish their digital foundations and grow with the right technology and support.",
     actions: [talk, howItWorks],
   } satisfies Hero,
   story: {
@@ -181,7 +181,7 @@ const faqPageCommitted = {
   hero: {
     eyebrow: "Help and answers",
     title: "Frequently asked questions",
-    lead: "Helpful answers about BiTechTeam services, business set up and BiManage.",
+    lead: "Helpful answers about BiTechTeam services, business setup and BiManage.",
     actions: [talk, howItWorks],
   } satisfies Hero,
   groups: [
@@ -200,7 +200,7 @@ const faqPageCommitted = {
     },
     {
       id: "services",
-      heading: "Services and business set up",
+      heading: "Services and business setup",
       lead: "How to reach the team and start a request.",
       items: [
         { q: "How do I request a quote?", a: "Use the enquiry form and choose the quote enquiry type." },
@@ -223,7 +223,7 @@ export const LEGAL = {
   "/privacy": {
     name: "Privacy Policy",
     lead: "How BiTechTeam handles personal information submitted through this website.",
-    updated: "25 December 2026",
+    updated: "28 December 2026",
     sections: [
       {
         heading: "Who we are",
@@ -235,6 +235,7 @@ export const LEGAL = {
         heading: "What we collect",
         body: [
           "When you send an enquiry we collect what you type into the form: your name, email address, and (if you give them) phone or WhatsApp number, enquiry type, business category, service of interest, business idea, budget range, project duration and project description, plus your consent and the page you came from.",
+          "The Start a Business form also asks for your preferred contact method, business stage, business type or industry, a short description of your idea and the help you need, and (if you give them) your business name, budget range, target launch date and other details.",
           "To keep spam out we record when the form was submitted and, where it is switched on, use a Cloudflare Turnstile check. We do not use advertising or tracking cookies. Your browser keeps your email address for the current tab only, to show it on the thank-you page.",
         ],
       },

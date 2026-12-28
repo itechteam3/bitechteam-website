@@ -18,6 +18,9 @@ export const BRAND_SLOGAN = "Driven by Innovation. Built for Growth.";
  */
 export const SITE_TAGLINE = "Digital solutions and business support that help you grow.";
 
+/** The company descriptor (Dec 2026 handoff): used in SEO, About and structured data. */
+export const COMPANY_DESCRIPTOR = "BiTechTeam is a technology-powered business development company.";
+
 
 /** Live BiManage product. "Visit BiManage" goes here. */
 export const BIMANAGE_URL = "https://bimanage-frontend.vercel.app";
@@ -69,9 +72,15 @@ export const REVIEWS_ENABLED = REVIEWS_ON;
 
 export type NavLink = { label: string; href: string };
 
+/** "Start a Business" leads the main navigation and stands out (handoff section 7). */
+export const START_NAV: NavLink = { label: "Start a Business", href: "/start-a-business" };
+
+/** Order from the handoff: Start a Business | Services | Products | Packages | About | Contact. */
 export const MAIN_NAV: NavLink[] = [
-  { label: "Products", href: "/products" },
+  START_NAV,
   { label: "Services", href: "/services" },
+  { label: "Products", href: "/products" },
+  { label: "Packages", href: "/packages" },
   ...(WORK_ENABLED ? [{ label: "Work", href: "/work" }] : []),
   { label: "About", href: "/about" },
   ...(REVIEWS_ENABLED ? [{ label: "Reviews", href: "/reviews" }] : []),
@@ -88,6 +97,7 @@ const blog = (links: (NavLink & { blog?: boolean; work?: boolean; reviews?: bool
  */
 export const FOOTER = {
   explore: blog([
+    { label: "Start a Business", href: "/start-a-business" },
     { label: "Products", href: "/products" },
     { label: "Services", href: "/services" },
     { label: "Packages", href: "/packages" },
@@ -125,9 +135,9 @@ export const DEFAULT_SHARE_IMAGE: ShareImage = { src: "/og-image.jpg", width: 12
 
 export const SEO: Record<string, PageSeo> = {
   "/": {
-    title: "BiTechTeam | Technology and business support",
+    title: "BiTechTeam | Technology-powered business development",
     description:
-      "BiTechTeam helps businesses start, operate and grow through technology solutions, digital services and practical business support.",
+      "BiTechTeam is a technology-powered business development company that makes it easier to start, build, manage and grow a business.",
   },
   "/products": {
     title: "Products | BiTechTeam",
@@ -137,7 +147,7 @@ export const SEO: Record<string, PageSeo> = {
   "/products/bimanage": {
     title: "BiManage | A BiTechTeam product",
     description:
-      "BiManage, a BiTechTeam product: a connected workspace for inventory, sales, orders, invoices, online store, wallets, projects and support.",
+      "BiManage, a BiTechTeam product: a business management platform for inventory, sales, orders, customers, reports and more. Screens show demo data.",
     image: { src: "/images/bimanage/og-bimanage.jpg", width: 1200, height: 630, alt: "The BiManage business dashboard showing revenue, orders, channels and low-stock alerts." },
   },
   "/services": {
@@ -155,7 +165,7 @@ export const SEO: Record<string, PageSeo> = {
   },
   "/services/business-setup-and-development": {
     title: "Business setup & development | BiTechTeam",
-    description: "Business planning, consulting, project management and partner coordinated setup support from BiTechTeam.",
+    description: "Business planning, consulting, project management and partner-coordinated setup support (CAC registration, domain and hosting) from BiTechTeam.",
   },
   "/services/data-and-ai-automation": {
     title: "Data & AI automation | BiTechTeam",
@@ -166,13 +176,13 @@ export const SEO: Record<string, PageSeo> = {
     description: "Practical training and guidance from BiTechTeam to help individuals and teams build confidence with digital tools.",
   },
   "/start-a-business": {
-    title: "Start a business | BiTechTeam",
+    title: "Start Your Business with BiTechTeam",
     description:
-      "A guided start: business planning, company registration help and getting your business ready. Registration is coordinated with external partners.",
+      "One starting point for planning, CAC registration assistance, domain and hosting, branding, websites and business tools. Partner services are coordinated.",
   },
   "/packages": {
     title: "Packages | BiTechTeam",
-    description: "Explore BiTechTeam service packages, filter by duration, category or service line, and request the package that fits your needs.",
+    description: "Explore BiTechTeam service packages, including Business Setup, and request a quote. Scope, partner fees and delivery are confirmed with you first.",
   },
   "/work": {
     title: "Work | BiTechTeam",
@@ -180,7 +190,7 @@ export const SEO: Record<string, PageSeo> = {
   },
   "/about": {
     title: "About | BiTechTeam",
-    description: "BiTechTeam brings strategy, design and technology together to help businesses start, run and grow. Meet the team.",
+    description: "BiTechTeam is a technology-powered business development company helping ideas become structured, growing ventures. Meet the team.",
   },
   "/blog": {
     title: "Blog | BiTechTeam",
@@ -192,7 +202,7 @@ export const SEO: Record<string, PageSeo> = {
   },
   "/faq": {
     title: "FAQ | BiTechTeam",
-    description: "Answers about BiTechTeam services, business set up, quotes and BiManage.",
+    description: "Answers about starting a business with BiTechTeam, partner-coordinated services, quotes and BiManage.",
   },
   "/privacy": {
     title: "Privacy Policy | BiTechTeam",
@@ -204,7 +214,11 @@ export const SEO: Record<string, PageSeo> = {
   },
   "/contact": {
     title: "Contact | BiTechTeam",
-    description: "Talk to BiTechTeam: one enquiry form for general questions, project quotes and starting a business.",
+    description: "Talk to BiTechTeam: one enquiry form for general questions and project quotes. Starting a business? Use the Start a Business form.",
+  },
+  "/start-a-business/thanks": {
+    title: "Business setup enquiry received | BiTechTeam",
+    description: "Your Start a Business enquiry has been received. The BiTechTeam team will review it and contact you.",
   },
   "/contact/thanks": {
     title: "Thanks for your enquiry | BiTechTeam",

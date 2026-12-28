@@ -48,12 +48,12 @@ const engagementSteps: Card[] = [
 
 const afterEnquiry: Card = {
   title: "What happens after I enquire?",
-  body: { phone: "The team reviews your request and confirms next steps.", desktop: "The team reviews your request and confirms the next step." },
+  body: "The team reviews your request and confirms the next step.",
 };
 
 const costQuestion: Card = {
-  title: { phone: "How much does it cost?", desktop: "How much does it cost?" },
-  body: { phone: "Pricing depends on project scope and requirements.", desktop: "Pricing depends on requirements and scope. A quote follows review." },
+  title: "How much does it cost?",
+  body: "Pricing depends on your requirements and project scope. After reviewing your enquiry, we will provide a quote outlining the proposed deliverables and costs.",
 };
 
 const detailFaq = (cards: Card[]): CardSection => ({
@@ -111,7 +111,7 @@ export const COMMITTED_SERVICE_LINES: ServiceLine[] = [
       id: "deliverables",
       eyebrow: "What the work can include",
       heading: { phone: "A scope shaped around your needs.", desktop: "A scope shaped around your requirements." },
-      lead: { phone: "Final deliverables are agreed after discovery.", desktop: "Final deliverables are agreed after discovery and documented before work begins." },
+      lead: "Final deliverables are agreed after discovery and documented before work begins.",
       cards: [
         { title: "Discovery & UX", body: { phone: "Requirements, user flows and interface design.", desktop: "Requirements, user flows, information architecture and interface design." } },
         { title: "Web & application development", body: { phone: "Responsive websites and application experiences.", desktop: "Responsive websites, web applications and mobile experiences." } },
@@ -145,7 +145,7 @@ export const COMMITTED_SERVICE_LINES: ServiceLine[] = [
     cta: {
       eyebrow: "Ready to discuss your project?",
       heading: "Tell us what you need to build.",
-      lead: { phone: "Share your goals and the team will follow up.", desktop: "Share your goals and requirements. The team will review the request and follow up." },
+      lead: "Share your goals and requirements. Our team will review your request and confirm the next steps.",
     },
   },
   ...(
@@ -224,7 +224,7 @@ export const COMMITTED_SERVICE_LINES: ServiceLine[] = [
         id: "deliverables",
         eyebrow: "What the work can include",
         heading: { phone: "A scope shaped around your needs.", desktop: "A scope shaped around your requirements." },
-        lead: { phone: "Final deliverables are agreed after discovery.", desktop: "Final deliverables are agreed after discovery and documented before work begins." },
+        lead: "Final deliverables are agreed after discovery and documented before work begins.",
         cards: s.areas.map((a) => ({ title: a, body: s.areaBodies[a] })),
       },
       process: {
@@ -238,7 +238,7 @@ export const COMMITTED_SERVICE_LINES: ServiceLine[] = [
       cta: {
         eyebrow: "Ready to move forward?",
         heading: s.cta,
-        lead: { phone: "Share your goals and the team will follow up.", desktop: "Share your goals and requirements. The team will review the request and follow up." },
+        lead: "Share your goals and requirements. Our team will review your request and confirm the next steps.",
       },
     }),
   ),
@@ -256,7 +256,7 @@ export const servicesPage = {
   hero: {
     eyebrow: "Services",
     title: "Services that move businesses forward",
-    lead: "From software and web to marketing, business set up, data and training, BiTechTeam brings the right expertise together.",
+    lead: "From software and web to marketing, business setup, data and training, BiTechTeam brings the right expertise together.",
     actions: [
       { label: "Talk to us", href: "/contact" },
       { label: "See how it works", href: "#how-it-works", variant: "secondary" },
@@ -279,8 +279,8 @@ export const servicesPage = {
     heading: "Some requests need a coordinated partner process.",
     lead: "These are assisted pathways, not automated platform features. Sensitive documents are handled through a secure process arranged separately.",
     cards: [
-      { title: "Domain & Hosting", body: "Get help choosing and setting up a domain or hosting through a coordinated partner pathway." },
-      { title: "CAC Registration Assistance", body: "Request guidance for company registration. Identity documents are not collected through the public enquiry form." },
+      { tag: "Partner-coordinated", title: "Domain & Hosting", body: "Get help choosing a domain and arranging hosting through our service partners. Availability, pricing and provisioning are confirmed before proceeding." },
+      { tag: "Partner-coordinated", title: "CAC Registration Assistance", body: "Request guidance for company registration, coordinated through our registration partner. Identity documents are not collected through the public enquiry form." },
     ],
   } satisfies CardSection,
   faq: {
@@ -289,7 +289,7 @@ export const servicesPage = {
     lead: "If your question is not covered here, send the team an enquiry.",
     cards: [
       { title: "Can I request more than one service?", body: "Yes. Tell us the areas you need help with and the team can review them together." },
-      { title: "Are domain, hosting and CAC automated?", body: "No. These are partner coordinated support pathways with a separate fulfilment process." },
+      { title: "Are domain, hosting and CAC automated?", body: "No. They are partner-coordinated services with a separate fulfilment process, explained before you commit." },
       { title: "How do I get a quote?", body: "Submit an enquiry with your goals and requirements. Scope and pricing are confirmed after review." },
     ],
   } satisfies CardSection,
@@ -303,89 +303,70 @@ export const servicesPage = {
 // ---------------------------------------------------------------------------
 // /start-a-business
 
-export const START_ENQUIRY = "/contact?type=start-a-business";
+/** "Start My Business" and other start links go to the dedicated form on /start-a-business. */
+export const START_ENQUIRY = "/start-a-business#enquire";
 
+/** Stage values the /contact form still accepts from older links (?stage=…). */
 export const STAGES = [
-  { value: "exploring", title: "I’m exploring an idea", body: "Help me understand what is needed before I start." },
-  { value: "ready", title: "I’m ready to set up", body: { phone: "Guide me to the relevant approved setup services.", desktop: "Guide me to the relevant approved business setup services." } as Text },
-  { value: "ongoing", title: "I need ongoing support", body: "Help me identify the right service or package." },
+  { value: "exploring", title: "I’m exploring an idea" },
+  { value: "ready", title: "I’m ready to set up" },
+  { value: "ongoing", title: "I need ongoing support" },
 ] as const;
 
+const PARTNER = "Partner-coordinated";
+
+/** /start-a-business copy: the approved handoff wording (Dec 2026, section 3). */
 export const startPage = {
   hero: {
-    eyebrow: "Business set up",
-    title: "Start your business with a clearer next step.",
-    lead: {
-      phone: "A single starting point for business set up, company registration support and a practical startup roadmap.",
-      desktop:
-        "A guided starting point for business planning, company registration assistance and the practical steps involved in getting a business ready. Registration is coordinated with external partners.",
-    },
+    eyebrow: "Start a Business",
+    title: "Start Your Business with BiTechTeam",
+    intro: "Everything you need to get your business started, in one place.",
+    lead: "You have the idea. We help you work out the next steps. BiTechTeam brings business planning, registration assistance, domain and hosting coordination, branding, website development and digital business tools together, so you can start with a clearer path and the right support.",
     actions: [
-      { label: "Talk to us", href: START_ENQUIRY },
-      { label: "Explore the startup roadmap", href: "#steps", variant: "secondary" },
-    ],
-  } satisfies Hero,
-  stage: {
-    eyebrow: "Choose your path",
-    heading: "What stage are you at?",
-    lead: { phone: "Choose the closest match.", desktop: "Choose the closest match. If you are unsure, explain your goals in the enquiry." },
-  } satisfies Section,
-  steps: {
-    id: "steps",
-    eyebrow: "Guided enquiry",
-    heading: { phone: "Four simple enquiry steps.", desktop: "One central enquiry. Four simple steps." },
-    lead: { phone: "Business basics, service, contact details, review and submit.", desktop: "Share your business basics, service need and contact details, then review and submit." },
+      { label: "Start My Business", href: "#enquire" },
+      { label: "See how it works", href: "#how-it-works", variant: "secondary" },
+    ] satisfies Action[],
+  },
+  foundation: {
+    eyebrow: "What we can help with",
+    heading: "Build your business foundation",
     cards: [
-      { title: "01 · Business basics", body: "Name, location and current business stage." },
-      { title: "02 · What do you need?", body: "Choose from the approved service categories." },
-      { title: "03 · Your details", body: "Name, email and optional phone or project note." },
-      { title: "04 · Review and submit", body: "Privacy consent, validation and confirmation." },
-    ],
-  } satisfies CardSection,
-  next: {
-    eyebrow: { phone: "A clear next step", desktop: "What happens next" },
-    heading: "Your request is reviewed by the team.",
-    lead: {
-      phone: "Enquiry received → team review → requirements confirmed → next steps shared.",
-      desktop: "Enquiry received and routed. The team reviews your needs, confirms requirements and shares the next steps, including partner led quotes where relevant.",
-    },
+      { title: "Business idea and planning", body: "Get help clarifying your idea, target customers, business model and practical next steps. Any formal business-plan deliverable should be scoped and quoted." },
+      { tag: PARTNER, title: "CAC registration assistance", body: "Get guidance on the information and documentation required. BiTechTeam coordinates the request through its registration partner; statutory approval and processing remain subject to CAC and partner processes." },
+      { tag: PARTNER, title: "Domain name and hosting", body: "Get help choosing a domain and arranging hosting through BiTechTeam’s service partners. Availability, pricing and provisioning are confirmed before proceeding." },
+      { title: "Brand identity and design", body: "Build a consistent identity with agreed branding and graphic-design deliverables." },
+      { title: "Website and digital presence", body: "Establish your online presence with a website or web solution scoped to your needs." },
+      { title: "Business tools and operations", body: "Explore BiManage, a BiTechTeam product, for the platform workflows that are confirmed as available.", href: "/products/bimanage" },
+      { title: "Marketing and growth support", body: "Discuss content, social media and digital marketing support as your business prepares to reach customers." },
+    ] satisfies Card[],
+  },
+  how: {
+    id: "how-it-works",
+    eyebrow: "Step by step",
+    heading: "How it works",
     cards: [
-      { title: "01 · Review", body: { phone: "Your request is checked and assigned.", desktop: "Your request is checked and assigned for follow up." } },
-      { title: "02 · Clarify", body: { phone: "The team confirms details and requirements.", desktop: "The team confirms details and any required information." } },
-      { title: "03 · Coordinate", body: { phone: "Partner handover is explained if needed.", desktop: "If a partner is needed, the handover process is explained." } },
-    ],
-  } satisfies CardSection,
-  trust: {
-    eyebrow: "Before you submit",
-    heading: "Your information is handled with care.",
-    lead: {
-      phone: "Do not upload CAC identity documents or sensitive personal documents through this public form.",
-      desktop: "Only share information relevant to your enquiry. Do not upload CAC identity documents or sensitive personal documents through the public form.",
-    },
-    cards: [
-      { title: "Do I need to know exactly what I need?", body: "No. Choose the closest path and explain your goals." },
-      {
-        title: { phone: "Can I request CAC help?", desktop: "Can I request CAC registration help?" },
-        body: { phone: "Yes. A secure partner led document process is arranged if needed.", desktop: "Yes. The team arranges a separate secure document process if needed." },
-      },
-      {
-        title: { phone: "Does an enquiry confirm a service?", desktop: "Will submitting an enquiry confirm a service?" },
-        body: { phone: "No. Scope and next steps are confirmed after review.", desktop: "No. Scope, availability and next steps are confirmed after review." },
-      },
-    ],
-  } satisfies CardSection,
-  confirm: {
-    eyebrow: { phone: "One central enquiry", desktop: "After you send your enquiry" },
-    heading: { phone: "Start one central enquiry.", desktop: "Start one central enquiry and the team will review your request." },
-    lead: { phone: "The team will review the details and confirm the next step.", desktop: "Use the central enquiry form to submit your request. The team will review the details and confirm the next step." },
-    box: {
-      eyebrow: "Start your enquiry",
-      heading: "Ready to take the next step?",
-      body: {
-        phone: "Choose a path above, then send one enquiry.",
-        desktop: "Choose the closest path above, then send one enquiry. CAC identity documents are handled separately through a secure process.",
-      } as Text,
-    },
+      { title: "01 · Tell us", body: "Tell us about your business idea." },
+      { title: "02 · Review", body: "We review your stage, needs and priorities." },
+      { title: "03 · Recommend", body: "We recommend a practical setup plan and explain the scope, costs and partner-led steps." },
+      { title: "04 · Approve", body: "You approve the work and any partner costs before we proceed." },
+      { title: "05 · Coordinate", body: "We coordinate the agreed work and keep you informed about the next steps." },
+    ] satisfies Card[],
+    cta: { label: "Start My Business", href: "#enquire" },
+  },
+  trust: "Some services, including CAC registration and domain/hosting, are coordinated through third-party partners. BiTechTeam will explain the process, requirements, fees and expected next steps before you commit. Timelines and approvals may depend on the relevant provider or authority.",
+  form: {
+    eyebrow: "Start a Business enquiry",
+    heading: "Tell us about your business",
+    lead: "A few details help our team guide you. Fields marked * are required.",
+    submit: "Send My Business Setup Enquiry",
+    privacy: "Please do not upload or send identity documents here. If CAC registration goes ahead, the team arranges a separate, secure process for documents.",
+  },
+  /** Shown after a successful submission (and on /start-a-business/thanks without JavaScript). */
+  confirmation: {
+    eyebrow: "Enquiry received",
+    heading: "Thank you. We have received your enquiry.",
+    body: "Our team will review your business setup enquiry and contact you using your preferred contact method to discuss the next steps.",
+    note: "Nothing has been registered or purchased yet. Before any work begins, we explain the scope, costs and any partner-led steps for you to approve.",
   },
 };
 
@@ -404,15 +385,33 @@ export type Package = {
   icon: "calendar" | "pencil" | "home" | "store";
   /** What the package covers; scope, timeline and price are confirmed per request. */
   details: string;
+  /** Partner-coordinated parts of the package, when there are any. */
+  partner?: string;
 };
 
-const CONFIRM = "Scope, timeline and price in naira are confirmed with you before work begins.";
+/** Every package: no published prices or delivery ranges yet (none approved). */
+export const PACKAGE_TERMS = {
+  price: "Price: request a quote",
+  delivery: `Scope, timeline and price in naira are confirmed with you before work begins. Delivery range, revision limits and what you need to provide are set out in your quote.`,
+};
+
+/** Said once under the package list (not on every card, so the sentence isn't repeated). */
+export const CONFIRM = "Scope, timeline and price in naira are confirmed with you before work begins.";
 
 export const PACKAGES: Package[] = [
-  { slug: "fast-service", name: "Fast service", category: "fast-service", icon: "calendar", details: `Quick, well-defined tasks such as a website update, a design or a document, turned around fast. ${CONFIRM}` },
-  { slug: "brand-and-content", name: "Brand and content", category: "brand-and-content", serviceLine: "digital-marketing-and-content", icon: "pencil", details: `Brand identity basics, graphic design and content for your launch, social media or campaign. ${CONFIRM}` },
-  { slug: "web-and-software", name: "Web and software", category: "web-and-software", serviceLine: "software-and-web", icon: "home", details: `A website or web application built to an agreed scope, from planning and design to launch. ${CONFIRM}` },
-  { slug: "business-set-up", name: "Business set up", category: "business-set-up", serviceLine: "business-setup-and-development", icon: "store", details: `Planning and setup support for a new business, with CAC registration, domain and hosting coordinated through partners. ${CONFIRM}` },
+  { slug: "fast-service", name: "Fast service", category: "fast-service", icon: "calendar", details: `Quick, well-defined tasks such as a website update, a design or a document, turned around fast.` },
+  { slug: "brand-and-content", name: "Brand and content", category: "brand-and-content", serviceLine: "digital-marketing-and-content", icon: "pencil", details: `Brand identity basics, graphic design and content for your launch, social media or campaign.` },
+  { slug: "web-and-software", name: "Web and software", category: "web-and-software", serviceLine: "software-and-web", icon: "home", details: `A website or web application built to an agreed scope, from planning and design to launch.` },
+  {
+    slug: "business-set-up",
+    name: "Business Setup",
+    category: "business-set-up",
+    serviceLine: "business-setup-and-development",
+    icon: "store",
+    details:
+      "A guided starting point for new founders. Discuss your business idea, identify the setup steps you need and receive a coordinated plan covering relevant services such as business planning, CAC registration assistance, domain and hosting, branding and website development. Final scope, partner fees and delivery steps are confirmed with you before work begins.",
+    partner: "CAC registration assistance and domain/hosting are partner-coordinated.",
+  },
 ];
 
 export const PACKAGE_REQUEST = (slug: string) => `/contact?type=quote&package=${slug}`;

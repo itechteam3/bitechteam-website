@@ -6,15 +6,16 @@
 import CountUp from "../CountUp.astro";
 import PhoneFrame from "./PhoneFrame.astro";
 
+// One copy for every width: the phone layout below 1024px, the desktop layout
+// from 1024px (CSS media queries), so its text is in the page once.
 interface Props {
-  variant: "desktop" | "phone";
   class?: string;
 }
-const { variant, class: className } = Astro.props;
+const { class: className } = Astro.props;
 const bars = [34, 46, 38, 58, 50, 66, 60, 78, 72, 92];
 ---
 
-<div class:list={["hero-art", `hero-art--${variant}`, className]} data-loop>
+<div class:list={["hero-art", className]} data-loop>
   <svg class="hero-orbits" viewBox="0 0 804 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none">
     <g class="device-orbit" style="transform-origin: 430px 370px; transform-box: view-box;">
       <circle cx="430" cy="370" r="300" stroke="white" stroke-opacity="0.55" stroke-width="1.2"></circle>
@@ -27,7 +28,7 @@ const bars = [34, 46, 38, 58, 50, 66, 60, 78, 72, 92];
   </svg>
 
   <div class="hero-phone device-float">
-    <PhoneFrame eager sizes={variant === "desktop" ? "(min-width: 1280px) 250px, 190px" : "200px"} />
+    <PhoneFrame eager sizes="(min-width: 1280px) 250px, (min-width: 1024px) 190px, 200px" />
   </div>
 
   <div class="hero-card hero-card--glass device-card" aria-hidden="true">
@@ -45,11 +46,11 @@ const bars = [34, 46, 38, 58, 50, 66, 60, 78, 72, 92];
     <div class="device-bars hero-bars" aria-hidden="true">
       {bars.map((h, i) => <span style={`height:${h}%;--i:${i}`} class:list={[i >= bars.length - 3 && "is-strong"]}></span>)}
     </div>
-    <p class="hero-card-foot">BiManage · demo workspace</p>
+    <p class="hero-card-foot">BiManage · Demo data</p>
   </div>
 
   {
-    variant === "desktop" && (
+    (
       <div class="hero-card hero-card--white hero-card--activity device-card device-card--3" aria-hidden="true">
         <p class="hero-card-label">Recent activity</p>
         <ul class="device-activity hero-activity">
@@ -70,16 +71,10 @@ const bars = [34, 46, 38, 58, 50, 66, 60, 78, 72, 92];
   }
   /* cqw on the container itself would refer to an outer container, so the
      card font size is set on the cards (children of this container). */
-  .hero-art--desktop {
-    aspect-ratio: 804 / 720;
-  }
-  .hero-art--phone {
+  .hero-art {
     aspect-ratio: 374 / 520;
   }
-  .hero-art--desktop .hero-card {
-    font-size: 1.62cqw;
-  }
-  .hero-art--phone .hero-card {
+  .hero-card {
     font-size: 3.1cqw;
   }
   .hero-orbits {
@@ -92,13 +87,6 @@ const bars = [34, 46, 38, 58, 50, 66, 60, 78, 72, 92];
     position: absolute;
     --tilt: 8deg;
     transform: rotate(var(--tilt));
-  }
-  .hero-art--desktop .hero-phone {
-    left: 36%;
-    top: 11%;
-    width: 31%;
-  }
-  .hero-art--phone .hero-phone {
     left: 26%;
     top: 12%;
     width: 50%;
@@ -119,36 +107,50 @@ const bars = [34, 46, 38, 58, 50, 66, 60, 78, 72, 92];
     border: 1px solid color-mix(in srgb, white 45%, transparent);
     -webkit-backdrop-filter: blur(6px);
     backdrop-filter: blur(6px);
+    left: 4%;
+    top: 22%;
+    width: 46%;
   }
   .hero-card--white {
     color: var(--color-ink);
     background: white;
     box-shadow: 0 18px 40px -18px color-mix(in srgb, var(--color-brand-darkest) 45%, transparent);
-  }
-  .hero-art--desktop .hero-card--glass {
-    left: 17%;
-    top: 34%;
-    width: 27%;
-  }
-  .hero-art--desktop .hero-card--white:not(.hero-card--activity) {
-    left: 66%;
-    top: 52%;
-    width: 28%;
-  }
-  .hero-art--desktop .hero-card--activity {
-    left: 12%;
-    top: 64%;
-    width: 22%;
-  }
-  .hero-art--phone .hero-card--glass {
-    left: 4%;
-    top: 22%;
-    width: 46%;
-  }
-  .hero-art--phone .hero-card--white {
     left: 49%;
     top: 49%;
     width: 47%;
+  }
+  /* The activity card is part of the desktop layout only. */
+  .hero-card--activity {
+    display: none;
+  }
+  @media (min-width: 1024px) {
+    .hero-art {
+      aspect-ratio: 804 / 720;
+    }
+    .hero-card {
+      font-size: 1.62cqw;
+    }
+    .hero-phone {
+      left: 36%;
+      top: 11%;
+      width: 31%;
+    }
+    .hero-card--glass {
+      left: 17%;
+      top: 34%;
+      width: 27%;
+    }
+    .hero-card--white {
+      left: 66%;
+      top: 52%;
+      width: 28%;
+    }
+    .hero-card--activity {
+      display: block;
+      left: 12%;
+      top: 64%;
+      width: 22%;
+    }
   }
   .tilt {
     transform: rotate(-6deg);

@@ -66,13 +66,21 @@ describe("services and packages", () => {
   it("sends package requests to the quote enquiry and never shows a price", () => {
     for (const p of services.PACKAGES) {
       expect(services.PACKAGE_REQUEST(p.slug)).toBe(`/contact?type=quote&package=${p.slug}`);
-      expect(p.details).toMatch(/naira are confirmed with you/);
       expect(p.details).not.toMatch(/USD|\$|₦\s?\d/);
     }
+    // Said once under the list, not repeated on every card (handoff section 5).
+    expect(services.PACKAGE_TERMS.delivery).toMatch(/naira are confirmed with you/);
+    expect(services.PACKAGE_TERMS.price).toBe("Price: request a quote");
   });
 
-  it("routes the start-a-business enquiry to the central contact page", () => {
-    expect(services.START_ENQUIRY).toBe("/contact?type=start-a-business");
+  it("routes the start-a-business enquiry to the dedicated form", () => {
+    expect(services.START_ENQUIRY).toBe("/start-a-business#enquire");
+    expect(services.startPage.form.submit).toBe("Send My Business Setup Enquiry");
+  });
+
+  it("names the Business Setup package consistently", () => {
+    expect(services.PACKAGES.map((p) => p.name)).toContain("Business Setup");
+    for (const s of all) expect(s, s).not.toMatch(/Business set up/);
   });
 });
 

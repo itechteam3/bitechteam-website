@@ -32,6 +32,7 @@ const titles = {
     className,
   ]}
 >
+  {card.tag && <p class="eyebrow"><T v={card.tag} /></p>}
   <h3 class:list={["font-semibold text-ink", titles[size], hasIcon && "pr-9"]}>
     <T v={card.title} />
   </h3>

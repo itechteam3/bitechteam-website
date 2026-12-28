@@ -40,7 +40,7 @@ export const PACKAGES: Option[] = [
   { value: "fast-service", label: "Fast service" },
   { value: "brand-and-content", label: "Brand and content" },
   { value: "web-and-software", label: "Web and software" },
-  { value: "business-set-up", label: "Business set up" },
+  { value: "business-set-up", label: "Business Setup" },
 ];
 
 /** Kept in step with STAGES in src/content/services.ts (a test checks). */
@@ -168,4 +168,132 @@ export function validate(e: Enquiry): FieldError[] {
 /** Hidden context fields only keep known values. */
 export function cleanContext(e: Enquiry): Enquiry {
   return { ...e, package: has(PACKAGES, e.package) ? e.package : "", stage: has(STAGES, e.stage) ? e.stage : "" };
+}
+
+// ---------------------------------------------------------------------------
+// Start a Business enquiry (/start-a-business, Dec 2026 handoff section 4).
+// Its own fields, sent with form=start-a-business to the same endpoint and
+// saved to the same enquiries collection (type "start-a-business", tag
+// "Start a Business") so the admin's leads inbox shows it with an owner and status.
+
+export const START_FORM = "start-a-business";
+export const START_TAG = "Start a Business";
+
+export const CONTACT_METHODS: Option[] = [
+  { value: "email", label: "Email" },
+  { value: "phone", label: "Phone call" },
+  { value: "whatsapp", label: "WhatsApp" },
+];
+
+/** Business stage (handoff wording). */
+export const START_STAGES: Option[] = [
+  { value: "idea", label: "Just an idea" },
+  { value: "preparing", label: "Preparing to launch" },
+  { value: "registered", label: "Already registered" },
+  { value: "operating", label: "Operating and looking to improve" },
+];
+
+/** What help is needed (multi-select, handoff wording). */
+export const START_SERVICES: Option[] = [
+  { value: "business-planning", label: "Business planning" },
+  { value: "cac-registration", label: "CAC registration assistance" },
+  { value: "domain-hosting", label: "Domain / hosting" },
+  { value: "branding", label: "Branding" },
+  { value: "website-app", label: "Website / app" },
+  { value: "digital-marketing", label: "Digital marketing" },
+  { value: "business-tools", label: "Business tools / BiManage" },
+  { value: "consultancy-other", label: "Consultancy / other" },
+];
+
+export const START_LIMITS = {
+  businessName: { max: 120 },
+  industry: { min: 2, max: 120 },
+  idea: { min: 10, max: 1500 },
+  budget: { max: 100 },
+  message: { max: 4000 },
+} as const;
+
+export type StartEnquiry = {
+  type: "start-a-business";
+  tag: typeof START_TAG;
+  name: string;
+  email: string;
+  phone: string;
+  contactMethod: string;
+  stage: string;
+  businessName: string;
+  industry: string;
+  idea: string;
+  services: string[];
+  budget: string;
+  launchDate: string;
+  message: string;
+  consent: boolean;
+};
+
+const DATE = /^\d{4}-\d{2}-\d{2}$/;
+
+/** Accepts FormData entries or JSON; "services" may be a list or one value. */
+export function normaliseStart(input: Record<string, unknown>): StartEnquiry {
+  const s = (k: string) => (typeof input[k] === "string" ? (input[k] as string) : "").replace(/\r\n?/g, "\n").trim();
+  const raw = input.services;
+  const list = (Array.isArray(raw) ? raw : typeof raw === "string" && raw ? [raw] : []).filter((v): v is string => typeof v === "string").map((v) => v.trim());
+  const c = input.consent;
+  return {
+    type: "start-a-business",
+    tag: START_TAG,
+    name: s("name").replace(/\s+/g, " "),
+    email: s("email").toLowerCase(),
+    phone: s("phone"),
+    contactMethod: s("contactMethod"),
+    stage: s("stage"),
+    businessName: s("businessName").replace(/\s+/g, " "),
+    industry: s("industry").replace(/\s+/g, " "),
+    idea: s("idea"),
+    services: [...new Set(list)].slice(0, START_SERVICES.length),
+    budget: s("budget").replace(/\s+/g, " "),
+    launchDate: s("launchDate"),
+    message: s("message"),
+    consent: c === true || c === "on" || c === "true" || c === "yes",
+  };
+}
+
+/** Friendly, field-level errors in form order. Empty list = valid. */
+export function validateStart(e: StartEnquiry): FieldError[] {
+  const errors: FieldError[] = [];
+  const err = (field: string, message: string) => errors.push({ field, message });
+
+  if (!e.name) err("name", "Please tell us your name.");
+  else if (e.name.length < LIMITS.name.min) err("name", "Your name looks too short.");
+  else if (e.name.length > LIMITS.name.max) err("name", `Please keep your name under ${LIMITS.name.max} characters.`);
+
+  if (!e.email) err("email", "Please add your email address so we can reply.");
+  else if (e.email.length > LIMITS.email.max || !EMAIL.test(e.email)) err("email", "That email address doesn't look right. Check it and try again.");
+
+  const phoneNeeded = e.contactMethod === "phone" || e.contactMethod === "whatsapp";
+  if (!e.phone && phoneNeeded) err("phone", "Add a phone or WhatsApp number so we can reach you the way you prefer.");
+  else if (e.phone && (e.phone.length > LIMITS.phone.max || !PHONE.test(e.phone) || e.phone.replace(/\D/g, "").length < 7))
+    err("phone", "That phone number doesn't look right. Use digits, for example +234 801 234 5678.");
+
+  if (!has(CONTACT_METHODS, e.contactMethod)) err("contactMethod", "Choose how you would like us to contact you.");
+  if (!has(START_STAGES, e.stage)) err("stage", "Choose the stage that best describes your business.");
+
+  if (e.businessName.length > START_LIMITS.businessName.max) err("businessName", `Please keep the business name under ${START_LIMITS.businessName.max} characters.`);
+  if (!e.industry) err("industry", "Tell us the type of business or industry, for example fashion retail.");
+  else if (e.industry.length < START_LIMITS.industry.min) err("industry", "Please add a little more detail about the type of business.");
+  else if (e.industry.length > START_LIMITS.industry.max) err("industry", `Please keep this under ${START_LIMITS.industry.max} characters.`);
+
+  if (!e.idea) err("idea", "Briefly describe your business idea.");
+  else if (e.idea.length < START_LIMITS.idea.min) err("idea", "Please add a few more words so we understand your idea.");
+  else if (e.idea.length > START_LIMITS.idea.max) err("idea", `Please keep this under ${START_LIMITS.idea.max} characters.`);
+
+  if (e.services.length === 0) err("services", "Choose at least one area you would like help with. Not sure? Choose Consultancy / other.");
+  else if (e.services.some((v) => !has(START_SERVICES, v))) err("services", "Choose the help you need from the list.");
+
+  if (e.budget.length > START_LIMITS.budget.max) err("budget", `Please keep the budget under ${START_LIMITS.budget.max} characters.`);
+  if (e.launchDate && !DATE.test(e.launchDate)) err("launchDate", "Choose a date, or leave the target launch date empty.");
+  if (e.message.length > START_LIMITS.message.max) err("message", `Please keep this under ${START_LIMITS.message.max} characters.`);
+
+  if (!e.consent) err("consent", "Please tick the box so we can contact you about this enquiry.");
+  return errors;
 }

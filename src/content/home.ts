@@ -1,25 +1,37 @@
 import type { Card, Needed, Section, Text } from "./types";
 
 export const hero = {
-  eyebrow: "Business thinking. Digital craft.",
-  headline: { phone: "Technology and business support to help you move forward.", desktop: "Technology and\nbusiness support\nto help you move forward." } as Text,
-  body: "BiTechTeam helps businesses start, operate and grow through technology solutions, digital services and practical business support.",
-  secondary: { label: "Explore BiManage", href: "/products/bimanage" },
-  serviceNote: "Technology solutions / Digital services / Business support",
+  eyebrow: "Technology-powered business development",
+  headline: { phone: "Start your business. Build it with the right support. Grow with confidence.", desktop: "Start your business.\nBuild it with the right support.\nGrow with confidence." } as Text,
+  subheading:
+    "Starting a business can feel complicated. BiTechTeam brings the essential guidance, business setup assistance, digital services and technology together in one place, helping you move from an idea to a business that is ready to operate and grow.",
+  primary: { label: "Start a Business", href: "/start-a-business" },
+  secondary: { label: "Explore Our Services", href: "/services" },
+  supporting: "From business planning and registration assistance to branding, websites, digital tools and ongoing business support.",
   scrollCue: "Discover what’s possible",
 };
 
 export const services: Section & { cards: Card[] } = {
   eyebrow: "What we do",
-  heading: { phone: "Support for every stage of business.", desktop: "Technology and business support, connected." },
-  lead: "Software & Web · Digital Marketing & Content · Business Setup & Development · Data & AI Automation · Training & Consultancy",
+  heading: "Everything you need to take your business forward.",
+  lead: "Whether you are starting from scratch or improving an existing business, BiTechTeam helps you access the right support across business setup, technology, digital presence and business development. Start with what you need today and build from there.",
   cards: [
-    { title: { phone: "Software & Web", desktop: "Software & Web" }, body: "Websites, mobile apps and custom software." },
-    { title: { phone: "Digital Marketing & Content", desktop: "Digital Marketing" }, body: { phone: "Brand identity and creative content.", desktop: "Brand, campaigns and creative content." } },
-    { title: { phone: "Business Setup & Development", desktop: "Business Setup" }, body: "Planning and partner coordinated support." },
-    { title: { phone: "Data & AI Automation", desktop: "Data & AI" }, body: "Data tools and workflow automation." },
-    { title: { phone: "Training & Consultancy", desktop: "Training" }, body: { phone: "Practical training and guidance.", desktop: "Practical training and consultancy." } },
+    { title: "Business Setup & Development", body: "Turn your idea into a structured business with planning, guidance, registration assistance and practical setup support.", href: "/services/business-setup-and-development" },
+    { title: "Software & Web", body: "Establish your digital foundation with websites, web applications, mobile apps and custom software.", href: "/services/software-and-web" },
+    { title: "Digital Marketing & Content", body: "Build a recognisable brand and reach customers through branding, design, social media and creative content.", href: "/services/digital-marketing-and-content" },
+    { title: "Data & AI Automation", body: "Use data, practical AI tools and workflow automation to improve the way your business operates.", href: "/services/data-and-ai-automation" },
+    { title: "Training & Consultancy", body: "Build the knowledge and confidence to make better business and technology decisions.", href: "/services/training-and-consultancy" },
   ],
+};
+
+/** "Start a Business" band, right after the service overview (handoff section 2). */
+export const startBusiness = {
+  eyebrow: "Your business starts here",
+  heading: "Have a business idea? Let’s help you bring it to life.",
+  body: "Starting a business involves many moving parts. You may need a clear plan, a registered business, a domain name, a website, a brand identity and the right tools to manage your operations. Instead of trying to figure everything out alone, start with BiTechTeam. We help you identify what you need and coordinate the right services to get your business moving.",
+  cta: { label: "Start Your Business", href: "/start-a-business" },
+  stepsLabel: "Your business journey",
+  steps: ["Tell us your idea", "Identify what you need", "Agree your setup plan", "Coordinate the required services", "Get ongoing support as you grow"],
 };
 
 export const spotlight = {
@@ -47,13 +59,10 @@ export const why: Section & { cards: Card[] } = {
 export const delivery: Section & { cards: Card[] } = {
   eyebrow: "How support works",
   heading: "Clear ownership and handover.",
-  lead: {
-    phone: "Our team delivers agreed digital work. Domain, hosting and CAC are partner coordinated pathways.",
-    desktop: "Our team delivers agreed digital work. Domain, hosting and CAC requests are coordinated through partners. All requests start through one central enquiry route.",
-  },
+  lead: "Our team delivers agreed digital work. Domain, hosting and CAC requests are coordinated through our service partners. Every request begins with one enquiry, and our team confirms the next steps.",
   cards: [
     { title: "Our team delivers", body: "Agreed digital work with clear ownership." },
-    { title: "Partner support", body: "Domain, hosting and CAC are coordinated through partners." },
+    { title: "Partner-coordinated", body: "Domain, hosting and CAC registration are handled with our service partners." },
     { title: "One enquiry route", body: { phone: "The team confirms the next step.", desktop: "The team reviews requests and confirms next steps." } },
   ],
 };
@@ -87,9 +96,6 @@ export const process: Section & { cards: Card[] } = {
 export const finalCta = {
   eyebrow: "Start a conversation",
   heading: { phone: "Have a project in mind?", desktop: "Have a project or business need?" } as Text,
-  body: {
-    phone: "Tell us what you need. We’ll help you find the right starting point.",
-    desktop: "Tell us what you are working towards. We will help you find the right starting point.",
-  } as Text,
+  body: "Tell us what you are building and what support you need. Our team will review your enquiry and help you identify the next step.",
 };
 

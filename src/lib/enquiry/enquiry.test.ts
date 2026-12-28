@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { PACKAGES as SITE_PACKAGES, SERVICE_LINES, STAGES as SITE_STAGES } from "../../content/services";
 import { prefillFrom } from "./prefill";
-import { BUDGETS, PACKAGES, SERVICES, STAGES, normalise, validate } from "./schema";
+import { BUDGETS, PACKAGES, SERVICES, STAGES, START_SERVICES, START_STAGES, normalise, normaliseStart, validate, validateStart } from "./schema";
 import { MIN_FILL_MS, RateLimiter, autoReply, escapeHtml, handleEnquiry, teamEmail, toResponse, type Deps, type Env } from "./server";
 
 const valid = {
@@ -207,5 +207,100 @@ describe("emails", () => {
   });
   it("keeps subjects on one line", () => {
     expect(teamEmail(normalise({ ...valid, name: "Ada\nBcc: x@y.z" }), fullEnv, "").subject).not.toMatch(/\n/);
+  });
+});
+
+// ---------------------------------------------------------------------------
+// Start a Business form (/start-a-business, Dec 2026 handoff section 4)
+
+const startValid = {
+  form: "start-a-business",
+  name: "Ada Obi",
+  email: "ada@example.com",
+  phone: "0801 234 5678",
+  contactMethod: "whatsapp",
+  stage: "idea",
+  businessName: "",
+  industry: "Bakery",
+  idea: "A bakery selling bread and cakes in Ikeja.",
+  services: ["business-planning", "cac-registration"],
+  budget: "",
+  launchDate: "2027-03-01",
+  message: "",
+  consent: "yes",
+  source: "/start-a-business",
+  elapsed: "9000",
+};
+
+describe("Start a Business enquiry", () => {
+  it("validates with friendly, field-level errors", () => {
+    expect(validateStart(normaliseStart(startValid))).toEqual([]);
+    const errors = validateStart(normaliseStart({ contactMethod: "phone", launchDate: "soon", services: ["nope"] }));
+    expect(errors.map((e) => e.field)).toEqual(["name", "email", "phone", "stage", "industry", "idea", "services", "launchDate", "consent"]);
+    for (const e of errors) expect(e.message.length).toBeGreaterThan(10);
+    expect(validateStart(normaliseStart({ ...startValid, services: [] })).map((e) => e.field)).toEqual(["services"]);
+    // Business name, budget, launch date and extra details are optional.
+    expect(validateStart(normaliseStart({ ...startValid, launchDate: "", contactMethod: "email", phone: "" }))).toEqual([]);
+  });
+
+  it("offers the handoff's stages and services", () => {
+    expect(START_STAGES.map((s) => s.label)).toEqual(["Just an idea", "Preparing to launch", "Already registered", "Operating and looking to improve"]);
+    expect(START_SERVICES.map((s) => s.label)).toEqual([
+      "Business planning",
+      "CAC registration assistance",
+      "Domain / hosting",
+      "Branding",
+      "Website / app",
+      "Digital marketing",
+      "Business tools / BiManage",
+      "Consultancy / other",
+    ]);
+  });
+
+  it("saves the tag, stage, services, source page and time, and sends both branded emails", async () => {
+    const d = deps();
+    const r = await handleEnquiry(post(startValid), d);
+    expect(r).toEqual({ status: 200, body: { ok: true }, start: true });
+    const rec = d.saved[0] as Record<string, unknown>;
+    expect(rec).toMatchObject({
+      type: "start-a-business",
+      tag: "Start a Business",
+      stage: "idea",
+      services: ["business-planning", "cac-registration"],
+      sourcePage: "/start-a-business",
+      status: "new",
+      industry: "Bakery",
+      contactMethod: "whatsapp",
+      launchDate: "2027-03-01",
+    });
+    expect(rec.createdAt).toEqual(new Date(1_700_000_000_000));
+    const [team, reply] = d.sent as { to: string; replyTo: string; subject: string; html: string; text: string }[];
+    expect(team).toMatchObject({ to: "team@example.com", replyTo: "ada@example.com" });
+    expect(team.subject).toContain("Start a Business");
+    expect(team.text).toContain("CAC registration assistance");
+    expect(reply).toMatchObject({ to: "ada@example.com", replyTo: "bitechteamlimited@gmail.com" });
+    // Never claims anything has started or been bought.
+    expect(reply.text).toMatch(/Nothing has been registered or purchased yet/);
+    expect(reply.text).not.toMatch(/registration has started|you have purchased/i);
+  });
+
+  it("keeps a no-JS post's repeated checkboxes and lands on the start thanks page", async () => {
+    const body = new URLSearchParams();
+    for (const [k, v] of Object.entries(startValid)) {
+      if (k === "elapsed") continue;
+      if (Array.isArray(v)) v.forEach((x) => body.append(k, x));
+      else body.append(k, String(v));
+    }
+    const req = new Request("https://x/api/enquiry", { method: "POST", headers: { "content-type": "application/x-www-form-urlencoded" }, body });
+    const d = deps();
+    const r = await handleEnquiry(req, d);
+    expect((d.saved[0] as { services: string[] }).services).toEqual(["business-planning", "cac-registration"]);
+    expect(toResponse(req, r).headers.get("location")).toBe("/start-a-business/thanks");
+  });
+
+  it("tags a Start a business enquiry sent from /contact too", async () => {
+    const d = deps();
+    await handleEnquiry(post({ ...valid, type: "start-a-business", category: "food" }), d);
+    expect(d.saved[0]).toMatchObject({ type: "start-a-business", tag: "Start a Business" });
   });
 });

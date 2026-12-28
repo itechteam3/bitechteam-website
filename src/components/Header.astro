@@ -1,9 +1,12 @@
 ---
-import { ENQUIRY_HREF, ENQUIRY_LABEL, MAIN_NAV } from "../config/site";
+import { ENQUIRY_HREF, ENQUIRY_LABEL, MAIN_NAV, START_NAV } from "../config/site";
 import Logo from "./Logo.astro";
 
 const path = Astro.url.pathname.replace(/\/$/, "") || "/";
 const isCurrent = (href: string) => path === href || path.startsWith(href + "/");
+const isStart = (href: string) => href === START_NAV.href;
+/** The phone menu shows Start a Business as its primary button, so the list skips it. */
+const PHONE_NAV = MAIN_NAV.filter((l) => !isStart(l.href));
 ---
 
 <!--
@@ -20,14 +23,17 @@ const isCurrent = (href: string) => path === href || path.startsWith(href + "/")
         <Logo variant="header" />
       </a>
       <nav aria-label="Main">
-        <ul class="flex items-center gap-2 xl:gap-5">
+        <ul class="flex items-center gap-1 xl:gap-4">
           {
             MAIN_NAV.map((l) => (
               <li>
                 <a
                   href={l.href}
                   aria-current={isCurrent(l.href) ? "page" : undefined}
-                  class="nav-link inline-flex h-11 items-center rounded-md px-3 text-[14px] leading-[17px] font-medium text-white"
+                  class:list={[
+                    "inline-flex h-11 items-center text-[14px] leading-[17px] font-medium text-white",
+                    isStart(l.href) ? "nav-start rounded-full border border-on-brand-accent/70 bg-white/10 px-4 font-semibold hover:bg-white/20 aria-[current=page]:bg-white/25" : "nav-link rounded-md px-3",
+                  ]}
                 >
                   {l.label}
                 </a>
@@ -72,9 +78,16 @@ const isCurrent = (href: string) => path === href || path.startsWith(href + "/")
     </div>
     <div id="mobile-menu" hidden class="fixed inset-x-0 top-[72px] bottom-0 overflow-y-auto bg-header">
       <nav aria-label="Main" class="px-7 pt-5 pb-8">
+        <a
+          href={START_NAV.href}
+          aria-current={isCurrent(START_NAV.href) ? "page" : undefined}
+          class="btn-on-dark mb-5 flex h-12 items-center justify-center rounded-lg text-[15px] leading-[18px] font-semibold"
+        >
+          {START_NAV.label}
+        </a>
         <ul class="flex flex-col gap-3">
           {
-            MAIN_NAV.map((l, i) => (
+            PHONE_NAV.map((l, i) => (
               <li style={`--i:${i}`}>
                 <a
                   href={l.href}
@@ -89,7 +102,7 @@ const isCurrent = (href: string) => path === href || path.startsWith(href + "/")
         </ul>
         <a
           href={ENQUIRY_HREF}
-          class="btn-on-dark mt-3 flex h-12 items-center justify-center rounded-lg text-[13px] leading-4 font-semibold"
+          class="btn-ghost-dark mt-3 flex h-12 items-center justify-center rounded-lg text-[13px] leading-4 font-semibold"
         >
           {ENQUIRY_LABEL}
         </a>
