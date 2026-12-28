@@ -1,5 +1,6 @@
 // Build step (runs before `astro build`): fetch the content published in the
-// admin (team, services, FAQs, careers) and save the valid sections to
+// admin (team, services, FAQs, careers; Phase 2: pages, SEO, redirects, case
+// studies, products, site settings) and save the valid sections to
 // .cms/content.json, which src/content/cms.ts reads. Sections that are missing
 // or invalid fall back, one by one, to the committed values in src/content/*.ts,
 // but only while that is safe (see below). Every build also writes
@@ -25,10 +26,11 @@
 // Otherwise (the CMS isn't live yet) the build uses the committed content with
 // a loud WARNING. A failing build tells the admin why (POST .../build-report)
 // when it knows which publish was pending.
-import { mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { z } from "astro/zod";
+import { zodOf } from "./page-spec.mjs";
 
 export const CMS_FILE = join(".cms", "content.json");
 export const RETRY_DELAYS_S = [5, 10, 15, 20, 30, 40];
@@ -76,6 +78,91 @@ export const SECTIONS = {
     })
   ),
 };
+
+// ---------------------------------------------------------------------------
+// Phase 2 sections. Each is null (or absent, from an older admin) until that
+// content type has been imported into the admin: then the committed content is
+// used and nothing is wrong. Once present, a section must be valid (the same
+// strict rules as above apply).
+const SPECS = JSON.parse(readFileSync(new URL("../src/content/page-specs.json", import.meta.url), "utf8"));
+export const PAGE_SCHEMAS = Object.fromEntries(Object.entries(SPECS.pages).map(([k, v]) => [k, zodOf(/** @type {any} */ (v).spec)]));
+const productPage = zodOf(SPECS.productPage);
+const https = z.string().url().startsWith("https://");
+const sitePath = z.string().regex(/^\/[^\s?#]*$/).max(300);
+const link = z.object({ label: text(80).min(1), href: z.string().max(300).regex(/^(\/|#|https:\/\/|mailto:|tel:)/) }).strict();
+const image = z.object({ url: z.union([z.string().url().startsWith("https://res.cloudinary.com/"), sitePath]), alt: text(300), width: z.number().int().positive(), height: z.number().int().positive() }).strict();
+
+export const OPTIONAL_SECTIONS = {
+  seo: z.record(sitePath, z.object({ title: text(70).min(1), description: text(200).min(1), image: image.nullable(), noindex: z.boolean() }).strict()),
+  redirects: z.array(z.object({ from: sitePath, to: z.union([sitePath, z.string().regex(/^\/[^\s?#]*#[\w-]+$/).max(300), https]), status: z.union([z.literal(301), z.literal(302)]) }).strict()).max(2000),
+  caseStudies: z.array(
+    z
+      .object({
+        slug,
+        client: text(120).min(1),
+        title: text(160).min(1),
+        summary: text(400).min(1),
+        challenge: text(4000).min(1),
+        approach: text(4000).min(1),
+        outcome: text(4000).min(1),
+        images: z.array(image).max(8),
+        services: z.array(slug).max(5),
+        link: z.union([z.literal(""), https]),
+      })
+      .strict()
+  ),
+  products: z.array(
+    z
+      .object({
+        slug,
+        name: text(80).min(1),
+        status: z.enum(["live", "beta", "coming-soon"]),
+        featuredOnHome: z.boolean(),
+        description: text(600).min(1),
+        url: https,
+        visitLabel: text(60).min(1),
+        links: z.array(link).max(6),
+        claims: z.array(z.object({ tag: text(80), title: text(160).min(1), body: text(500) }).strict()).max(20),
+        screenshots: z.array(image.extend({ demoData: z.boolean() })).max(8),
+        page: productPage,
+      })
+      .strict()
+  ),
+  settings: z
+    .object({
+      legalName: text(120).min(1),
+      slogan: text(160).min(1),
+      email: z.string().email().max(254),
+      phone: z.object({ display: text(40).min(1), tel: z.string().regex(/^tel:\+\d{6,15}$/), whatsapp: z.string().regex(/^https:\/\/wa\.me\/\d{6,15}$/) }).strict(),
+      location: text(120).min(1),
+      cacLine: text(300).min(1),
+      enquiryLabel: text(40).min(1),
+      socials: z.array(z.object({ label: text(40).min(1), handle: text(80), href: https, icon: z.enum(["linkedin", "x", "instagram", "facebook", "tiktok"]) }).strict()).max(10),
+      nav: z.array(link).min(1).max(10),
+      footer: z
+        .object({ columns: z.array(z.object({ heading: text(60).min(1), links: z.array(link).max(12) }).strict()).min(1).max(4), contactHeading: text(160).min(1), contactCopy: text(300), whatsappLabel: text(60).min(1) })
+        .strict(),
+    })
+    .strict(),
+};
+
+/** pages: { [key]: content }. Each page is checked against its spec; pages this site doesn't know are ignored. */
+function validatePages(value, problems) {
+  if (!value || typeof value !== "object" || Array.isArray(value)) {
+    problems.push("pages: not an object");
+    return undefined;
+  }
+  /** @type {Record<string, unknown>} */
+  const out = {};
+  for (const [key, content] of Object.entries(value)) {
+    const schema = PAGE_SCHEMAS[key];
+    if (!schema) continue;
+    const r = schema.safeParse(content);
+    if (r.success) out[key] = r.data;
+    else problems.push(`pages.${key}: ${r.error.issues[0]?.path.join(".")} ${r.error.issues[0]?.message}`);
+  }
+  return out;
+}
 
 const envelope = z.object({ version: z.literal(1), publishId: z.number().int().min(0), generatedAt: z.string() }).passthrough();
 
@@ -212,6 +299,16 @@ export function validateFeed(data) {
     if (r.success) sections[name] = r.data;
     else problems.push(`${name}: ${r.error.issues[0]?.path.join(".")} ${r.error.issues[0]?.message}`);
   }
+  if (data.pages != null) {
+    const pages = validatePages(data.pages, problems);
+    if (pages) sections.pages = pages;
+  }
+  for (const [name, schema] of Object.entries(OPTIONAL_SECTIONS)) {
+    if (data[name] == null) continue;
+    const r = schema.safeParse(data[name]);
+    if (r.success) sections[name] = r.data;
+    else problems.push(`${name}: ${r.error.issues[0]?.path.join(".")} ${r.error.issues[0]?.message}`);
+  }
   return { sections, problems, publishId: env.data.publishId, generatedAt: env.data.generatedAt };
 }
 
@@ -259,14 +356,29 @@ export async function loadFeed({ env = process.env, log = console.log, warn = co
   return { sections: v.sections, publishId: v.publishId, publishedAt: v.generatedAt ?? null, source: /** @type {const} */ ("feed"), warnings: v.problems };
 }
 
+export const REDIRECTS_FILE = join("public", "redirects.json");
+export const COMMITTED_REDIRECTS = join("src", "content", "redirects.json");
+
+/**
+ * The redirect list api/go.ts serves: the admin's published list, else the committed one.
+ * @param {Record<string, any>} sections
+ */
+export function writeRedirects(sections, file = REDIRECTS_FILE, committedFile = COMMITTED_REDIRECTS) {
+  const list = sections.redirects ?? JSON.parse(readFileSync(committedFile, "utf8")).redirects;
+  mkdirSync(dirname(file), { recursive: true });
+  writeFileSync(file, JSON.stringify({ source: sections.redirects ? "feed" : "code", redirects: list }) + "\n");
+  return list;
+}
+
 /**
  * Fetch and save the content file and the version file (both removed first, so a
  * failed fetch never reuses old content). On failure, tells the admin why and rethrows.
  * @param {Record<string, any>} [opts]
  */
-export async function run({ env = process.env, file = CMS_FILE, versionFile = VERSION_FILE, now = () => Date.now(), ...deps } = {}) {
+export async function run({ env = process.env, file = CMS_FILE, versionFile = VERSION_FILE, redirectsFile = REDIRECTS_FILE, now = () => Date.now(), ...deps } = {}) {
   rmSync(file, { force: true });
   rmSync(versionFile, { force: true });
+  rmSync(redirectsFile, { force: true });
   let r;
   try {
     r = await loadFeed({ env, now, ...deps });
@@ -276,6 +388,7 @@ export async function run({ env = process.env, file = CMS_FILE, versionFile = VE
   }
   mkdirSync(dirname(versionFile), { recursive: true });
   writeFileSync(versionFile, JSON.stringify({ publishId: r.source === "feed" ? r.publishId : null, publishedAt: r.publishedAt, source: r.source, builtAt: new Date(now()).toISOString() }) + "\n");
+  writeRedirects(r.sections, redirectsFile);
   if (!Object.keys(r.sections).length) return r;
   mkdirSync(dirname(file), { recursive: true });
   writeFileSync(file, JSON.stringify({ publishId: r.publishId, sections: r.sections }));

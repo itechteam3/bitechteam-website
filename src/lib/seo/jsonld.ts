@@ -20,11 +20,14 @@ export const organization = (): JsonLd => ({
   sameAs: SOCIAL_LINKS.map((s) => s.href),
 });
 
-export const bimanageApp = (description: string): JsonLd => ({
+export const bimanageApp = (description: string): JsonLd => productApp("BiManage", BIMANAGE_URL, description);
+
+/** A product (admin "Products") as a web BusinessApplication: no price or rating claims. */
+export const productApp = (name: string, url: string, description: string): JsonLd => ({
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
-  name: "BiManage",
-  url: BIMANAGE_URL,
+  name,
+  url,
   description,
   applicationCategory: "BusinessApplication",
   operatingSystem: "Web",

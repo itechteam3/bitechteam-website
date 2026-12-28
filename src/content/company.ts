@@ -5,16 +5,18 @@ import type { Card, Needed } from "./types";
 import { contentPreview } from "./blog";
 import type { Hero } from "./services";
 import { CMS, mergeFaqGroups, mergeJobs, mergeTeam } from "./cms";
+import { definePage } from "./pages";
+import { ABOUT_FACT_LINE } from "../config/site";
 
 const howItWorks = { label: "See how it works", href: "/services#how-it-works", variant: "secondary" as const };
 const talk = { label: "Talk to us", href: "/contact" };
 
 /** The closing "Ready to move forward?" block with a "Talk to us" link card. */
-export const readyCta = {
+export const readyCta = definePage("ready-cta", { label: "Shared: “Ready to move forward?” block", path: "" }, {
   heading: "Ready to move forward?",
   lead: "Tell us what you are building and the right next step can be discussed.",
   card: { title: "Talk to us", body: "Share your goals and receive a relevant response from the team.", href: "/contact" } satisfies Card,
-};
+});
 
 // ---------------------------------------------------------------------------
 // /work (hidden: see src/content/work.ts). Templates are kept for later; not shown.
@@ -73,7 +75,7 @@ export const COMMITTED_TEAM: TeamMember[] = [
 /** The team on About: published in the admin when available, else the committed list. */
 export const TEAM: TeamMember[] = mergeTeam(COMMITTED_TEAM, CMS.team);
 
-export const aboutPage = {
+export const aboutPage = definePage("about", { label: "About", path: "/about" }, {
   hero: {
     eyebrow: "About BiTechTeam",
     title: "Business thinking. Digital craft.",
@@ -100,6 +102,8 @@ export const aboutPage = {
   facts: {
     heading: "Company facts",
     lead: "The registered details of the company.",
+    line: ABOUT_FACT_LINE,
+    labels: { email: "Email", legalName: "Legal name", founded: "Founded", location: "Location", phone: "Phone" },
   },
   bring: {
     heading: "What we bring",
@@ -113,7 +117,7 @@ export const aboutPage = {
     heading: "The people behind BiTechTeam",
     lead: "Meet the team behind our services and products.",
   },
-};
+});
 
 // ---------------------------------------------------------------------------
 // /careers
@@ -152,7 +156,7 @@ const PREVIEW_JOB: Job = {
 
 export const openJobs = (): Job[] => (contentPreview() ? [PREVIEW_JOB] : mergeJobs(JOBS, CMS.careers));
 
-export const careersPage = {
+export const careersPage = definePage("careers", { label: "Careers", path: "/careers" }, {
   hero: {
     eyebrow: "Careers",
     title: "Build useful things with us",
@@ -169,7 +173,9 @@ export const careersPage = {
     lead: "When a role becomes available, the listing will include its responsibilities, requirements and application details.",
     card: { title: "Application details", body: "A verified application contact will be published with each open role." } satisfies Card,
   },
-};
+  /** Headings on each role's page. */
+  listing: { aboutTheRole: "About the role", howToApply: "How to apply" },
+});
 
 // ---------------------------------------------------------------------------
 // /faq
@@ -213,13 +219,20 @@ const faqPageCommitted = {
   ],
 };
 
+/** FAQ page words (admin "Pages" → FAQ): the intro and each group's heading; the questions are the admin's FAQs. */
+const faqWords = definePage("faq", { label: "FAQ", path: "/faq" }, {
+  hero: faqPageCommitted.hero,
+  groups: Object.fromEntries(faqPageCommitted.groups.map((g) => [g.id, { heading: g.heading, lead: g.lead }])) as Record<"bimanage" | "services", { heading: string; lead: string }>,
+});
+const faqGroups = faqPageCommitted.groups.map((g) => ({ ...g, ...faqWords.groups[g.id as "bimanage" | "services"] }));
+
 /** FAQ page: questions published in the admin when available (per group), else the committed ones. */
-export const faqPage = { ...faqPageCommitted, groups: mergeFaqGroups(faqPageCommitted.groups, CMS.faqs) };
+export const faqPage = { hero: faqWords.hero, groups: mergeFaqGroups(faqGroups, CMS.faqs) };
 
 // ---------------------------------------------------------------------------
 // Legal pages. Names are exactly "Privacy Policy" and "Terms of Use".
 
-export const LEGAL = {
+const LEGAL_COMMITTED = {
   "/privacy": {
     name: "Privacy Policy",
     lead: "How BiTechTeam handles personal information submitted through this website.",
@@ -323,4 +336,12 @@ export const LEGAL = {
       },
     ],
   },
-} as const;
+};
+
+/** Legal sections as limited markdown ("## Heading" then paragraphs): edited in the admin as rich text. */
+const toMarkdown = (sections: readonly { heading: string; body: readonly string[] }[]) => sections.map((x) => [`## ${x.heading}`, ...x.body].join("\n\n")).join("\n\n");
+const legalPage = (key: "privacy" | "terms", path: "/privacy" | "/terms") => {
+  const l = LEGAL_COMMITTED[path];
+  return definePage(key, { label: l.name, path }, { eyebrow: "Legal", name: l.name, lead: l.lead, updated: l.updated, updatedLabel: "Last updated:", markdown: toMarkdown(l.sections) });
+};
+export const LEGAL = { "/privacy": legalPage("privacy", "/privacy"), "/terms": legalPage("terms", "/terms") };

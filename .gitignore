@@ -29,3 +29,4 @@ Thumbs.db
 # content fetched from the admin at build time (scripts/fetch-content.mjs)
 .cms/
 /public/content-version.json
+/public/redirects.json

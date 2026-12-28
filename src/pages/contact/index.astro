@@ -10,8 +10,15 @@ import PageHero from "../../components/PageHero.astro";
 import PageSection from "../../components/PageSection.astro";
 import { LOCATION, CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_TEL, ENQUIRY_LABEL, WHATSAPP_URL } from "../../config/site";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { BUDGETS, BUSINESS_CATEGORIES, DURATIONS, ENQUIRY_TYPES, LIMITS, SERVICES } from "../../lib/enquiry/schema";
+import { BUDGETS as BUDGET_OPTS, BUSINESS_CATEGORIES as CATEGORY_OPTS, DURATIONS as DURATION_OPTS, ENQUIRY_TYPES as TYPE_OPTS, LIMITS, SERVICES as SERVICE_OPTS } from "../../lib/enquiry/schema";
+import { contactPage as c, withLabels } from "../../content/forms";
 
+const o = c.form.options;
+const ENQUIRY_TYPES = withLabels(TYPE_OPTS, o.types);
+const BUSINESS_CATEGORIES = withLabels(CATEGORY_OPTS, o.categories);
+const SERVICES = withLabels(SERVICE_OPTS, o.services);
+const BUDGETS = withLabels(BUDGET_OPTS, o.budgets);
+const DURATIONS = withLabels(DURATION_OPTS, o.durations);
 const turnstileKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY as string | undefined;
 
 const label = "text-[11px] leading-[14px] font-semibold tracking-[0.02em] text-ink-soft uppercase";
@@ -26,56 +33,47 @@ const btn = "inline-flex h-11 items-center justify-center rounded-lg px-5 text-[
 
 <BaseLayout page="/contact">
   <div class="container-site flex flex-col pt-5 pb-8 max-md:!px-4 lg:pt-[38px] lg:pb-[70px]">
-    <PageHero
-      eyebrow="Contact"
-      title="Let’s talk about what you’re building"
-      lead="One smart enquiry form for general contact and project quotes. Starting a business? The Start a Business page has its own form."
-      actions={[
-        { label: ENQUIRY_LABEL, href: "#enquiry" },
-        { label: "See how it works", href: "#enquiry-how", variant: "secondary" },
-      ]}
-    />
+    <PageHero {...c.hero} />
 
     <div class="mt-8 flex flex-col gap-8 lg:mt-[34px] lg:gap-[34px]">
-      <PageSection id="get-in-touch" size="plain" heading="Get in touch">
+      <PageSection id="get-in-touch" size="plain" heading={c.touch.heading}>
         <ul class="grid gap-[10px] md:grid-cols-3 lg:gap-[14px]">
           <li class="flex">
-            <InfoCard size="md" class="w-full" card={{ title: "Email" }}>
+            <InfoCard size="md" class="w-full" card={{ title: c.touch.email }}>
               <Icon slot="icon" name="message" />
               <a href={`mailto:${CONTACT_EMAIL}`} class="inline-flex min-h-11 items-center self-start text-[14px] font-semibold break-all text-primary-dark underline lg:text-[13px]">{CONTACT_EMAIL}</a>
             </InfoCard>
           </li>
           <li class="flex" data-loop>
-            <InfoCard size="md" class="w-full" card={{ title: "Phone and WhatsApp" }}>
+            <InfoCard size="md" class="w-full" card={{ title: c.touch.phone }}>
               <Icon slot="icon" name="shield" />
               <a href={CONTACT_PHONE_TEL} class="contact-pulse inline-flex min-h-11 items-center gap-2 self-start rounded-lg text-[14px] font-semibold text-primary-dark underline lg:text-[13px]">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"></path></svg>
                 {CONTACT_PHONE}
               </a>
-              <a href={WHATSAPP_URL} target="_blank" rel="noopener" aria-label="Chat on WhatsApp (opens in a new tab)" class="contact-pulse contact-pulse--late inline-flex min-h-11 items-center gap-2 self-start rounded-lg bg-primary px-4 text-[13px] font-semibold text-white hover:bg-primary-dark">
+              <a href={WHATSAPP_URL} target="_blank" rel="noopener" aria-label={`${c.touch.whatsapp} (opens in a new tab)`} class="contact-pulse contact-pulse--late inline-flex min-h-11 items-center gap-2 self-start rounded-lg bg-primary px-4 text-[13px] font-semibold text-white hover:bg-primary-dark">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"></path></svg>
-                Chat on WhatsApp
+                {c.touch.whatsapp}
               </a>
             </InfoCard>
           </li>
           <li class="flex">
-            <InfoCard size="md" class="w-full" card={{ title: "Location" }}>
+            <InfoCard size="md" class="w-full" card={{ title: c.touch.location }}>
               <Icon slot="icon" name="store" />
               <p class="text-[14px] font-semibold text-ink lg:text-[13px]">{LOCATION}</p>
             </InfoCard>
           </li>
         </ul>
         <div class="flex flex-col gap-2">
-          <p class="text-[13px] leading-[1.45] font-semibold text-ink">Follow BiTechTeam</p>
+          <p class="text-[13px] leading-[1.45] font-semibold text-ink">{c.touch.follow}</p>
           <SocialLinks tone="light" />
         </div>
       </PageSection>
 
       <section id="enquiry" aria-labelledby="enquiry-title" class="scroll-mt-4 lg:py-[10px]">
-        <h2 id="enquiry-title" class="text-[21px] leading-[25px] font-bold tracking-[-0.01em] text-ink lg:text-[24px] lg:leading-[29px]">Smart enquiry form</h2>
+        <h2 id="enquiry-title" class="text-[21px] leading-[25px] font-bold tracking-[-0.01em] text-ink lg:text-[24px] lg:leading-[29px]">{c.form.heading}</h2>
         <p id="enquiry-how" class="mt-[10px] max-w-[1000px] scroll-mt-4 text-[14px] leading-[1.45] text-muted lg:mt-[14px]">
-          Step 1 collects your contact details, enquiry type, business type, service, an optional business idea, budget and duration. Step 2 collects the project
-          description and your consent. Fields marked * are required.
+          {c.form.how}
         </p>
 
         <form
@@ -86,7 +84,7 @@ const btn = "inline-flex h-11 items-center justify-center rounded-lg px-5 text-[
           data-turnstile={turnstileKey ? "on" : undefined}
         >
           <div id="enquiry-progress" class="mb-5 hidden" aria-hidden="true">
-            <div class="flex justify-between text-[12px] font-semibold text-muted"><span data-progress-label>Step 1 of 2</span></div>
+            <div class="flex justify-between text-[12px] font-semibold text-muted"><span data-progress-label>{c.form.progress}</span></div>
             <div class="mt-2 h-1.5 overflow-hidden rounded-full bg-tint-strong"><div data-progress-bar class="h-full w-1/2 rounded-full bg-primary transition-[width]"></div></div>
           </div>
 
@@ -102,60 +100,60 @@ const btn = "inline-flex h-11 items-center justify-center rounded-lg px-5 text-[
           </div>
 
           <fieldset data-step="1" class="flex flex-col gap-4">
-            <legend class="sr-only">Step 1 of 2: your details and requirements</legend>
+            <legend class="sr-only">{c.form.step1.legend}</legend>
             <div>
-              <h3 id="step-1-title" tabindex="-1" class={stepTitle}>Step 1 of 2 · Your details and requirements</h3>
-              <p class="mt-2 text-[13px] leading-[1.45] text-muted">Complete these details first. Add your project description and consent on the next step.</p>
+              <h3 id="step-1-title" tabindex="-1" class={stepTitle}>{c.form.step1.title}</h3>
+              <p class="mt-2 text-[13px] leading-[1.45] text-muted">{c.form.step1.intro}</p>
             </div>
             <p id="enquiry-context" class="hidden rounded-lg bg-primary-soft px-3 py-2 text-[13px] font-medium text-primary-deep"></p>
 
             <div class="grid gap-4 md:grid-cols-2 md:gap-x-[18px]">
               <div class="flex flex-col gap-2">
-                <label for="f-type" class={label}>Enquiry type *</label>
+                <label for="f-type" class={label}>{c.form.fields.type.label}</label>
                 <span class="field-ctl"><select id="f-type" name="type" required class={control} aria-describedby="err-type">
                   {ENQUIRY_TYPES.map((o, i) => <option value={o.value} selected={i === 0}>{o.label}</option>)}
                 </select></span>
                 <p id="err-type" class={errorCls} hidden></p>
               </div>
               <div class="flex flex-col gap-2">
-                <label for="f-name" class={label}>Full name *</label>
-                <span class="field-ctl"><input id="f-name" name="name" type="text" required minlength={LIMITS.name.min} maxlength={LIMITS.name.max} autocomplete="name" placeholder="Your name" class={control} aria-describedby="err-name" /></span>
+                <label for="f-name" class={label}>{c.form.fields.name.label}</label>
+                <span class="field-ctl"><input id="f-name" name="name" type="text" required minlength={LIMITS.name.min} maxlength={LIMITS.name.max} autocomplete="name" placeholder={c.form.fields.name.placeholder} class={control} aria-describedby="err-name" /></span>
                 <p id="err-name" class={errorCls} hidden></p>
               </div>
               <div class="flex flex-col gap-2">
-                <label for="f-email" class={label}>Email address *</label>
-                <span class="field-ctl"><input id="f-email" name="email" type="email" required maxlength={LIMITS.email.max} autocomplete="email" inputmode="email" placeholder="you@example.com" class={control} aria-describedby="err-email" /></span>
+                <label for="f-email" class={label}>{c.form.fields.email.label}</label>
+                <span class="field-ctl"><input id="f-email" name="email" type="email" required maxlength={LIMITS.email.max} autocomplete="email" inputmode="email" placeholder={c.form.fields.email.placeholder} class={control} aria-describedby="err-email" /></span>
                 <p id="err-email" class={errorCls} hidden></p>
               </div>
               <div class="flex flex-col gap-2">
-                <label for="f-phone" class={label}>Phone / WhatsApp</label>
-                <span class="field-ctl"><input id="f-phone" name="phone" type="tel" maxlength={LIMITS.phone.max} autocomplete="tel" inputmode="tel" placeholder="+234…" class={control} aria-describedby="err-phone" /></span>
+                <label for="f-phone" class={label}>{c.form.fields.phone.label}</label>
+                <span class="field-ctl"><input id="f-phone" name="phone" type="tel" maxlength={LIMITS.phone.max} autocomplete="tel" inputmode="tel" placeholder={c.form.fields.phone.placeholder} class={control} aria-describedby="err-phone" /></span>
                 <p id="err-phone" class={errorCls} hidden></p>
               </div>
               <div class="flex flex-col gap-2">
-                <label for="f-category" class={label}>Business category · Start a business</label>
+                <label for="f-category" class={label}>{c.form.fields.category.label}</label>
                 <span class="field-ctl"><select id="f-category" name="category" class={control} aria-describedby="hint-category err-category">
-                  <option value="">Choose a category</option>
+                  <option value="">{c.form.fields.category.empty}</option>
                   {BUSINESS_CATEGORIES.map((o) => <option value={o.value}>{o.label}</option>)}
                 </select></span>
-                <p id="hint-category" class="text-[12px] leading-[1.4] text-muted">Required when you are starting a business.</p>
+                <p id="hint-category" class="text-[12px] leading-[1.4] text-muted">{c.form.fields.category.hint}</p>
                 <p id="err-category" class={errorCls} hidden></p>
               </div>
               <div class="flex flex-col gap-2">
-                <label for="f-service" class={label}>Service of interest</label>
+                <label for="f-service" class={label}>{c.form.fields.service.label}</label>
                 <span class="field-ctl"><select id="f-service" name="service" class={control} aria-describedby="err-service">
-                  <option value="">Choose a service</option>
+                  <option value="">{c.form.fields.service.empty}</option>
                   {SERVICES.map((o) => <option value={o.value}>{o.label}</option>)}
                 </select></span>
                 <p id="err-service" class={errorCls} hidden></p>
               </div>
               <div class="flex flex-col gap-2 md:col-span-2">
-                <label for="f-idea" class={label}>Business idea (optional)</label>
-                <span class="field-ctl"><textarea id="f-idea" name="idea" rows="2" maxlength={LIMITS.idea.max} placeholder="Describe the business idea or recommendation you have in mind…" class={area} aria-describedby="err-idea"></textarea></span>
+                <label for="f-idea" class={label}>{c.form.fields.idea.label}</label>
+                <span class="field-ctl"><textarea id="f-idea" name="idea" rows="2" maxlength={LIMITS.idea.max} placeholder={c.form.fields.idea.placeholder} class={area} aria-describedby="err-idea"></textarea></span>
                 <p id="err-idea" class={errorCls} hidden></p>
               </div>
               <fieldset class="flex min-w-0 flex-col gap-2" aria-describedby="err-budget">
-                <legend class={label}>Budget range</legend>
+                <legend class={label}>{c.form.fields.budget.label}</legend>
                 <div class="mt-2 grid grid-cols-2 gap-2 rounded-lg border border-line bg-surface p-2 sm:grid-cols-3">
                   {
                     BUDGETS.map((o) => (
@@ -169,27 +167,27 @@ const btn = "inline-flex h-11 items-center justify-center rounded-lg px-5 text-[
                 <p id="err-budget" class={errorCls} hidden></p>
               </fieldset>
               <div class="flex flex-col gap-2">
-                <label for="f-duration" class={label}>Project duration</label>
+                <label for="f-duration" class={label}>{c.form.fields.duration.label}</label>
                 <span class="field-ctl"><select id="f-duration" name="duration" class={control} aria-describedby="err-duration">
-                  <option value="">Choose a duration</option>
+                  <option value="">{c.form.fields.duration.empty}</option>
                   {DURATIONS.map((o) => <option value={o.value}>{o.label}</option>)}
                 </select></span>
                 <p id="err-duration" class={errorCls} hidden></p>
               </div>
             </div>
             <div data-js-only class="hidden">
-              <button type="button" data-next class:list={[btn, "w-full bg-primary text-white hover:bg-primary-dark sm:w-[232px]"]}>Continue</button>
+              <button type="button" data-next class:list={[btn, "w-full bg-primary text-white hover:bg-primary-dark sm:w-[232px]"]}>{c.form.next}</button>
             </div>
           </fieldset>
 
           <fieldset data-step="2" class="mt-8 flex flex-col gap-4 border-t border-line pt-6">
-            <legend class="sr-only">Step 2 of 2: your project and consent</legend>
+            <legend class="sr-only">{c.form.step2.legend}</legend>
             <div>
-              <h3 id="step-2-title" tabindex="-1" class={stepTitle}>Step 2 of 2 · Your project</h3>
-              <p class="mt-2 text-[13px] leading-[1.45] text-muted">Tell us what you need. The more detail you share, the more useful our reply.</p>
+              <h3 id="step-2-title" tabindex="-1" class={stepTitle}>{c.form.step2.title}</h3>
+              <p class="mt-2 text-[13px] leading-[1.45] text-muted">{c.form.step2.intro}</p>
             </div>
             <div class="flex flex-col gap-2">
-              <label for="f-message" class={label}>Project description *</label>
+              <label for="f-message" class={label}>{c.form.fields.message.label}</label>
               <span class="field-ctl"><textarea
                 id="f-message"
                 name="message"
@@ -197,7 +195,7 @@ const btn = "inline-flex h-11 items-center justify-center rounded-lg px-5 text-[
                 required
                 minlength={LIMITS.message.min}
                 maxlength={LIMITS.message.max}
-                placeholder="What are you building or planning? Goals, timing and anything we should know…"
+                placeholder={c.form.fields.message.placeholder}
                 class={area}
                 aria-describedby="err-message"></textarea></span>
               <p id="err-message" class={errorCls} hidden></p>
@@ -205,10 +203,10 @@ const btn = "inline-flex h-11 items-center justify-center rounded-lg px-5 text-[
             <div class="flex flex-col gap-2">
               <label class="flex cursor-pointer items-start gap-3 text-[14px] leading-[1.45] text-ink lg:text-[13px]">
                 <input id="f-consent" type="checkbox" name="consent" value="yes" required class="mt-0.5 size-5 shrink-0 accent-primary" aria-describedby="err-consent" />
-                <span>I agree that BiTechTeam may contact me about this enquiry. *</span>
+                <span>{c.form.consent}</span>
               </label>
               <p class="pl-8 text-[13px] text-muted">
-                Read our <a href="/privacy" class="inline-flex min-h-11 items-center font-semibold text-primary-dark underline">Privacy Policy</a>
+                {c.form.privacyLink.before} <a href="/privacy" class="inline-flex min-h-11 items-center font-semibold text-primary-dark underline">{c.form.privacyLink.label}</a>
               </p>
               <p id="err-consent" class={errorCls} hidden></p>
             </div>
@@ -221,15 +219,15 @@ const btn = "inline-flex h-11 items-center justify-center rounded-lg px-5 text-[
               )
             }
             <div class="flex flex-col-reverse gap-3 sm:flex-row">
-              <button type="button" data-back data-js-only class:list={[btn, "hidden w-full border border-line bg-white text-ink hover:bg-primary-soft sm:w-[160px]"]}>Back</button>
-              <button type="submit" data-submit class:list={[btn, "gap-2 w-full bg-primary text-white hover:bg-primary-dark sm:w-[232px]"]}>Send enquiry</button>
+              <button type="button" data-back data-js-only class:list={[btn, "hidden w-full border border-line bg-white text-ink hover:bg-primary-soft sm:w-[160px]"]}>{c.form.back}</button>
+              <button type="submit" data-submit class:list={[btn, "gap-2 w-full bg-primary text-white hover:bg-primary-dark sm:w-[232px]"]}>{c.form.submit}</button>
             </div>
           </fieldset>
         </form>
       </section>
 
-      <PageSection id="talk" size="plain" heading="Ready to move forward?" lead="Tell us what you are building and the right next step can be discussed.">
-        <InfoCard size="pkg" card={{ title: "Start a conversation", body: "Share your goals and receive a relevant response from the team.", href: "#enquiry" }} />
+      <PageSection id="talk" size="plain" heading={c.talk.heading} lead={c.talk.lead}>
+        <InfoCard size="pkg" card={c.talk.card} />
       </PageSection>
     </div>
   </div>

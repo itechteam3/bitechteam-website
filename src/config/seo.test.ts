@@ -5,7 +5,9 @@ import { bimanageApp, breadcrumbs, organization, serialize } from "../lib/seo/js
 import old from "./old-urls.json";
 import { BIMANAGE_URL, CONTACT_EMAIL, SEO, SITE_URL } from "./site";
 
-const vercel = JSON.parse(readFileSync("vercel.json", "utf8")) as { redirects: { source: string; destination: string; statusCode?: number; permanent?: boolean }[] };
+// Redirects moved from vercel.json to src/content/redirects.json (served by api/go.ts; admin "Redirects").
+const committed = JSON.parse(readFileSync("src/content/redirects.json", "utf8")) as { redirects: { from: string; to: string; status: number }[] };
+const vercel = { redirects: committed.redirects.map((r) => ({ source: r.from, destination: r.to, statusCode: r.status, permanent: undefined as boolean | undefined })) };
 const built = existsSync("dist/index.html");
 const routesIn = (dir: string, base = ""): string[] =>
   readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
@@ -24,7 +26,7 @@ describe("page titles and descriptions", () => {
   });
 });
 
-describe("redirects from the old site", () => {
+describe("redirects from the old site (committed list, served by api/go.ts)", () => {
   const bySource = new Map(vercel.redirects.map((r) => [r.source, r]));
   it("covers every old URL, with and without .html, as a 301", () => {
     expect(old.redirects).toHaveLength(37);

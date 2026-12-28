@@ -2,13 +2,15 @@
 import { blogVisible } from "../content/blog";
 import { workVisible } from "../content/work";
 import { REVIEWS_ENABLED as REVIEWS_ON } from "../lib/reviews/published";
+import { SETTINGS } from "../content/settings";
+import { CMS } from "../content/cms";
 
 export const SITE_URL = "https://www.bitechteam.org";
 export const SITE_NAME = "BiTechTeam";
 export const SITE_LANG = "en-NG";
 
 /** The brand slogan (part of the logo artwork; also the slogan line in the footer). */
-export const BRAND_SLOGAN = "Driven by Innovation. Built for Growth.";
+export const BRAND_SLOGAN = SETTINGS.slogan;
 
 /**
  * The hero description line (home hero). Not repeated as the footer slogan.
@@ -26,35 +28,35 @@ export const COMPANY_DESCRIPTOR = "BiTechTeam is a technology-powered business d
 export const BIMANAGE_URL = "https://bimanage-frontend.vercel.app";
 
 /** Company phone: tap-to-call and WhatsApp (shown on /contact and in the footer). */
-export const CONTACT_PHONE = "+234 916 447 1594";
-export const CONTACT_PHONE_TEL = "tel:+2349164471594";
-export const WHATSAPP_URL = "https://wa.me/2349164471594";
+export const CONTACT_PHONE = SETTINGS.phone.display;
+export const CONTACT_PHONE_TEL = SETTINGS.phone.tel;
+export const WHATSAPP_URL = SETTINGS.phone.whatsapp;
 
 /** Where the company is based (no street address published). */
-export const LOCATION = "Lagos State, Nigeria";
+export const LOCATION = SETTINGS.location;
 
 /** Registered company facts (CAC). Never publish the certificate or names/IDs from it. */
-export const LEGAL_NAME = "BiTechTeam Limited";
+export const LEGAL_NAME = SETTINGS.legalName;
 export const CAC_RC = "9131260";
 /** Founded June 2023; registered with the CAC on 29 December 2025. */
 export const FOUNDED_YEAR = 2023;
 export const FOUNDING_DATE = "2023-06";
 export const CAC_REGISTERED = "29 December 2025";
 /** Footer and Contact wording. */
-export const CAC_LINE = `${LEGAL_NAME} · Registered with the Corporate Affairs Commission (CAC), RC ${CAC_RC}`;
+export const CAC_LINE = SETTINGS.cacLine;
 /** About wording. */
 export const ABOUT_FACT_LINE = `Founded in ${FOUNDED_YEAR} · Registered with the Corporate Affairs Commission (CAC) on ${CAC_REGISTERED}, RC ${CAC_RC}`;
 /** Whole years operating, counted from the founding year at build time (never hard-coded). */
 export const yearsOperating = (now = new Date()) => now.getFullYear() - FOUNDED_YEAR;
 
 /** The contact email shown on the site (the same inbox enquiries go to). */
-export const CONTACT_EMAIL = "bitechteamlimited@gmail.com";
+export const CONTACT_EMAIL = SETTINGS.email;
 
 /** Social accounts, in display order: one list in src/content/social.ts. */
 export { SOCIAL_LINKS } from "../content/social";
 
 /** Every enquiry button uses this label and goes to the contact page. */
-export const ENQUIRY_LABEL = "Talk to us";
+export const ENQUIRY_LABEL = SETTINGS.enquiryLabel;
 export const ENQUIRY_HREF = "/contact";
 
 /**
@@ -72,56 +74,28 @@ export const REVIEWS_ENABLED = REVIEWS_ON;
 
 export type NavLink = { label: string; href: string };
 
-/** "Start a Business" leads the main navigation and stands out (handoff section 7). */
-export const START_NAV: NavLink = { label: "Start a Business", href: "/start-a-business" };
+/** Links to pages that aren't built right now (hidden Work, Reviews, Blog) are left out of the nav and footer. */
+const HIDDEN = new Set([...(WORK_ENABLED ? [] : ["/work"]), ...(REVIEWS_ENABLED ? [] : ["/reviews"]), ...(BLOG_ENABLED ? [] : ["/blog"])]);
+const shown = (links: NavLink[]): NavLink[] => links.filter((l) => !HIDDEN.has(l.href)).map(({ label, href }) => ({ label, href }));
 
-/** Order from the handoff: Start a Business | Services | Products | Packages | About | Contact. */
-export const MAIN_NAV: NavLink[] = [
-  START_NAV,
-  { label: "Services", href: "/services" },
-  { label: "Products", href: "/products" },
-  { label: "Packages", href: "/packages" },
-  ...(WORK_ENABLED ? [{ label: "Work", href: "/work" }] : []),
-  { label: "About", href: "/about" },
-  ...(REVIEWS_ENABLED ? [{ label: "Reviews", href: "/reviews" }] : []),
-  { label: "Contact", href: "/contact" },
-];
-
-const blog = (links: (NavLink & { blog?: boolean; work?: boolean; reviews?: boolean })[]): NavLink[] =>
-  links.filter((l) => (!l.blog || BLOG_ENABLED) && (!l.work || WORK_ENABLED) && (!l.reviews || REVIEWS_ENABLED)).map(({ label, href }) => ({ label, href }));
+/** Main navigation (site settings). "Start a Business" leads it and stands out (handoff section 7). */
+export const MAIN_NAV: NavLink[] = shown(SETTINGS.nav);
+export const START_NAV: NavLink = MAIN_NAV.find((l) => l.href === "/start-a-business") ?? MAIN_NAV[0];
 
 /**
- * Footer link columns. Each href appears in ONE column only (a test checks):
- * Careers and Blog live in Explore; Contact is the footer's contact column
- * ("Talk to us" button, email, phone), so it isn't repeated in Explore.
+ * Footer link columns (site settings). Each href appears in ONE column only (a
+ * test checks; the admin refuses duplicates): Contact is the footer's contact
+ * column ("Talk to us" button, email, phone), so it isn't repeated.
  */
+const columns = SETTINGS.footer.columns.map((c) => ({ heading: c.heading, links: shown(c.links) }));
 export const FOOTER = {
-  explore: blog([
-    { label: "Start a Business", href: "/start-a-business" },
-    { label: "Products", href: "/products" },
-    { label: "Services", href: "/services" },
-    { label: "Packages", href: "/packages" },
-    { label: "Work", href: "/work", work: true },
-    { label: "About", href: "/about" },
-    { label: "Reviews", href: "/reviews", reviews: true },
-    { label: "Blog", href: "/blog", blog: true },
-    { label: "Careers", href: "/careers" },
-  ]),
-  services: [
-    { label: "Software & Web", href: "/services/software-and-web" },
-    { label: "Digital Marketing & Content", href: "/services/digital-marketing-and-content" },
-    { label: "Business Setup & Development", href: "/services/business-setup-and-development" },
-    { label: "Data & AI Automation", href: "/services/data-and-ai-automation" },
-    { label: "Training & Consultancy", href: "/services/training-and-consultancy" },
-  ] as NavLink[],
-  resources: blog([
-    { label: "FAQ", href: "/faq" },
-    { label: "Leave a review", href: "/review" },
-    { label: "Privacy Policy", href: "/privacy" },
-    { label: "Terms of Use", href: "/terms" },
-  ]),
-  contactHeading: "Have a question or a project in mind?",
-  contactCopy: "Tell us what you are building and we will help you take the next step.",
+  columns,
+  explore: columns[0]?.links ?? [],
+  services: columns[1]?.links ?? [],
+  resources: columns[2]?.links ?? [],
+  contactHeading: SETTINGS.footer.contactHeading,
+  contactCopy: SETTINGS.footer.contactCopy,
+  whatsappLabel: SETTINGS.footer.whatsappLabel,
 };
 
 /**
@@ -133,7 +107,8 @@ export type PageSeo = { title: string; description: string; draft?: boolean; ima
 /** The share card used by every page unless SEO[page].image says otherwise. */
 export const DEFAULT_SHARE_IMAGE: ShareImage = { src: "/og-image.jpg", width: 1200, height: 1200, alt: "BiTechTeam logo: Driven by Innovation, Built for Growth." };
 
-export const SEO: Record<string, PageSeo> = {
+/** The committed titles and descriptions (fallback until the admin publishes SEO). */
+export const COMMITTED_SEO: Record<string, PageSeo> = {
   "/": {
     title: "BiTechTeam | Technology-powered business development",
     description:
@@ -241,5 +216,16 @@ export const SEO: Record<string, PageSeo> = {
     description: "The page you were looking for could not be found.",
   },
 };
+
+export type ResolvedSeo = PageSeo & { noindex?: boolean };
+/** Per-page SEO: the admin's published entry for a page when there is one, else the committed one. */
+export const SEO: Record<string, ResolvedSeo> = Object.fromEntries(
+  [...new Set([...Object.keys(COMMITTED_SEO), ...Object.keys(CMS.seo ?? {})])].map((page) => {
+    const fed = CMS.seo?.[page];
+    if (!fed) return [page, COMMITTED_SEO[page]];
+    const image = fed.image ? { src: fed.image.url, width: fed.image.width, height: fed.image.height, alt: fed.image.alt } : undefined;
+    return [page, { title: fed.title, description: fed.description, ...(image ? { image } : {}), ...(fed.noindex ? { noindex: true } : {}) }];
+  }),
+);
 
 export const canonical = (path: string) => SITE_URL + (path === "/" ? "/" : path.replace(/\/$/, ""));

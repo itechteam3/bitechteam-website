@@ -7,11 +7,12 @@ import { FOOTER, MAIN_NAV, WORK_ENABLED } from "../config/site";
 import { PROJECTS, WORK_SECTION, permittedProjects, workVisible, type Project } from "./work";
 
 const project = (permission: boolean): Project => ({
-  name: "Example",
-  category: "Web",
-  overview: "o",
-  ourContribution: "c",
-  deliverables: ["Website"],
+  slug: "example",
+  client: "Client",
+  title: "Example",
+  summary: "s",
+  challenge: "c",
+  approach: "a",
   outcome: "r",
   images: [],
   permission,
@@ -31,7 +32,7 @@ describe("Selected Work visibility", () => {
     expect(WORK_ENABLED).toBe(false);
     expect(MAIN_NAV.map((l) => l.href)).not.toContain("/work");
     expect([...FOOTER.explore, ...FOOTER.resources].map((l) => l.href)).not.toContain("/work");
-    expect(readFileSync("vercel.json", "utf8")).not.toMatch(/"destination":\s*"\/work"/);
+    expect(readFileSync("src/content/redirects.json", "utf8")).not.toMatch(/"to":\s*"\/work"/);
   });
   it("uses the approved section copy", () => {
     expect(WORK_SECTION).toEqual({

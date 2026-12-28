@@ -1,6 +1,8 @@
-import type { Card, Needed, Section, Text } from "./types";
+import type { Card, Section, Text } from "./types";
+import { definePage } from "./pages";
+import { TECH_STACK, TYPING_PREFIX, TYPING_SENTENCE, TYPING_WORDS } from "./tech-stack";
 
-export const hero = {
+const hero = {
   eyebrow: "Technology-powered business development",
   headline: { phone: "Start your business. Build it with the right support. Grow with confidence.", desktop: "Start your business.\nBuild it with the right support.\nGrow with confidence." } as Text,
   subheading:
@@ -9,9 +11,11 @@ export const hero = {
   secondary: { label: "Explore Our Services", href: "/services" },
   supporting: "From business planning and registration assistance to branding, websites, digital tools and ongoing business support.",
   scrollCue: "Discover what’s possible",
+  /** The typing line: prefix, rotating words and the one sentence screen readers get. */
+  typing: { prefix: TYPING_PREFIX, words: [...TYPING_WORDS], sentence: TYPING_SENTENCE },
 };
 
-export const services: Section & { cards: Card[] } = {
+const services: Section & { cards: Card[] } = {
   eyebrow: "What we do",
   heading: "Everything you need to take your business forward.",
   lead: "Whether you are starting from scratch or improving an existing business, BiTechTeam helps you access the right support across business setup, technology, digital presence and business development. Start with what you need today and build from there.",
@@ -25,7 +29,7 @@ export const services: Section & { cards: Card[] } = {
 };
 
 /** "Start a Business" band, right after the service overview (handoff section 2). */
-export const startBusiness = {
+const startBusiness = {
   eyebrow: "Your business starts here",
   heading: "Have a business idea? Let’s help you bring it to life.",
   body: "Starting a business involves many moving parts. You may need a clear plan, a registered business, a domain name, a website, a brand identity and the right tools to manage your operations. Instead of trying to figure everything out alone, start with BiTechTeam. We help you identify what you need and coordinate the right services to get your business moving.",
@@ -34,7 +38,7 @@ export const startBusiness = {
   steps: ["Tell us your idea", "Identify what you need", "Agree your setup plan", "Coordinate the required services", "Get ongoing support as you grow"],
 };
 
-export const spotlight = {
+const spotlight = {
   eyebrow: { phone: "A BiTechTeam product", desktop: "A product by BiTechTeam" } as Text,
   heading: "Meet BiManage.",
   body: {
@@ -44,7 +48,7 @@ export const spotlight = {
   primary: { label: "Explore BiManage", href: "/products/bimanage" },
 };
 
-export const why: Section & { cards: Card[] } = {
+const why: Section & { cards: Card[] } = {
   eyebrow: "Why BiTechTeam",
   heading: "One team for the technology and the business side.",
   lead: "Practical reasons businesses start with us.",
@@ -56,7 +60,7 @@ export const why: Section & { cards: Card[] } = {
   ],
 };
 
-export const delivery: Section & { cards: Card[] } = {
+const delivery: Section & { cards: Card[] } = {
   eyebrow: "How support works",
   heading: "Clear ownership and handover.",
   lead: "Our team delivers agreed digital work. Domain, hosting and CAC requests are coordinated through our service partners. Every request begins with one enquiry, and our team confirms the next steps.",
@@ -67,7 +71,7 @@ export const delivery: Section & { cards: Card[] } = {
   ],
 };
 
-export const team = {
+const team = {
   eyebrow: "The people behind the work",
   heading: { phone: "Meet the BiTechTeam.", desktop: "Meet the people behind BiTechTeam." } as Text,
   body: {
@@ -77,7 +81,7 @@ export const team = {
   link: { label: "Meet the team", href: "/about" },
 };
 
-export const process: Section & { cards: Card[] } = {
+const process: Section & { cards: Card[] } = {
   eyebrow: { phone: "How it works", desktop: "A clear process" },
   heading: { phone: "A simple five step journey.", desktop: "From first conversation to delivery." },
   lead: {
@@ -93,9 +97,30 @@ export const process: Section & { cards: Card[] } = {
   ],
 };
 
-export const finalCta = {
+const finalCta = {
   eyebrow: "Start a conversation",
   heading: { phone: "Have a project in mind?", desktop: "Have a project or business need?" } as Text,
   body: "Tell us what you are building and what support you need. Our team will review your enquiry and help you identify the next step.",
 };
 
+
+/** The home page (admin "Pages" → Home). Section order follows the page. */
+export const home = definePage(
+  "home",
+  { label: "Home", path: "/" },
+  {
+    hero,
+    services,
+    startBusiness,
+    techBand: { label: "Tools we build with", items: [...TECH_STACK] as string[] },
+    spotlight,
+    why,
+    delivery,
+    work: { seeAll: { label: "See all work", href: "/work" } },
+    team,
+    process,
+    reviews: { eyebrow: "Reviews", heading: "What clients say", listLabel: "Client reviews", link: { label: "Read all reviews", href: "/reviews" } },
+    clients: { label: "Clients we have worked with" },
+    finalCta,
+  },
+);

@@ -7,11 +7,7 @@ import { startPage } from "../../content/services";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 
 const c = startPage.confirmation;
-const links = [
-  { label: "Home", href: "/" },
-  { label: "Services", href: "/services" },
-  { label: "Packages", href: "/packages" },
-];
+const links = startPage.thanks.links;
 ---
 
 <BaseLayout page="/start-a-business/thanks" noindex>
@@ -22,7 +18,7 @@ const links = [
       <p class="mt-3 max-w-[760px] text-[15px] leading-[1.5] text-on-dark lg:mt-[18px] lg:text-[17px]">{c.body}</p>
       <p class="mt-3 max-w-[760px] text-[14px] leading-[1.45] text-on-dark lg:text-[15px]">{c.note}</p>
       <p class="mt-3 max-w-[760px] text-[14px] leading-[1.45] text-on-dark lg:text-[15px]">
-        Need to add something? Email <a href={`mailto:${CONTACT_EMAIL}`} class="inline-flex min-h-11 items-center font-semibold break-all text-white underline">{CONTACT_EMAIL}</a>
+        {startPage.thanks.addSomething} <a href={`mailto:${CONTACT_EMAIL}`} class="inline-flex min-h-11 items-center font-semibold break-all text-white underline">{CONTACT_EMAIL}</a>
       </p>
       <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap lg:mt-8">
         {
