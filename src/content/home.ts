@@ -5,8 +5,8 @@ import { TECH_STACK, TYPING_PREFIX, TYPING_SENTENCE, TYPING_WORDS } from "./tech
 const hero = {
   eyebrow: "Technology-powered business development",
   headline: { phone: "Start your business. Build it with the right support. Grow with confidence.", desktop: "Start your business.\nBuild it with the right support.\nGrow with confidence." } as Text,
-  subheading:
-    "Starting a business can feel complicated. BiTechTeam brings the essential guidance, business setup assistance, digital services and technology together in one place, helping you move from an idea to a business that is ready to operate and grow.",
+  /** One subheading at every width (no phone copy). */
+  subheading: "Guidance, business setup, digital services and technology in one place, helping you go from idea to a business that’s ready to grow.",
   primary: { label: "Start a Business", href: "/start-a-business" },
   secondary: { label: "Explore Our Services", href: "/services" },
   supporting: "From business planning and registration assistance to branding, websites, digital tools and ongoing business support.",

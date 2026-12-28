@@ -282,8 +282,21 @@
   opacity: 0.35;
 }
 
-/* Rotating "We build …" word: every word sits in the same grid cell
-   (invisible) so the line keeps the width of the longest; no shift. */
+/* Typing line: "We help you" + a rotating phrase. Every visible letter is
+   CSS generated content (data-prefix, data-text, data-word), so none of it
+   is page text: the sentence is in the page once (the sr-only span).
+   One line, never wrapped; every phrase sits in the same grid cell
+   (invisible) so the line keeps the width of the longest: no shift. */
+.typing-line {
+  display: inline-flex;
+  align-items: baseline;
+  column-gap: 0.36em; /* a clear gap after "We help you" */
+  white-space: nowrap;
+  max-width: 100%;
+}
+.typing-line::before {
+  content: attr(data-prefix);
+}
 .typing-slot {
   display: inline-grid;
   justify-items: start;
@@ -296,24 +309,14 @@
 .typing-reserve {
   visibility: hidden;
 }
-/* The reserved words are drawn from data-word, so they are not page text:
-   the sentence is in the page once (the sr-only line). */
 .typing-reserve::before {
   content: attr(data-word);
 }
-.typing-reserve.is-first {
-  visibility: visible;
-}
-.typing-live,
-.typing-caret {
-  display: none;
-}
-html.typing-on .typing-reserve.is-first {
-  visibility: hidden;
-}
-html.typing-on .typing-live {
-  display: inline;
+.typing-live {
   color: var(--color-on-brand-accent);
+}
+.typing-live::before {
+  content: attr(data-text);
 }
 html.typing-on .typing-live::after {
   content: "";
@@ -323,6 +326,27 @@ html.typing-on .typing-live::after {
   margin-left: 3px;
   vertical-align: -0.12em;
   background: currentColor;
+}
+
+/* The backdrop's lines stay away from the hero text: faded out behind the
+   text column (desktop) or the text block (phones and tablets). */
+.hero-circuit,
+.hero-network {
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, transparent var(--hero-text-end, 470px), black calc(var(--hero-text-end, 470px) + 90px));
+  mask-image: linear-gradient(180deg, transparent 0, transparent var(--hero-text-end, 470px), black calc(var(--hero-text-end, 470px) + 90px));
+}
+@media (min-width: 640px) {
+  .hero-circuit,
+  .hero-network {
+    --hero-text-end: 540px; /* the typing and supporting lines show from 640px */
+  }
+}
+@media (min-width: 1024px) {
+  .hero-circuit,
+  .hero-network {
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, transparent 46%, black 58%);
+    mask-image: linear-gradient(90deg, transparent 0, transparent 46%, black 58%);
+  }
 }
 
 /* Hero CTA: animated gradient ring (a rotating conic layer behind the button). */

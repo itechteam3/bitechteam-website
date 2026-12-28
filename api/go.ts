@@ -3,11 +3,29 @@
 // first). Answers with the redirect from the published list (/redirects.json,
 // written by the build from the admin's "Redirects"), as a real 301/302, or
 // with the site's 404 page and status 404. See src/lib/redirects.mjs.
+//
+// Edge caching: 301s and 404s are cached at Vercel's CDN (s-maxage), so a
+// repeat hit on an old or unknown path doesn't run this function again.
+// Vercel's CDN cache key includes the deployment, so every new deployment
+// (each publish from the admin rebuilds the site) starts with an empty cache
+// and changed redirects apply right after that build. 302s are temporary and
+// never cached. If the redirect list can't be read, the 404 is cached briefly.
 import { findRedirect, normalizePath } from "../src/lib/redirects.mjs";
 
 const SITE = "https://www.bitechteam.org";
 const OWN_HOST = /^(www\.)?bitechteam\.org$|\.vercel\.app$/;
 const CACHE_MS = 60_000;
+
+/** Cache-Control per answer. s-maxage is for Vercel's CDN (stripped before the browser); max-age for the browser. */
+export const CACHE = {
+  /** Permanent redirect: 1 hour at the edge and in the browser. */
+  301: "public, max-age=3600, s-maxage=3600, stale-while-revalidate=600",
+  302: "no-store",
+  /** Unknown path: 10 minutes at the edge, 1 minute in the browser. */
+  404: "public, max-age=60, s-maxage=600, stale-while-revalidate=60",
+  /** 404 while the redirect list couldn't be read: retried soon. */
+  "404-degraded": "public, max-age=0, s-maxage=30",
+} as const;
 
 type Entry = { from: string; to: string; status: number };
 let cache: { at: number; origin: string; list: Entry[] } | null = null;
@@ -38,13 +56,15 @@ export async function handle(request: Request, fetchImpl: typeof fetch = fetch, 
   const url = new URL(request.url);
   const path = normalizePath(url.searchParams.get("p") || "/");
   const origin = originOf(request);
+  let degraded = false;
   try {
     const hit = findRedirect(await redirectsFrom(origin, fetchImpl, now), path);
     if (hit) {
       const location = /^https:\/\//.test(hit.to) ? hit.to : new URL(hit.to, SITE).pathname + (new URL(hit.to, SITE).hash || "");
-      return new Response(null, { status: hit.status, headers: { location, "cache-control": hit.status === 301 ? "public, max-age=3600" : "no-store" } });
+      return new Response(null, { status: hit.status, headers: { location, "cache-control": hit.status === 301 ? CACHE[301] : CACHE[302] } });
     }
   } catch (err) {
+    degraded = true;
     console.error(`redirects unavailable: ${err instanceof Error ? err.message : String(err)}`);
   }
   let body = FALLBACK_404;
@@ -54,7 +74,7 @@ export async function handle(request: Request, fetchImpl: typeof fetch = fetch, 
   } catch {
     /* minimal page */
   }
-  return new Response(request.method === "HEAD" ? null : body, { status: 404, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=60", "x-robots-tag": "noindex" } });
+  return new Response(request.method === "HEAD" ? null : body, { status: 404, headers: { "content-type": "text/html; charset=utf-8", "cache-control": degraded ? CACHE["404-degraded"] : CACHE[404], "x-robots-tag": "noindex" } });
 }
 
 export const GET = (request: Request) => handle(request);

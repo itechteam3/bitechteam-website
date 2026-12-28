@@ -8,7 +8,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { OPTIONAL_SECTIONS, PAGE_SCHEMAS, loadFeed, validateFeed, writeRedirects } from "./fetch-content.mjs";
 import { checkRedirects, findRedirect, normalizePath } from "../src/lib/redirects.mjs";
-import { handle, originOf, resetCache } from "../api/go";
+import { CACHE, handle, originOf, resetCache } from "../api/go";
 import { COMMITTED_PAGES } from "../src/content/all-pages";
 import { COMMITTED_PRODUCTS } from "../src/content/product-pages";
 import { COMMITTED_SETTINGS } from "../src/content/settings";
@@ -149,6 +149,27 @@ describe("api/go.ts", () => {
     resetCache();
     const r = await handle(req("/team"), files("down").fetchImpl, 1);
     expect(r.status).toBe(404);
+  });
+  it("lets Vercel's edge cache 301s (1 hour) and 404s (10 minutes); 302s and degraded 404s barely", async () => {
+    resetCache();
+    const { fetchImpl } = files([{ from: "/team", to: "/about", status: 301 }, { from: "/promo", to: "/contact", status: 302 }]);
+    const sMax = (r: Response) => Number(/s-maxage=(\d+)/.exec(r.headers.get("cache-control") || "")?.[1] ?? NaN);
+    const r301 = await handle(req("/team"), fetchImpl, 1);
+    expect(r301.headers.get("cache-control")).toBe("public, max-age=3600, s-maxage=3600, stale-while-revalidate=600");
+    expect(sMax(r301)).toBe(3600);
+    const r404 = await handle(req("/nothing-here"), fetchImpl, 2);
+    expect(r404.status).toBe(404);
+    expect(r404.headers.get("cache-control")).toBe("public, max-age=60, s-maxage=600, stale-while-revalidate=60");
+    expect(sMax(r404)).toBe(600);
+    for (const r of [r301, r404]) expect(r.headers.get("cache-control")).not.toMatch(/private|no-store|no-cache/); // else Vercel won't cache it
+    expect(r301.headers.get("set-cookie")).toBeNull();
+    const r302 = await handle(req("/promo"), fetchImpl, 3);
+    expect(r302.headers.get("cache-control")).toBe("no-store");
+    resetCache();
+    const down = await handle(req("/team"), files("down").fetchImpl, 4);
+    expect(down.status).toBe(404);
+    expect(sMax(down)).toBe(30);
+    expect(CACHE[404]).toContain("s-maxage=600");
   });
   it("caches the list for a minute and only reads files from our own hosts", async () => {
     resetCache();
