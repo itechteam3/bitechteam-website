@@ -1,11 +1,11 @@
 ---
-import { ENQUIRY_HREF, ENQUIRY_LABEL, MAIN_NAV, START_NAV } from "../config/site";
+import { ENQUIRY_HREF, ENQUIRY_LABEL, MAIN_NAV, PHONE_MENU_BUTTONS, START_NAV } from "../config/site";
 import Logo from "./Logo.astro";
 
 const path = Astro.url.pathname.replace(/\/$/, "") || "/";
 const isCurrent = (href: string) => path === href || path.startsWith(href + "/");
 const isStart = (href: string) => href === START_NAV.href;
-/** The phone menu shows Start a Business as its primary button, so the list skips it. */
+/** The phone menu shows Start a Business as its primary button (under the links), so the list skips it. */
 const PHONE_NAV = MAIN_NAV.filter((l) => !isStart(l.href));
 ---
 
@@ -78,13 +78,6 @@ const PHONE_NAV = MAIN_NAV.filter((l) => !isStart(l.href));
     </div>
     <div id="mobile-menu" hidden class="fixed inset-x-0 top-[72px] bottom-0 overflow-y-auto bg-header">
       <nav aria-label="Main" class="px-7 pt-5 pb-8">
-        <a
-          href={START_NAV.href}
-          aria-current={isCurrent(START_NAV.href) ? "page" : undefined}
-          class="btn-on-dark mb-5 flex h-12 items-center justify-center rounded-lg text-[15px] leading-[18px] font-semibold"
-        >
-          {START_NAV.label}
-        </a>
         <ul class="flex flex-col gap-3">
           {
             PHONE_NAV.map((l, i) => (
@@ -100,12 +93,27 @@ const PHONE_NAV = MAIN_NAV.filter((l) => !isStart(l.href));
             ))
           }
         </ul>
-        <a
-          href={ENQUIRY_HREF}
-          class="btn-ghost-dark mt-3 flex h-12 items-center justify-center rounded-lg text-[13px] leading-4 font-semibold"
-        >
-          {ENQUIRY_LABEL}
-        </a>
+        <!-- Under the links: "Talk to us" (outlined) and "Start a Business" (solid), in the order set in Site settings. -->
+        <div class="mt-5 flex flex-col gap-3">
+          {
+            PHONE_MENU_BUTTONS.map((b) =>
+              b === "start" ? (
+                <a
+                  href={START_NAV.href}
+                  aria-current={isCurrent(START_NAV.href) ? "page" : undefined}
+                  data-menu-button="start"
+                  class="btn-on-dark flex h-12 items-center justify-center rounded-lg text-[15px] leading-[18px] font-semibold"
+                >
+                  {START_NAV.label}
+                </a>
+              ) : (
+                <a href={ENQUIRY_HREF} data-menu-button="talk" class="btn-ghost-dark flex h-12 items-center justify-center rounded-lg text-[13px] leading-4 font-semibold">
+                  {ENQUIRY_LABEL}
+                </a>
+              )
+            )
+          }
+        </div>
       </nav>
     </div>
   </div>
