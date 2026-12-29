@@ -36,6 +36,8 @@ export type CmsSettings = {
   enquiryLabel: string;
   socials: { label: string; handle: string; href: string; icon: string }[];
   nav: { label: string; href: string }[];
+  /** Phone menu: which button comes first under the links (default "talk-first": Talk to us, then Start a Business at the bottom). */
+  phoneMenuButtons?: "talk-first" | "start-first";
   footer: { columns: { heading: string; links: { label: string; href: string }[] }[]; contactHeading: string; contactCopy: string; whatsappLabel: string };
   /** Site extras: only in the feed when switched on / set in the admin. */
   announcement?: CmsAnnouncement;

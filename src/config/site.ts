@@ -82,6 +82,9 @@ const shown = (links: NavLink[]): NavLink[] => links.filter((l) => !HIDDEN.has(l
 export const MAIN_NAV: NavLink[] = shown(SETTINGS.nav);
 export const START_NAV: NavLink = MAIN_NAV.find((l) => l.href === "/start-a-business") ?? MAIN_NAV[0];
 
+/** Phone menu: the two buttons under the links, in order (Site settings → Phone menu buttons). */
+export const PHONE_MENU_BUTTONS: ("talk" | "start")[] = SETTINGS.phoneMenuButtons === "start-first" ? ["start", "talk"] : ["talk", "start"];
+
 /**
  * Footer link columns (site settings). Each href appears in ONE column only (a
  * test checks; the admin refuses duplicates): Contact is the footer's contact

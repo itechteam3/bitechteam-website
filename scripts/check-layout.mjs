@@ -21,6 +21,7 @@
 //   npm run layout
 //   node scripts/check-layout.mjs --only=/products --widths=360,1440   # pages are found in dist/
 //   node scripts/check-layout.mjs --full=1440,390 --out=shots   # full-page screenshots only
+//   node scripts/check-layout.mjs --only=/ --widths=390 --menuShots=1 --out=shots   # the open phone menu, plus the checks
 //
 // Failure screenshots and report.json go to layout-check/ (gitignored).
 // Exit code 1 when anything fails. At most 2 browsers run at once.
@@ -278,7 +279,7 @@ async function runWidth(width, port) {
     if (width < 1024) {
       const state = await b.evaluate(OPEN_MENU);
       const mp = state === "open" ? ((await b.evaluate(AUDIT(width <= PHONE))) ?? []) : [{ type: state || "menu-missing", el: "#menu-button", detail: "menu did not open/close with correct keyboard focus handling" }];
-      if (mp.length) await b.shot(slug + "-menu.png");
+      if (mp.length || args.menuShots) await b.shot(slug + "-menu.png"); // --menuShots=1: always save the open phone menu
       results.push({ path: page + " (menu open)", width, landed, problems: mp });
     }
   }

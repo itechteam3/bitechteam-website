@@ -141,6 +141,7 @@ export const OPTIONAL_SECTIONS = {
       enquiryLabel: text(40).min(1),
       socials: z.array(z.object({ label: text(40).min(1), handle: text(80), href: https, icon: z.enum(["linkedin", "x", "instagram", "facebook", "tiktok"]) }).strict()).max(10),
       nav: z.array(link).min(1).max(10),
+      phoneMenuButtons: z.enum(["talk-first", "start-first"]).optional(),
       footer: z
         .object({ columns: z.array(z.object({ heading: text(60).min(1), links: z.array(link).max(12) }).strict()).min(1).max(4), contactHeading: text(160).min(1), contactCopy: text(300), whatsappLabel: text(60).min(1) })
         .strict(),
