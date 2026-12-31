@@ -1,0 +1,41 @@
+---
+// A category or tag page: the articles filed under it.
+import Breadcrumbs from "../Breadcrumbs.astro";
+import ReadyCta from "../ReadyCta.astro";
+import PostList from "./PostList.astro";
+import TermLinks from "./TermLinks.astro";
+import type { Term } from "../../content/blog";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+interface Props {
+  term: Term;
+  kind: "category" | "tag";
+  all: { slug: string; name: string; posts?: unknown[] }[];
+}
+const { term, kind, all } = Astro.props;
+const base = kind === "category" ? "/blog/category" : "/blog/tag";
+const path = `${base}/${term.slug}`;
+const count = `${term.posts.length} ${term.posts.length === 1 ? "article" : "articles"}`;
+---
+
+<BaseLayout page={path} seo={{ title: `${term.name} | BiTechTeam blog`, description: `${count} from the BiTechTeam blog ${kind === "category" ? "in" : "tagged"} ${term.name}.` }}>
+  <div class="container-site flex flex-col pt-[6px] pb-8 max-md:!px-4 lg:pt-3 lg:pb-[70px]">
+    <Breadcrumbs
+      class="mb-4 lg:mb-8"
+      items={[
+        { label: "Blog", href: "/blog" },
+        { label: term.name, href: path },
+      ]}
+    />
+    <p class="text-[11px] leading-4 font-bold tracking-[0.02em] text-primary uppercase">{kind === "category" ? "Topic" : "Tag"} · {count}</p>
+    <h1 class="mt-3 text-[30px] leading-[36px] font-bold text-ink lg:text-[40px] lg:leading-[48px]">{term.name}</h1>
+    <div class="mt-6 lg:mt-8">
+      <PostList posts={term.posts} />
+    </div>
+    <section aria-labelledby="other-terms" class="mt-10 lg:mt-14">
+      <h2 id="other-terms" class="mb-3 text-[17px] font-semibold text-ink">{kind === "category" ? "All topics" : "All tags"}</h2>
+      <TermLinks items={all} base={base} label={kind === "category" ? "Blog topics" : "Blog tags"} current={term.slug} />
+    </section>
+    <div class="mt-10 lg:mt-[60px]"><ReadyCta /></div>
+  </div>
+</BaseLayout>

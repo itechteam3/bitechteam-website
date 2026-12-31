@@ -1,0 +1,12 @@
+---
+// After an unsubscribe link (one click).
+import NewsletterState from "../../components/NewsletterState.astro";
+---
+
+<NewsletterState
+  page="/newsletter/unsubscribed"
+  pill="Unsubscribed"
+  tone="neutral"
+  heading="You've been unsubscribed."
+  body={["We won't send newsletter emails to this address any more.", "Unsubscribed by mistake? You can sign up again with the form below."]}
+/>

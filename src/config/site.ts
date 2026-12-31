@@ -76,10 +76,21 @@ export type NavLink = { label: string; href: string };
 
 /** Links to pages that aren't built right now (hidden Work, Reviews, Blog) are left out of the nav and footer. */
 const HIDDEN = new Set([...(WORK_ENABLED ? [] : ["/work"]), ...(REVIEWS_ENABLED ? [] : ["/reviews"]), ...(BLOG_ENABLED ? [] : ["/blog"])]);
+/**
+ * Once the blog is live it is linked automatically, even when the published
+ * site settings have no /blog link: in the nav before Contact, in the footer's
+ * first column. While hidden, nothing is added (and shown() drops /blog).
+ */
+export function withBlogLink(links: NavLink[], where: "nav" | "footer", enabled = BLOG_ENABLED): NavLink[] {
+  if (!enabled || links.some((l) => l.href === "/blog")) return links;
+  const blog = { label: "Blog", href: "/blog" };
+  const at = where === "nav" ? links.findIndex((l) => l.href === "/contact") : -1;
+  return at < 0 ? [...links, blog] : [...links.slice(0, at), blog, ...links.slice(at)];
+}
 const shown = (links: NavLink[]): NavLink[] => links.filter((l) => !HIDDEN.has(l.href)).map(({ label, href }) => ({ label, href }));
 
 /** Main navigation (site settings). "Start a Business" leads it and stands out (handoff section 7). */
-export const MAIN_NAV: NavLink[] = shown(SETTINGS.nav);
+export const MAIN_NAV: NavLink[] = shown(withBlogLink(SETTINGS.nav, "nav"));
 export const START_NAV: NavLink = MAIN_NAV.find((l) => l.href === "/start-a-business") ?? MAIN_NAV[0];
 
 /** Phone menu: the two buttons under the links, in order (Site settings → Phone menu buttons). */
@@ -90,7 +101,8 @@ export const PHONE_MENU_BUTTONS: ("talk" | "start")[] = SETTINGS.phoneMenuButton
  * test checks; the admin refuses duplicates): Contact is the footer's contact
  * column ("Talk to us" button, email, phone), so it isn't repeated.
  */
-const columns = SETTINGS.footer.columns.map((c) => ({ heading: c.heading, links: shown(c.links) }));
+const footerHasBlog = SETTINGS.footer.columns.some((c) => c.links.some((l) => l.href === "/blog"));
+const columns = SETTINGS.footer.columns.map((c, i) => ({ heading: c.heading, links: shown(i === 0 && !footerHasBlog ? withBlogLink(c.links, "footer") : c.links) }));
 export const FOOTER = {
   columns,
   explore: columns[0]?.links ?? [],
@@ -173,6 +185,18 @@ export const COMMITTED_SEO: Record<string, PageSeo> = {
   "/blog": {
     title: "Blog | BiTechTeam",
     description: "Practical guides, startup roadmaps and news for business owners and growing teams from BiTechTeam.",
+  },
+  "/newsletter/thanks": {
+    title: "Check your inbox | BiTechTeam",
+    description: "Confirm your BiTechTeam newsletter sign-up with the link we just emailed you. Nothing is sent until you confirm.",
+  },
+  "/newsletter/confirmed": {
+    title: "Subscription confirmed | BiTechTeam",
+    description: "Your BiTechTeam newsletter subscription is confirmed. Every email includes a link to unsubscribe.",
+  },
+  "/newsletter/unsubscribed": {
+    title: "You have unsubscribed | BiTechTeam",
+    description: "You will not receive BiTechTeam newsletter emails any more. You can sign up again at any time from the website footer.",
   },
   "/careers": {
     title: "Careers | BiTechTeam",

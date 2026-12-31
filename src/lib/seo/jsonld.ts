@@ -40,6 +40,22 @@ export const breadcrumbs = (items: { label: string; href: string }[]): JsonLd =>
   itemListElement: items.map((it, i) => ({ "@type": "ListItem", position: i + 1, name: it.label, item: canonical(it.href) })),
 });
 
+/** A blog post (BlogPosting): author by name only, never an email. */
+export const article = (p: { path: string; headline: string; description: string; image: string; datePublished: string; dateModified: string; author: string; section: string; keywords: string[] }): JsonLd => ({
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  headline: p.headline,
+  description: p.description,
+  image: [new URL(p.image, SITE_URL).href],
+  datePublished: p.datePublished,
+  dateModified: p.dateModified,
+  author: { "@type": "Person", name: p.author },
+  publisher: { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: SITE_NAME, logo: { "@type": "ImageObject", url: `${SITE_URL}/icon-512.png` } },
+  mainEntityOfPage: { "@type": "WebPage", "@id": canonical(p.path) },
+  articleSection: p.section,
+  ...(p.keywords.length ? { keywords: p.keywords.join(", ") } : {}),
+});
+
 /** Safe to drop inside <script type="application/ld+json">: "<" can't close the tag. */
 const BACKSLASH = String.fromCharCode(92);
 export const serialize = (data: JsonLd) => JSON.stringify(data).replace(/</g, `${BACKSLASH}u003c`);

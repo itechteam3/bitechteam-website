@@ -249,6 +249,7 @@ const LEGAL_COMMITTED = {
         body: [
           "When you send an enquiry we collect what you type into the form: your name, email address, and (if you give them) phone or WhatsApp number, enquiry type, business category, service of interest, business idea, budget range, project duration and project description, plus your consent and the page you came from.",
           "The Start a Business form also asks for your preferred contact method, business stage, business type or industry, a short description of your idea and the help you need, and (if you give them) your business name, budget range, target launch date and other details.",
+          "If you sign up for our newsletter we keep only what that needs: your email address, whether your subscription is pending, confirmed or unsubscribed, when you gave consent and the exact consent wording you agreed to, the page you signed up on, and a one-way (salted) hash of your IP address used to stop abuse. We never store the IP address itself.",
           "To keep spam out we record when the form was submitted and, where it is switched on, use a Cloudflare Turnstile check. We do not use advertising or tracking cookies. Your browser keeps your email address for the current tab only, to show it on the thank-you page.",
         ],
       },
@@ -256,6 +257,7 @@ const LEGAL_COMMITTED = {
         heading: "Why we use it",
         body: [
           "We use your details only to reply to your enquiry, prepare a quote or proposal you asked for, and follow up about it. Our lawful basis is your consent and the steps you ask us to take before any agreement.",
+          "Newsletter emails go only to addresses that confirmed the sign-up by clicking the link we email (double opt-in), on the basis of your consent. Every newsletter email has a one-click unsubscribe link, and you can also unsubscribe by emailing bitechteamlimited@gmail.com.",
           "We do not sell your information or use it for unrelated marketing.",
         ],
       },
@@ -268,6 +270,7 @@ const LEGAL_COMMITTED = {
       {
         heading: "How long we keep it",
         body: [
+          "We keep a newsletter subscription until you unsubscribe. After that we keep only the record that you unsubscribed, so we don't email you again, unless you ask us to delete it. An address that never confirms gets no emails beyond the confirmation email.",
           "We keep enquiries for as long as we need them to respond and follow up. If we do not end up working together, we delete them within 24 months of our last contact. If we do work together, records are kept as long as the law requires.",
         ],
       },
@@ -275,6 +278,7 @@ const LEGAL_COMMITTED = {
         heading: "Your rights",
         body: [
           "Under the Nigeria Data Protection Act 2023 you can ask to see the information we hold about you, correct it, delete it, object to how it is used, or withdraw your consent at any time. Email bitechteamlimited@gmail.com and we will respond.",
+          "To have your newsletter record deleted completely, email us from the subscribed address and we will delete it.",
           "You can also complain to the Nigeria Data Protection Commission (NDPC).",
         ],
       },

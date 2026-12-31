@@ -96,7 +96,8 @@ describe.runIf(built)("built output", () => {
   const html = (p: string) => readFileSync(join("dist", p === "/" ? "" : p, "index.html"), "utf8");
   const ld = (p: string) => [...html(p).matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
   it("pages carry canonical, Open Graph, Twitter and lang tags", () => {
-    for (const r of routes.filter((r) => r !== "/contact/thanks" && r !== "/review/thanks" && r !== "/start-a-business/thanks")) {
+    // Thanks and newsletter result pages are noindex (no canonical).
+    for (const r of routes.filter((r) => r !== "/contact/thanks" && r !== "/review/thanks" && r !== "/start-a-business/thanks" && !r.startsWith("/newsletter/"))) {
       const h = html(r);
       expect(h, r).toContain(`<link rel="canonical" href="${SITE_URL}${r === "/" ? "/" : r}">`);
       for (const tag of ['property="og:title"', 'property="og:image"', 'name="twitter:card"', 'name="twitter:image"']) expect(h, `${r} ${tag}`).toContain(tag);
@@ -112,7 +113,8 @@ describe.runIf(built)("built output", () => {
   it("sitemap leaves out the thanks page, 404 and hidden blog", () => {
     const xml = readFileSync("dist/sitemap-0.xml", "utf8");
     expect(xml).toContain(`<loc>${SITE_URL}/contact</loc>`);
-    expect(xml).not.toMatch(/thanks|404|\/blog/);
+    expect(xml).not.toMatch(/thanks|404|\/blog|\/newsletter/);
+    expect(html("/newsletter/confirmed")).toContain('<meta name="robots" content="noindex">');
     expect(readFileSync("dist/robots.txt", "utf8")).toContain("Sitemap: https://www.bitechteam.org/sitemap-index.xml");
   });
 });

@@ -1,0 +1,19 @@
+---
+// Author photo (admin profile photo) or initials. Name only: never an email.
+import { initials } from "../../content/blog";
+
+interface Props {
+  name: string;
+  photoUrl: string | null;
+}
+const { name, photoUrl } = Astro.props;
+const src = photoUrl ? photoUrl.replace(/\/image\/upload\/(f_auto,q_auto\/)?/, "/image/upload/f_auto,q_auto,c_fill,g_face,w_80,h_80/") : null;
+---
+
+{
+  src ? (
+    <img src={src} alt="" width="40" height="40" loading="lazy" class="size-10 shrink-0 rounded-full object-cover ring-1 ring-line" />
+  ) : (
+    <span aria-hidden="true" class="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary-soft text-[13px] font-semibold text-primary">{initials(name)}</span>
+  )
+}

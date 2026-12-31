@@ -1,0 +1,12 @@
+---
+// /blog/tag/<slug>: articles with one tag (only while the blog is visible).
+import TermPage from "../../../components/blog/TermPage.astro";
+import { tagPaths, tagsOf, type Term } from "../../../content/blog";
+
+export function getStaticPaths() {
+  return tagPaths();
+}
+const { term } = Astro.props as { term: Term };
+---
+
+<TermPage term={term} kind="tag" all={tagsOf()} />

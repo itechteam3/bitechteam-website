@@ -1,0 +1,27 @@
+---
+// Category or tag chips linking to their pages.
+interface Props {
+  items: { slug: string; name: string; posts?: unknown[] }[];
+  base: "/blog/category" | "/blog/tag";
+  label: string;
+  current?: string;
+}
+const { items, base, label, current } = Astro.props;
+---
+
+<ul aria-label={label} class="flex flex-wrap gap-2">
+  {
+    items.map((t) => (
+      <li>
+        <a
+          href={`${base}/${t.slug}`}
+          aria-current={t.slug === current ? "page" : undefined}
+          class="inline-flex min-h-11 items-center rounded-full border border-line bg-white px-4 text-[13px] font-semibold text-primary hover:border-primary aria-[current=page]:border-primary aria-[current=page]:bg-primary-soft"
+        >
+          {t.name}
+          {t.posts && <span class="ml-1.5 text-[12px] font-normal text-muted">({t.posts.length})</span>}
+        </a>
+      </li>
+    ))
+  }
+</ul>

@@ -1,0 +1,21 @@
+---
+// One article card (blog list, category and tag pages).
+import Arrow from "../Arrow.astro";
+import MediaCard from "../MediaCard.astro";
+import { postDate, type Post } from "../../content/blog";
+
+interface Props {
+  post: Post;
+  tag?: string;
+}
+const { post, tag } = Astro.props;
+---
+
+<MediaCard image={{ src: post.cover.url, alt: post.cover.alt, width: post.cover.width, height: post.cover.height }} mediaHeight="lg" tag={tag ?? post.category.name} class="w-full">
+  <h3 class="text-[16px] leading-[19px] font-semibold text-ink lg:text-[17px] lg:leading-[21px]">{post.title}</h3>
+  <p class="text-[12px] leading-4 text-subtle"><time datetime={post.publishAt}>{postDate(post.publishAt)}</time> · {post.author.name}</p>
+  <p class="text-[14px] leading-[1.45] text-muted lg:text-[13px]">{post.summary}</p>
+  <a href={`/blog/${post.slug}`} class="mt-auto inline-flex h-11 items-center gap-2 self-start rounded-lg bg-primary-soft px-4 text-[12px] leading-[15px] font-semibold text-primary hover:bg-primary hover:text-white">
+    Read article<span class="sr-only">: {post.title}</span> <Arrow />
+  </a>
+</MediaCard>

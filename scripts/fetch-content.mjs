@@ -94,7 +94,27 @@ const ymd = z.string().regex(/^(\d{4}-\d{2}-\d{2})?$/);
 const hhmm = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/);
 const image = z.object({ url: z.union([z.string().url().startsWith("https://res.cloudinary.com/"), sitePath]), alt: text(300), width: z.number().int().positive(), height: z.number().int().positive() }).strict();
 
+// Phase 3: blog posts (admin "Blog"). Absent or null from an older admin = no posts.
+const cloudImage = z.object({ url: z.string().url().startsWith("https://res.cloudinary.com/"), alt: text(300).min(1), width: z.number().int().positive(), height: z.number().int().positive() }).strict();
+const term = (max) => z.object({ slug, name: text(max).min(1) }).strict();
+export const POST_SCHEMA = z
+  .object({
+    slug,
+    title: text(140).min(1),
+    summary: text(300).min(1),
+    body: text(50000).min(1),
+    cover: cloudImage,
+    category: term(60),
+    tags: z.array(term(40)).max(10),
+    author: z.object({ name: text(100).min(1), photoUrl: z.string().url().startsWith("https://res.cloudinary.com/").nullable() }).strict(),
+    publishAt: z.string().datetime({ offset: true }),
+    updatedAt: z.string().datetime({ offset: true }),
+    seo: z.object({ title: text(70), description: text(200), image: cloudImage.nullable() }).strict(),
+  })
+  .strict();
+
 export const OPTIONAL_SECTIONS = {
+  posts: z.array(POST_SCHEMA).max(2000),
   seo: z.record(sitePath, z.object({ title: text(70).min(1), description: text(200).min(1), image: image.nullable(), noindex: z.boolean() }).strict()),
   redirects: z.array(z.object({ from: sitePath, to: z.union([sitePath, z.string().regex(/^\/[^\s?#]*#[\w-]+$/).max(300), https]), status: z.union([z.literal(301), z.literal(302)]) }).strict()).max(2000),
   caseStudies: z.array(

@@ -1,0 +1,44 @@
+---
+// The grid of article cards plus optional pagination.
+import PostCard from "./PostCard.astro";
+import { listHref, type Post } from "../../content/blog";
+
+interface Props {
+  posts: Post[];
+  n?: number;
+  total?: number;
+}
+const { posts, n = 1, total = 1 } = Astro.props;
+---
+
+<ul class="grid gap-[10px] md:grid-cols-2 lg:grid-cols-3 lg:gap-[14px]">
+  {
+    posts.map((post) => (
+      <li class="flex">
+        <PostCard post={post} />
+      </li>
+    ))
+  }
+</ul>
+{
+  total > 1 && (
+    <nav aria-label="Blog pages" class="mt-6 flex flex-wrap items-center gap-2">
+      {n > 1 && (
+        <a href={listHref(n - 1)} rel="prev" class="inline-flex h-11 items-center rounded-lg border border-line px-4 text-[13px] font-semibold text-primary hover:border-primary">
+          Newer articles
+        </a>
+      )}
+      {Array.from({ length: total }, (_, i) => i + 1).map((k) => (
+        <a href={listHref(k)} aria-current={k === n ? "page" : undefined} class="inline-flex size-11 items-center justify-center rounded-lg border border-line text-[13px] font-semibold text-primary hover:border-primary aria-[current=page]:border-primary aria-[current=page]:bg-primary aria-[current=page]:text-white">
+          <span class="sr-only">Page </span>
+          {k}
+        </a>
+      ))}
+      {n < total && (
+        <a href={listHref(n + 1)} rel="next" class="inline-flex h-11 items-center rounded-lg border border-line px-4 text-[13px] font-semibold text-primary hover:border-primary">
+          Older articles
+        </a>
+      )}
+    </nav>
+  )
+}

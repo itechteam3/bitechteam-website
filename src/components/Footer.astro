@@ -2,6 +2,7 @@
 import { LOCATION, CAC_LINE, CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_TEL, ENQUIRY_HREF, ENQUIRY_LABEL, FOOTER, SITE_NAME, BRAND_SLOGAN, WHATSAPP_URL } from "../config/site";
 import BusinessHours from "./BusinessHours.astro";
 import Logo from "./Logo.astro";
+import NewsletterSignup from "./NewsletterSignup.astro";
 import SocialLinks from "./SocialLinks.astro";
 
 const year = new Date().getFullYear();
@@ -21,6 +22,8 @@ const linkCls = "flex min-h-11 items-center text-[14px] leading-[18px] text-on-d
 -->
 <footer class="on-dark bg-brand-darkest text-white">
   <div class="container-site pt-[35px] pb-[30px] lg:pt-[78px] lg:pb-[29px]">
+    <!-- Newsletter sign-up (Phase 3): a band above the link columns on every page. -->
+    <div class="mb-9 lg:mb-14"><NewsletterSignup /></div>
     <div data-stagger-items class="grid grid-cols-2 gap-x-4 gap-y-6 md:grid-cols-3 lg:grid-cols-[230px_140px_215px_140px_1fr] lg:gap-0 xl:grid-cols-[256px_220px_295px_245px_1fr]">
       <div class="contents lg:block lg:pr-6">
         <a href="/" class="order-1 col-span-full inline-flex min-h-11 items-center self-start justify-self-start rounded-md lg:min-h-0" aria-label="BiTechTeam home"><Logo variant="footer" /></a>
